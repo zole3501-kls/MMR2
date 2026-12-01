@@ -1,0 +1,36 @@
+name: 5. Sync VPD Kalasin (10:15 น.)
+
+on:
+  schedule:
+    - cron: '15 3 * * *' # 10:15 AM Thailand Time (UTC 03:15)
+  workflow_dispatch:
+
+concurrency:
+  group: sync-vpd
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+      - name: Run Kalasin VPD Sync Script (DDC Tableau)
+        env:
+          TZ: Asia/Bangkok
+        run: |
+          uv run sync_vpd_ddc.py
