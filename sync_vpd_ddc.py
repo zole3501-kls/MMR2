@@ -412,8 +412,10 @@ def fetch_all_kalasin_vpd():
     c1.start()
     c1.set_filter("ตารางลำดับผู้ป่วย รายพื้นที่", DS1, "none:chw:nk", ["กาฬสินธุ์"])
 
+    cur_ad = datetime.now(BANGKOK).year
+    target_years = [(str(y), str(y + 543)) for y in sorted({2025, 2026, cur_ad})]
     years_out = {}
-    for yr_ad, yr_th in [("2026", "2569"), ("2025", "2568")]:
+    for yr_ad, yr_th in target_years:
         print(f"📅 กำลังดึงข้อมูล จ.กาฬสินธุ์ ปี พ.ศ. {yr_th} ({yr_ad})...", flush=True)
         c29.set_filter("ตำบล", DS29, "none:year_onset:nk", [yr_ad])
         c1.set_param("[Parameters].[Parameter 6]", yr_th)
@@ -460,6 +462,10 @@ def fetch_all_kalasin_vpd():
                 entry["prevYearWeekly"] = pwk
             diseases_map[dis_name] = entry
             print(f"  • {dis_name}: {entry['cases']} ราย (rate={entry['rate']}, wk_sum={sum(entry['weekly'])})", flush=True)
+
+        if int(yr_ad) >= 2027 and all_vpd_entry["cases"] == 0 and all(diseases_map[d]["cases"] == 0 for d in EXTRA_DISEASES):
+            print(f"  ⚠️  ปี {yr_th}: ยังไม่มีข้อมูลในระบบ DDC — ข้ามการเพิ่มปีว่าง", flush=True)
+            continue
 
         years_out[yr_th] = {"diseases": diseases_map}
         print(f"  ✅ เสร็จสิ้นปี {yr_th}: รวม VPD = {all_vpd_entry['cases']} ราย | โรค VPD ที่พบ = {sorted(active_vpds)}", flush=True)

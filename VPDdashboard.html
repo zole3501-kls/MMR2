@@ -151,6 +151,18 @@
         .scope-btn.active .scope-count-tag { background: rgba(255,255,255,0.24); color: #ffffff; }
         .scope-btn.zero-case { opacity: 0.72; border-style: dashed; }
         .scope-btn.zero-case .scope-count-tag { background: #f1f5f9; color: #64748b; }
+        .scope-btn.empty { border-style: dashed; border-color: #cbd5e1; color: #475569; background: #f8fafc; box-shadow: none; }
+        .scope-btn.empty.active { background: linear-gradient(135deg, #64748b 0%, #475569 100%); border-color: transparent; color: #ffffff; }
+        .scope-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 10px; background: #fde68a; color: #92400e; border: 1px solid #fcd34d; }
+        .scope-btn.active .scope-tag { background: rgba(0, 0, 0, 0.22); color: #ffffff; border-color: transparent; }
+
+        .nodata-banner {
+            background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; color: #92400e;
+            padding: 20px 24px; border-radius: 16px; margin-bottom: 20px; font-size: 14.5px; line-height: 1.7;
+        }
+        .nodata-banner h3 { margin: 0 0 8px 0; font-size: 17px; color: #78350f; }
+        .nodata-banner p { margin: 0 0 6px 0; }
+        .nodata-banner p:last-child { margin-bottom: 0; }
 
         /* สีประจำแต่ละหน้า */
         .scope-btn[data-vac="mmr2"] { --v1: #4338ca; --v2: #312e81; --vt: #eef2ff; --vb: #c7d2fe; --vi: #3730a3; --vg: rgba(67, 56, 202, 0.55); }
@@ -352,8 +364,9 @@
             .scope-group.nav-group .scope-pills { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; }
             .scope-group.nav-group .scope-btn { justify-content: center !important; padding: 7px 6px !important; font-size: 12px !important; }
             .scope-group.nav-group .scope-btn[data-vac="vpd"] { grid-column: 1 / -1 !important; }
-            #yearPills { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; }
-            #yearPills .scope-btn { justify-content: center !important; padding: 6px 4px !important; font-size: 11.5px !important; }
+            #yearPills { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; }
+            #yearPills .scope-btn { justify-content: center !important; padding: 6px 4px !important; font-size: 11.5px !important; flex-wrap: wrap !important; gap: 3px !important; text-align: center !important; }
+            #yearPills .scope-tag { font-size: 9.5px !important; padding: 1px 5px !important; }
             .scope-pills { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; width: 100% !important; }
             .scope-btn { padding: 6px 10px !important; font-size: 11.5px !important; }
 
@@ -436,7 +449,7 @@
             <div class="scope-pills" id="yearPills"></div>
         </div>
 
-        <div class="scope-group disease-group">
+        <div class="scope-group disease-group" id="diseaseGroup">
             <span class="scope-label">🦠 ชนิดโรคติดต่อที่ป้องกันได้ด้วยวัคซีน (เฉพาะ จ.กาฬสินธุ์)</span>
             <div class="disease-sublabel">กลุ่มโรคที่ป้องกันได้ด้วยวัคซีน (นิยามกองระบาดวิทยา กรมควบคุมโรค):</div>
             <div class="scope-pills" id="vpdPills"></div>
@@ -444,6 +457,8 @@
             <div class="scope-pills" id="extraPills"></div>
         </div>
     </div>
+
+    <div class="nodata-banner" id="noDataBanner" hidden></div>
 
     <div class="context-banner">
         <div class="context-info" id="contextInfo">กำลังโหลดรายละเอียดโรค...</div>
@@ -710,7 +725,20 @@ const KALASIN_DISTRICTS = [
 ];
 const AGE_ORDER = ["<1", "1-4", "5-9", "10-14", "15-19", "20-29", "30-39", "40-49", "50-59", "60+"];
 
-let selectedYear = Object.keys(VPD_DATA.years || {}).sort((a,b) => b - a)[0] || '2569';
+function yearKeys() {
+    const base = new Set(['2568', '2569', '2570', ...Object.keys(VPD_DATA.years || {})]);
+    return Array.from(base).sort((a, b) => Number(a) - Number(b));
+}
+function yearHasData(y) {
+    const entry = (VPD_DATA.years || {})[y];
+    return !!(entry && entry.diseases && entry.diseases.all_vpd);
+}
+function latestYearWithData() {
+    const withData = yearKeys().filter(yearHasData);
+    return withData.length ? withData[withData.length - 1] : '2569';
+}
+
+let selectedYear = latestYearWithData();
 let selectedDisease = 'all_vpd';
 let selectedDistrict = 'ทั้งหมด';
 let searchKeyword = '';
@@ -746,22 +774,27 @@ function getCaseClass(c) {
 }
 
 function renderScopeBar() {
-    const yKeys = Object.keys(VPD_DATA.years || {}).sort((a,b) => b - a);
+    const yKeys = yearKeys();
     const yp = document.getElementById('yearPills');
     yp.innerHTML = '';
     yKeys.forEach(y => {
+        const has = yearHasData(y);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'scope-btn' + (y === selectedYear ? ' active' : '');
-        btn.textContent = 'พ.ศ. ' + y;
+        btn.className = 'scope-btn' + (y === selectedYear ? ' active' : '') + (has ? '' : ' empty');
+        btn.innerHTML = 'พ.ศ. ' + y + (has ? '' : ' <span class="scope-tag">ยังไม่มีข้อมูล</span>');
         btn.onclick = () => {
             selectedYear = y;
-            if (!yearObj().diseases[selectedDisease]) selectedDisease = 'all_vpd';
+            if (yearHasData(y) && !yearObj().diseases[selectedDisease]) selectedDisease = 'all_vpd';
             selectedDistrict = 'ทั้งหมด';
             renderAll();
         };
         yp.appendChild(btn);
     });
+
+    const dGroup = document.getElementById('diseaseGroup');
+    if (dGroup) dGroup.style.display = yearHasData(selectedYear) ? '' : 'none';
+    if (!yearHasData(selectedYear)) return;
 
     const diseases = yearObj().diseases || {};
     const vpdEl = document.getElementById('vpdPills');
@@ -1220,8 +1253,27 @@ window.addEventListener('scroll', () => {
     if (btn) btn.classList.toggle('show', window.scrollY > 300);
 }, { passive: true });
 
+function renderNoDataBanner() {
+    const has = yearHasData(selectedYear);
+    const banner = document.getElementById('noDataBanner');
+    banner.hidden = has;
+    if (!has) {
+        const latest = latestYearWithData();
+        banner.innerHTML =
+            `<h3>⚠️ ระบบเฝ้าระวังโรค DDC ยังไม่มีข้อมูลปี พ.ศ. ${selectedYear}</h3>` +
+            `<p>ข้อมูลล่าสุดในระบบขณะนี้อยู่ที่ปี พ.ศ. ${latest} (${VPD_DATA.datecom})</p>` +
+            `<p>แดชบอร์ดนี้มีระบบดึงข้อมูลจากกรมควบคุมโรคอัตโนมัติทุกวัน เวลา 10:15 น. จึงจะแสดงข้อมูลปี พ.ศ. ${selectedYear} ให้ทันทีที่มีการรายงานในระบบ</p>`;
+        document.getElementById('subtitle').textContent =
+            `จังหวัดกาฬสินธุ์ | ปี พ.ศ. ${selectedYear} · ยังไม่มีข้อมูลในระบบ DDC`;
+    }
+    document.querySelectorAll('.context-banner, .kpi-container, .grid-container, .trend-container, .charts-container, .insights-container, .table-container, .btn-download')
+        .forEach(el => { el.style.display = has ? '' : 'none'; });
+}
+
 function renderAll() {
     renderScopeBar();
+    renderNoDataBanner();
+    if (!yearHasData(selectedYear)) return;
     renderHeaderAndContext();
     renderKPIs();
     renderDistrictGrid();
