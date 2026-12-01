@@ -108,6 +108,7 @@
         .scope-btn[data-vac="pcv"]  { --v1: #115e59; --v2: #134e4a; --vt: #ecfdf5; --vb: #99f6e4; --vi: #0f766e; --vg: rgba(17, 94, 89, 0.50); }
         .scope-btn[data-vac="epi"]  { --v1: #a21caf; --v2: #701a75; --vt: #fdf4ff; --vb: #f5d0fe; --vi: #a21caf; --vg: rgba(162, 28, 175, 0.50); }
         .scope-btn[data-vac="flu"]  { --v1: #d97706; --v2: #b45309; --vt: #fffbeb; --vb: #fde68a; --vi: #b45309; --vg: rgba(217, 119, 6, 0.50); }
+        .scope-btn[data-vac="vpd"]  { --v1: #be123c; --v2: #881337; --vt: #fff1f2; --vb: #fecdd3; --vi: #be123c; --vg: rgba(190, 18, 60, 0.50); }
         .scope-btn[data-vac] {
             background: linear-gradient(180deg, #ffffff 0%, var(--vt) 170%);
             border-color: var(--vb); color: var(--vi);
@@ -658,6 +659,10 @@
                 justify-content: center !important;
                 padding: 7px 8px !important;
                 font-size: 12px !important;
+                text-decoration: none !important;
+            }
+            .scope-group.nav-group .scope-btn[data-vac="vpd"] {
+                grid-column: 1 / -1 !important;
             }
 
             /* ปีงบประมาณ 3 ปุ่ม: 3 คอลัมน์แถวเดียวพอดีเป๊ะ */
@@ -1214,12 +1219,13 @@
 
     <div class="scope-bar">
         <div class="scope-group nav-group">
-            <span class="scope-label">🗂️ ชนิดวัคซีน</span>
+            <span class="scope-label">🗂️ เมนู / แดชบอร์ด</span>
             <div class="scope-pills">
                 <a class="scope-btn" data-vac="mmr2" href="dashboard.html">MMR2</a>
                 <a class="scope-btn" data-vac="pcv" href="PCVdashboard.html">PCV</a>
                 <button class="scope-btn active" data-vac="epi" type="button" aria-current="page">EPI</button>
                 <a class="scope-btn" data-vac="flu" href="Fludashboard.html" title="วัคซีนไข้หวัดใหญ่ตามฤดูกาล กลุ่มเสี่ยง · ข้อมูลจาก สปสช. เขต 7 (ไม่ได้อัพเดทอัตโนมัติ)">ไข้หวัดใหญ่</a>
+                <a class="scope-btn" data-vac="vpd" href="VPDdashboard.html" title="รายงานสถานการณ์โรคติดต่อที่ป้องกันได้ด้วยวัคซีน · กรมควบคุมโรค">สถานการณ์โรคป้องกันด้วยวัคซีน</a>
             </div>
         </div>
         <div class="scope-group">

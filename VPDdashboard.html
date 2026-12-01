@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>สถานการณ์โรคติดต่อที่ป้องกันได้ด้วยวัคซีน (VPD) จังหวัดกาฬสินธุ์</title>
+
+    <!-- PWA & Mobile Web App Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="วัคซีนกาฬสินธุ์">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ธีมประจำหน้า VPD: กุหลาบเฝ้าระวังโรค (Surveillance Crimson) ===== */
+        :root {
+            --t-deep: #4c0519;
+            --t-dom: #be123c;
+            --t-dom2: #9f1239;
+            --t-acc: #fb7185;
+            --t-acc-ink: #881337;
+            --t-acc2: #e11d48;
+            --t-ink: #4c0519;
+            --t-body: #fffafb;
+            --t-line: #fecdd3;
+            --t-tint1: #fff1f2;
+            --t-tint1b: #fecdd3;
+            --t-tint2: #fef2f2;
+            --t-tint2b: #fecaca;
+            --t-glow: rgba(190, 18, 60, 0.30);
+            --t-strip: linear-gradient(90deg, #be123c 0%, #e11d48 50%, #fb7185 100%);
+            --t-head: linear-gradient(120deg, #4c0519 0%, #881337 35%, #be123c 72%, #e11d48 115%);
+            --t-aur1: rgba(225, 29, 72, 0.12);
+            --t-aur2: rgba(190, 18, 60, 0.10);
+            --t-aur3: rgba(251, 113, 133, 0.08);
+        }
+
+        *, *::before, *::after { box-sizing: border-box !important; }
+        html {
+            overflow-x: hidden !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+        }
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: var(--t-body);
+            margin: 0 !important;
+            padding: 20px !important;
+            color: #334155;
+            min-height: 100vh;
+            overflow-x: hidden !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            position: relative !important;
+            touch-action: pan-y !important;
+        }
+        body::before {
+            content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+            background:
+                radial-gradient(38% 34% at 18% 12%, var(--t-aur1) 0%, transparent 70%),
+                radial-gradient(30% 30% at 82% 8%, var(--t-aur2) 0%, transparent 70%),
+                radial-gradient(42% 38% at 60% 92%, var(--t-aur3) 0%, transparent 72%);
+        }
+
+        .dashboard-container {
+            max-width: 1280px;
+            width: 100%;
+            margin: auto;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: var(--t-head);
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 24px -8px rgba(136, 19, 55, 0.45);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: white;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -80px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .header-mark {
+            position: absolute;
+            right: 22px;
+            bottom: -14px;
+            font-size: 74px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            user-select: none;
+        }
+        .header-left { display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
+        .header h1 {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex: none;
+        }
+        .header p { margin: 4px 0 0 0; color: #ffe4e6; font-size: 13.5px; opacity: 0.95; }
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+        .btn-external {
+            background: #ffffff;
+            color: #9f1239;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+            transition: all 0.25s ease;
+        }
+        .btn-external:hover {
+            background: #fff1f2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Scope Bar */
+        .scope-bar {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #fffafb 100%);
+            padding: 20px 24px 18px;
+            border-radius: 18px;
+            border: 1px solid #f5d0d6;
+            box-shadow: 0 14px 30px -16px var(--t-glow), 0 2px 6px rgba(15, 23, 42, 0.05);
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .scope-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--t-strip);
+        }
+        .scope-group { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .scope-group + .scope-group { border-left: 1px solid #f1f5f9; padding-left: 22px; }
+        .scope-group.view-group {
+            width: 100%;
+            border-left: none !important;
+            padding-left: 0 !important;
+            border-top: 1px dashed var(--t-line);
+            padding-top: 12px;
+            margin-top: 2px;
+        }
+        .scope-group.nav-group {
+            background: linear-gradient(135deg, var(--t-tint1) 0%, var(--t-tint2) 100%);
+            border: 1px solid var(--t-tint1b);
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+        .scope-group.nav-group .scope-label { background: rgba(255, 255, 255, 0.85); color: #9f1239; border-color: #fecdd3; }
+        .scope-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: 12.5px;
+            color: #9f1239;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .scope-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .scope-btn {
+            border: 1.5px solid #d7dfea;
+            background: #ffffff;
+            color: #475569;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
+        .scope-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -6px rgba(190, 18, 60, 0.28); border-color: #fda4af; color: #881337; }
+        .scope-btn.active {
+            background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+            border-color: transparent;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 8px 18px -8px rgba(190, 18, 60, 0.55);
+        }
+        .scope-btn.active:hover { color: #ffffff; }
+
+        /* สีประจำแต่ละหน้าใน nav-group */
+        .scope-btn[data-vac="mmr2"] { --v1: #4338ca; --v2: #312e81; --vt: #eef2ff; --vb: #c7d2fe; --vi: #3730a3; --vg: rgba(67, 56, 202, 0.55); }
+        .scope-btn[data-vac="pcv"]  { --v1: #115e59; --v2: #134e4a; --vt: #ecfdf5; --vb: #99f6e4; --vi: #0f766e; --vg: rgba(17, 94, 89, 0.50); }
+        .scope-btn[data-vac="epi"]  { --v1: #a21caf; --v2: #701a75; --vt: #fdf4ff; --vb: #f5d0fe; --vi: #a21caf; --vg: rgba(162, 28, 175, 0.50); }
+        .scope-btn[data-vac="flu"]  { --v1: #d97706; --v2: #b45309; --vt: #fffbeb; --vb: #fde68a; --vi: #b45309; --vg: rgba(217, 119, 6, 0.50); }
+        .scope-btn[data-vac="vpd"]  { --v1: #be123c; --v2: #881337; --vt: #fff1f2; --vb: #fecdd3; --vi: #be123c; --vg: rgba(190, 18, 60, 0.50); }
+        .scope-btn[data-vac] {
+            background: linear-gradient(180deg, #ffffff 0%, var(--vt) 170%);
+            border-color: var(--vb);
+            color: var(--vi);
+        }
+        .scope-btn[data-vac]::before {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex: none;
+            background: var(--v1);
+            box-shadow: 0 0 0 3px var(--vt);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .scope-btn[data-vac]:hover { border-color: var(--v1); color: var(--vi); box-shadow: 0 8px 18px -8px var(--vg); }
+        .scope-btn[data-vac]:hover::before { transform: scale(1.25); }
+        .scope-btn[data-vac].active {
+            background:
+                radial-gradient(120% 150% at 10% -20%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 58%),
+                linear-gradient(135deg, var(--v1) 0%, var(--v2) 100%);
+            border-color: transparent;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 10px 22px -10px var(--vg), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .scope-btn[data-vac].active::before { background: #ffffff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28); }
+
+        /* Guide & Vaccine-Disease Mapping Card */
+        .guide-card {
+            background: #ffffff;
+            border: 1.5px solid #fecdd3;
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(190, 18, 60, 0.06);
+        }
+        .guide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .guide-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #9f1239;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guide-toggle {
+            font-size: 12px;
+            font-weight: 600;
+            color: #be123c;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .guide-body {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #fecdd3;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.65;
+        }
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .guide-step {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        .guide-step strong { color: #881337; }
+        .vpd-mapping-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .vpd-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #334155;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .vpd-chip:hover { border-color: #fda4af; background: #fff1f2; color: #9f1239; }
+        .vpd-chip b { color: #be123c; }
+
+        /* Tableau Embed Container */
+        .tableau-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .tableau-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tableau-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+            flex: none;
+        }
+        .tableau-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tb-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+        .tb-btn:hover { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+        .tb-btn.primary {
+            background: #be123c;
+            border-color: #be123c;
+            color: #ffffff;
+        }
+        .tb-btn.primary:hover { background: #9f1239; color: #ffffff; }
+
+        .frame-wrapper {
+            position: relative;
+            width: 100%;
+            height: 820px;
+            background: #f8fafc;
+            transition: height 0.25s ease;
+        }
+        .frame-wrapper.expanded {
+            height: 1120px;
+        }
+        .frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #ffffff;
+        }
+        .frame-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            z-index: 5;
+            transition: opacity 0.25s ease;
+        }
+        .frame-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3.5px solid #fecdd3;
+            border-top-color: #be123c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #9f1239;
+            text-align: center;
+            padding: 0 16px;
+        }
+        .tableau-footer-note {
+            padding: 10px 18px;
+            background: #fff1f2;
+            border-top: 1px solid #fecdd3;
+            font-size: 12px;
+            color: #881337;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Floating Back to Top Button */
+        .btn-back-to-top {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--t-dom) 0%, var(--t-dom2) 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px) scale(0.9);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 8px !important; }
+            .header {
+                padding: 14px 12px !important;
+                border-radius: 16px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
+                margin-bottom: 10px !important;
+            }
+            .header h1 { font-size: 16.5px !important; line-height: 1.35 !important; gap: 8px !important; }
+            .header-icon { width: 36px !important; height: 36px !important; font-size: 18px !important; border-radius: 10px !important; }
+            .header p { font-size: 11.5px !important; line-height: 1.4 !important; }
+            .btn-external { width: 100% !important; justify-content: center !important; padding: 9px 12px !important; font-size: 12.5px !important; }
+
+            .scope-bar {
+                padding: 12px 10px !important;
+                border-radius: 16px !important;
+                gap: 8px !important;
+                margin-bottom: 10px !important;
+            }
+            .scope-group { width: 100% !important; gap: 6px !important; }
+            .scope-group + .scope-group {
+                border-left: none !important;
+                padding-left: 0 !important;
+                border-top: 1px dashed #fecdd3 !important;
+                padding-top: 8px !important;
+                margin-top: 2px !important;
+            }
+            .scope-label { font-size: 11px !important; padding: 2px 8px !important; }
+            .scope-group.nav-group .scope-pills {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                width: 100% !important;
+            }
+            .scope-group.nav-group .scope-btn {
+                justify-content: center !important;
+                padding: 7px 6px !important;
+                font-size: 12px !important;
+            }
+            .scope-group.nav-group .scope-btn[data-vac="vpd"] {
+                grid-column: 1 / -1 !important;
+            }
+            #areaPills {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 5px !important;
+                width: 100% !important;
+            }
+            #areaPills .scope-btn {
+                justify-content: center !important;
+                padding: 6px 4px !important;
+                font-size: 11px !important;
+                text-align: center !important;
+            }
+            #viewPills {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 5px !important;
+                width: 100% !important;
+            }
+            #viewPills .scope-btn[data-view="main"] {
+                grid-column: 1 / -1 !important;
+            }
+            #viewPills .scope-btn {
+                justify-content: center !important;
+                padding: 6px 6px !important;
+                font-size: 11px !important;
+                text-align: center !important;
+            }
+
+            .guide-card { padding: 11px 12px !important; margin-bottom: 10px !important; border-radius: 14px !important; }
+            .guide-title { font-size: 12.5px !important; }
+            .guide-toggle { font-size: 11px !important; padding: 3px 9px !important; }
+            .guide-body { font-size: 12px !important; }
+
+            .tableau-toolbar { padding: 10px 12px !important; }
+            .tableau-status { font-size: 12px !important; }
+            .tb-btn { font-size: 11px !important; padding: 5px 9px !important; }
+            .frame-wrapper { height: 78vh !important; min-height: 620px !important; }
+            .frame-wrapper.expanded { height: 1000px !important; }
+            .tableau-footer-note { padding: 8px 12px !important; font-size: 11px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header">
+        <span class="header-mark" aria-hidden="true">VPD</span>
+        <div class="header-left">
+            <h1><span class="header-icon" aria-hidden="true">🩺</span>สถานการณ์โรคติดต่อที่ป้องกันได้ด้วยวัคซีน</h1>
+            <p id="subtitle">จังหวัดกาฬสินธุ์ · ข้อมูลเฝ้าระวังโรคจากกองระบาดวิทยา กรมควบคุมโรค (DVIS3 Tableau)</p>
+        </div>
+        <div class="header-actions">
+            <a id="headerOpenExternal" class="btn-external" href="#" target="_blank" rel="noopener noreferrer">
+                ↗️ เปิด Tableau เต็มจอ
+            </a>
+        </div>
+    </div>
+
+    <div class="scope-bar">
+        <div class="scope-group nav-group">
+            <span class="scope-label">🗂️ เมนู / แดชบอร์ด</span>
+            <div class="scope-pills">
+                <a class="scope-btn" data-vac="mmr2" href="dashboard.html">MMR2</a>
+                <a class="scope-btn" data-vac="pcv" href="PCVdashboard.html">PCV</a>
+                <a class="scope-btn" data-vac="epi" href="EPIdashboard.html">EPI</a>
+                <a class="scope-btn" data-vac="flu" href="Fludashboard.html" title="วัคซีนไข้หวัดใหญ่ตามฤดูกาล กลุ่มเสี่ยง · ข้อมูลจาก สปสช. เขต 7">ไข้หวัดใหญ่</a>
+                <button class="scope-btn active" data-vac="vpd" type="button" aria-current="page">สถานการณ์โรคป้องกันด้วยวัคซีน</button>
+            </div>
+        </div>
+
+        <div class="scope-group">
+            <span class="scope-label">📍 พื้นที่รายงาน</span>
+            <div class="scope-pills" id="areaPills">
+                <button class="scope-btn active" data-area="kalasin" onclick="setArea('kalasin')" type="button">จ.กาฬสินธุ์</button>
+                <button class="scope-btn" data-area="health7" onclick="setArea('health7')" type="button">เขตสุขภาพที่ 7</button>
+                <button class="scope-btn" data-area="thailand" onclick="setArea('thailand')" type="button">ทั้งประเทศ</button>
+            </div>
+        </div>
+
+        <div class="scope-group view-group">
+            <span class="scope-label">📑 มุมมองรายงาน Tableau</span>
+            <div class="scope-pills" id="viewPills">
+                <button class="scope-btn active" data-view="main" onclick="setView('main')" type="button">📊 รายงานสถานการณ์โรค (หลัก)</button>
+                <button class="scope-btn" data-view="tambon" onclick="setView('tambon')" type="button">🏘️ ระดับตำบล</button>
+                <button class="scope-btn" data-view="trend" onclick="setView('trend')" type="button">📈 เปรียบเทียบกราฟเส้น</button>
+                <button class="scope-btn" data-view="distmap" onclick="setView('distmap')" type="button">🗺️ แผนที่และตารางกระจายโรค</button>
+                <button class="scope-btn" data-view="mapcmp" onclick="setView('mapcmp')" type="button">🌐 เปรียบเทียบแผนที่</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide-card">
+        <div class="guide-header" onclick="toggleGuide()">
+            <div class="guide-title">💡 วิธีดูโรคที่ป้องกันได้ด้วยวัคซีน (หัด, คอตีบ, ไอกรน, หัดเยอรมัน ฯลฯ) และตารางเทียบวัคซีน</div>
+            <span class="guide-toggle" id="guideToggleLabel">ดูวิธีใช้ ▾</span>
+        </div>
+        <div class="guide-body" id="guideBody" style="display: none;">
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <strong>1. เลือกจังหวัดอัตโนมัติแล้ว:</strong> ระบบเปิดที่ <strong>จ.กาฬสินธุ์</strong> และโรคเริ่มต้น <em>Influenza (Flu)</em> จาก Workbook กองระบาดวิทยา
+                </div>
+                <div class="guide-step">
+                    <strong>2. วิธีเปลี่ยนดูโรค VPD อื่น:</strong> กดช่องตัวกรอง <strong>“กลุ่มโรค”</strong> ➡️ เลือก <strong>“กลุ่มโรคติดเชื้อที่ป้องกันได้ด้วยวัคซีน”</strong> ➡️ จากนั้นกดติ๊กชื่อโรคในช่อง <strong>“โรค”</strong> ที่อยู่ถัดกัน
+                </div>
+            </div>
+            <div class="vpd-mapping-row">
+                <span style="font-weight: 700; color: #881337; font-size: 12px;">เทียบชื่อโรค Tableau ↔️ แดชบอร์ดวัคซีน:</span>
+                <a class="vpd-chip" href="dashboard.html"><b>MMR2</b> ↔️ Measles, Rubella, Mumps</a>
+                <a class="vpd-chip" href="EPIdashboard.html"><b>EPI (DTP/Polio/JE/HepB)</b> ↔️ Diphtheria, Pertussis, Tetanus, Polio, J.E., HepA/B</a>
+                <a class="vpd-chip" href="Fludashboard.html"><b>ไข้หวัดใหญ่</b> ↔️ Influenza, (Flu)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="tableau-card">
+        <div class="tableau-toolbar">
+            <div class="tableau-status">
+                <span class="status-dot"></span>
+                <span id="activeViewStatus">รายงานสถานการณ์โรค (หลัก) · จ.กาฬสินธุ์</span>
+            </div>
+            <div class="tableau-actions">
+                <button class="tb-btn" onclick="reloadFrame()" type="button">🔄 โหลดใหม่</button>
+                <button class="tb-btn" id="btnExpandHeight" onclick="toggleExpand()" type="button">↕️ ขยายความสูง</button>
+                <a class="tb-btn primary" id="toolbarOpenExternal" href="#" target="_blank" rel="noopener noreferrer">↗️ เปิดในแท็บใหม่</a>
+            </div>
+        </div>
+
+        <div class="frame-wrapper" id="frameWrapper">
+            <div class="frame-loading" id="frameLoading">
+                <div class="spinner"></div>
+                <div class="loading-text">กำลังเชื่อมต่อรายงานสถานการณ์โรคจากกรมควบคุมโรค (Tableau DVIS3)...</div>
+            </div>
+            <iframe
+                id="tableauFrame"
+                title="Workbook: รายงานสถานการณ์โรค กรมควบคุมโรค"
+                allowfullscreen
+                loading="eager"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="tableau-footer-note">
+            <span>แหล่งข้อมูล: กลุ่มพัฒนาระบบข่าวกรองและเฝ้าระวังโรคไม่ติดต่อ กองระบาดวิทยา กรมควบคุมโรค (dvis3.ddc.moph.go.th)</span>
+            <span>หากหน้าจอไม่โหลดบน Safari/iOS ให้กดปุ่ม <strong>“เปิดในแท็บใหม่”</strong> ด้านขวาบน</span>
+        </div>
+    </div>
+</div>
+
+<button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">▲</button>
+
+<script>
+    const VIEWS = {
+        main: {
+            label: 'รายงานสถานการณ์โรค (หลัก)',
+            path: 'https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/_17806397830560/1'
+        },
+        tambon: {
+            label: 'รายงานระดับตำบล',
+            path: 'https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/_17806397830560/sheet29'
+        },
+        trend: {
+            label: 'เปรียบเทียบกราฟเส้น',
+            path: 'https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/DDS2_17792449300330/2_3'
+        },
+        distmap: {
+            label: 'แผนที่และตารางกระจายโรค',
+            path: 'https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/_17810307378320/sheet9'
+        },
+        mapcmp: {
+            label: 'เปรียบเทียบแผนที่',
+            path: 'https://dvis3.ddc.moph.go.th/t/DDC_CENTER_DOE/views/_17809379082170/sheet48'
+        }
+    };
+
+    const AREAS = {
+        kalasin: { label: 'จ.กาฬสินธุ์', param: encodeURIComponent('จังหวัด') + '=' + encodeURIComponent('กาฬสินธุ์') },
+        health7: { label: 'เขตสุขภาพที่ 7', param: encodeURIComponent('เขตสุขภาพ') + '=' + encodeURIComponent('เขตสุขภาพ7') },
+        thailand: { label: 'ภาพรวมทั้งประเทศ', param: '' }
+    };
+
+    let currentView = 'main';
+    let currentArea = 'kalasin';
+    let loadTimeout = null;
+
+    function buildTableauUrl(viewKey, areaKey, forExternal) {
+        const view = VIEWS[viewKey] || VIEWS.main;
+        const area = AREAS[areaKey] || AREAS.kalasin;
+        const baseParams = forExternal
+            ? '?:embed=y&:isGuestRedirectFromVizportal=y&:showVizHome=no'
+            : '?:embed=y&:isGuestRedirectFromVizportal=y&:showVizHome=no&:toolbar=bottom';
+        return area.param ? `${view.path}${baseParams}&${area.param}` : `${view.path}${baseParams}`;
+    }
+
+    function updateDashboard() {
+        const embedUrl = buildTableauUrl(currentView, currentArea, false);
+        const extUrl = buildTableauUrl(currentView, currentArea, true);
+
+        const loadingEl = document.getElementById('frameLoading');
+        if (loadingEl) loadingEl.classList.remove('hidden');
+
+        clearTimeout(loadTimeout);
+        loadTimeout = setTimeout(() => {
+            if (loadingEl) loadingEl.classList.add('hidden');
+        }, 7000);
+
+        const frame = document.getElementById('tableauFrame');
+        frame.src = embedUrl;
+
+        document.getElementById('headerOpenExternal').href = extUrl;
+        document.getElementById('toolbarOpenExternal').href = extUrl;
+
+        document.getElementById('activeViewStatus').textContent =
+            `${VIEWS[currentView].label} · ${AREAS[currentArea].label}`;
+
+        document.querySelectorAll('#areaPills .scope-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.area === currentArea);
+        });
+        document.querySelectorAll('#viewPills .scope-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.view === currentView);
+        });
+    }
+
+    function onFrameLoaded() {
+        clearTimeout(loadTimeout);
+        const loadingEl = document.getElementById('frameLoading');
+        if (loadingEl) loadingEl.classList.add('hidden');
+    }
+
+    document.getElementById('tableauFrame').addEventListener('load', onFrameLoaded);
+
+    function setArea(areaKey) {
+        currentArea = areaKey;
+        updateDashboard();
+    }
+
+    function setView(viewKey) {
+        currentView = viewKey;
+        updateDashboard();
+    }
+
+    function reloadFrame() {
+        updateDashboard();
+    }
+
+    function toggleExpand() {
+        const wrapper = document.getElementById('frameWrapper');
+        const btn = document.getElementById('btnExpandHeight');
+        const expanded = wrapper.classList.toggle('expanded');
+        btn.textContent = expanded ? '↕️ ย่อความสูง' : '↕️ ขยายความสูง';
+    }
+
+    function toggleGuide() {
+        const body = document.getElementById('guideBody');
+        const label = document.getElementById('guideToggleLabel');
+        const isHidden = body.style.display === 'none';
+        body.style.display = isHidden ? 'block' : 'none';
+        label.textContent = isHidden ? 'ซ่อนวิธีใช้ ▴' : 'ดูวิธีใช้ ▾';
+    }
+
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('btnBackToTop');
+        if (btn) {
+            btn.classList.toggle('show', window.scrollY > 250);
+        }
+    }, { passive: true });
+
+    // Initialize on load
+    updateDashboard();
+</script>
+</body>
+</html>
