@@ -1065,10 +1065,10 @@ function renderWeeklyChart() {
             label: `ปี พ.ศ. ${selectedYear}`,
             data: wCur,
             borderColor: '#be123c',
-            backgroundColor: 'rgba(190, 18, 60, 0.14)',
+            backgroundColor: '#be123c',
             borderWidth: 2.8,
             pointRadius: 2.5,
-            fill: true,
+            fill: false,
             tension: 0.25,
             datalabels: { display: false }
         }
@@ -1090,10 +1090,11 @@ function renderWeeklyChart() {
             label: 'มัธยฐาน 5 ปีย้อนหลัง',
             data: wMed,
             borderColor: '#64748b',
+            backgroundColor: 'rgba(100, 116, 139, 0.18)',
             borderDash: [6, 4],
             borderWidth: 2,
             pointRadius: 0,
-            fill: false,
+            fill: true,
             tension: 0.2,
             datalabels: { display: false }
         });
