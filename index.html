@@ -134,10 +134,11 @@
         }
         .brand-sub {
             margin: 3px 0 0; font-size: 13px; color: var(--text-sub); font-weight: 500;
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            display: block; line-height: 1.45;
         }
         .live-dot {
             display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+            margin-right: 6px; vertical-align: middle;
             background: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
             animation: pulseGreen 2s infinite;
         }
@@ -528,6 +529,10 @@
             .menu-grid.five-layout .menu-card:nth-child(5):not(.hidden) .card-footer { flex-direction: row; align-items: center; }
             .schedule-card { padding: 14px; border-radius: 20px; }
             .schedule-head h2 { font-size: 13.5px; }
+            .pipe-step { padding: 9px 10px; }
+            .pipe-name { font-size: 11px; }
+            .footer-sep { display: none; }
+            .portal-footer { flex-direction: column; gap: 5px; }
         }
     </style>
 </head>
@@ -784,7 +789,7 @@
 
         <footer class="portal-footer">
             <span>🏥 งานควบคุมโรคติดต่อ / สร้างเสริมภูมิคุ้มกันโรค จังหวัดกาฬสินธุ์</span>
-            <span>·</span>
+            <span class="footer-sep">·</span>
             <span>กด <kbd style="background:var(--card-bg);border:1px solid var(--pill-border);border-radius:6px;padding:1px 6px;font-family:inherit;">1–5</kbd> บนคีย์บอร์ดเพื่อเปิดเมนูเร็ว</span>
         </footer>
     </div>

@@ -419,6 +419,7 @@
             .vac-crosslink { font-size: 11.5px !important; width: 100%; justify-content: center; }
 
             .kpi-container { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin-bottom: 12px !important; }
+            .kpi-card.bg-crimson.kpi-hero, .kpi-card:last-child { grid-column: 1 / -1 !important; }
             .kpi-card.kpi-hero { grid-column: 1 / -1 !important; order: -1 !important; padding: 15px 12px !important; border-width: 2px !important; }
             .kpi-card.kpi-hero .kpi-value { font-size: 32px !important; }
             .kpi-card:not(.kpi-hero) { padding: 11px 8px !important; min-height: 85px !important; }
@@ -456,12 +457,37 @@
             .insight-card h3 { font-size: 15px !important; }
             .pill { font-size: 11.5px !important; padding: 5px 10px !important; }
 
-            .table-container { padding: 12px 8px !important; border-radius: 16px !important; }
+            .table-container { padding: 12px 8px 58px !important; border-radius: 16px !important; }
             .search-input-wrapper { max-width: 100% !important; width: 100% !important; }
-            th { padding: 9px 6px !important; font-size: 11px !important; white-space: normal !important; }
-            td { padding: 8px 6px !important; font-size: 11.5px !important; }
-            .btn-back-to-top { width: 36px; height: 36px; bottom: 14px; right: 12px; font-size: 13px; }
-            .btn-back-to-top.show { opacity: 0.85; }
+            .table-wrapper { max-height: 620px; }
+            #dataTable, #dataTable tbody { display: block; width: 100%; }
+            #dataTable thead { display: none; }
+            #dataTable tr.mu {
+                display: grid; grid-template-columns: 30px 1fr auto; gap: 4px 8px;
+                align-items: center; padding: 10px; border-bottom: 1px solid #e2e8f0;
+            }
+            #dataTable tr.mu td { padding: 0 !important; border: none; font-size: 12px !important; }
+            #dataTable tr.mu td:nth-child(1) { grid-column: 1; grid-row: 1; }
+            #dataTable tr.mu td:nth-child(2) { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 13px !important; }
+            #dataTable tr.mu td:nth-child(4) { grid-column: 3; grid-row: 1; justify-self: end; }
+            #dataTable tr.mu td:nth-child(3) { grid-column: 2; grid-row: 2; font-size: 11px !important; color: #64748b; }
+            #dataTable tr.mu td:nth-child(6) { grid-column: 3; grid-row: 2; justify-self: end; font-size: 11px !important; color: #475569; }
+            #dataTable tr.mu td:nth-child(6)::before { content: 'สัดส่วน '; color: #94a3b8; }
+            #dataTable tr.mu td:nth-child(5) { grid-column: 2; grid-row: 3; margin-top: 2px; }
+            #dataTable tr.mu td:nth-child(5)::before { content: 'อัตราป่วย/แสน '; font-size: 10.5px; color: #64748b; display: block; }
+            #dataTable tr.mu td:nth-child(7) { grid-column: 3; grid-row: 3; justify-self: end; font-size: 11px !important; color: #475569; }
+            #dataTable tr.mu td:nth-child(7)::before { content: 'เสียชีวิต '; color: #94a3b8; }
+            #dataTable tr.sr.show {
+                display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px;
+                align-items: center; padding: 7px 10px 7px 26px; border-bottom: 1px solid #f1f5f9;
+            }
+            #dataTable tr.sr td { padding: 0 !important; border: none; font-size: 11.5px !important; }
+            #dataTable tr.sr td:nth-child(1),
+            #dataTable tr.sr td:nth-child(3),
+            #dataTable tr.sr td:nth-child(5),
+            #dataTable tr.sr td:nth-child(7) { display: none; }
+            .btn-back-to-top { width: 34px; height: 34px; bottom: 12px; right: 10px; font-size: 12px; }
+            .btn-back-to-top.show { opacity: 0.82; }
         }
     </style>
 </head>
@@ -619,7 +645,7 @@
         <div class="table-search-bar">
             <div class="search-input-wrapper">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="tableSearchInput" placeholder="พิมพ์ค้นหาชื่ออำเภอ หรือตำบล (เช่น กมลาไสย, ดงลิง)..." oninput="onSearchInput(this.value)" autocomplete="off">
+                <input type="text" id="tableSearchInput" placeholder="ค้นหาอำเภอ หรือตำบล..." oninput="onSearchInput(this.value)" autocomplete="off">
                 <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()" style="display:none;" title="ล้างคำค้นหา" type="button">✕</button>
             </div>
             <div id="searchResultCount" class="search-result-count"></div>
@@ -991,7 +1017,7 @@ function renderHeaderAndContext() {
         `<strong>${meta.label}:</strong> ${meta.desc}`;
     const link = document.getElementById('vacCrosslink');
     link.href = meta.vacHref;
-    link.textContent = `🔗 เทียบ${meta.vacName} ↗`;
+    link.textContent = `🔗 เทียบ ${meta.vacName} ↗`;
 }
 
 function renderKPIs() {
