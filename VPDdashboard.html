@@ -624,6 +624,7 @@
                         <th class="sortable" data-col="district">อำเภอ / ตำบล <span class="sort-icon">⇅</span></th>
                         <th class="sortable" data-col="tambonCount">ตำบลที่พบโรค <span class="sort-icon">⇅</span></th>
                         <th class="sortable active" data-col="cases">ผู้ป่วย (ราย) <span class="sort-icon">▼</span></th>
+                        <th class="sortable" data-col="rate">อัตราป่วย/แสน <span class="sort-icon">⇅</span></th>
                         <th class="sortable" data-col="share">สัดส่วนจังหวัด <span class="sort-icon">⇅</span></th>
                         <th class="sortable" data-col="deaths">เสียชีวิต (ราย) <span class="sort-icon">⇅</span></th>
                     </tr>
@@ -801,6 +802,27 @@ const KALASIN_COORDS = {
     "ฆ้องชัย": [16.2607, 103.4746],
     "สามชัย": [16.8531, 103.5330],
     "ห้วยผึ้ง": [16.6042, 103.8747]
+};
+// ประชากรจากการทะเบียนราษฎร กรมการปกครอง จ.กาฬสินธุ์ พ.ศ. 2568 (รวม 957,901 คน)
+const KALASIN_POP = {
+    "เมืองกาฬสินธุ์": 142346,
+    "ยางตลาด": 124444,
+    "กุฉินารายณ์": 99316,
+    "กมลาไสย": 66803,
+    "หนองกุงศรี": 64573,
+    "สมเด็จ": 60916,
+    "ห้วยเม็ก": 50131,
+    "คำม่วง": 48150,
+    "สหัสขันธ์": 42011,
+    "ท่าคันโท": 37374,
+    "นามน": 35916,
+    "เขาวง": 33075,
+    "นาคู": 30137,
+    "ห้วยผึ้ง": 29642,
+    "ฆ้องชัย": 26035,
+    "ดอนจาน": 25820,
+    "สามชัย": 24991,
+    "ร่องคำ": 16221
 };
 const AGE_ORDER = ["<1", "1-4", "5-9", "10-14", "15-19", "20-29", "30-39", "40-49", "50-59", "60+"];
 let spotMapInst = null;
@@ -1245,11 +1267,15 @@ function renderInsights() {
 function renderTable() {
     const dis = diseaseObj() || { cases: 0 };
     const provTot = dis.cases || 0;
-    let rows = getDistrictSummary(dis).map(d => ({
-        ...d,
-        activeTambons: d.tambons.filter(t => t.cases > 0).length,
-        share: provTot > 0 ? (d.cases / provTot * 100) : 0
-    }));
+    let rows = getDistrictSummary(dis).map(d => {
+        const pop = KALASIN_POP[d.district];
+        return {
+            ...d,
+            activeTambons: d.tambons.filter(t => t.cases > 0).length,
+            rate: pop ? (d.cases / pop * 100000) : null,
+            share: provTot > 0 ? (d.cases / provTot * 100) : 0
+        };
+    });
 
     if (selectedDistrict !== 'ทั้งหมด') {
         rows = rows.filter(r => r.district === selectedDistrict);
@@ -1267,6 +1293,7 @@ function renderTable() {
         let va, vb;
         if (currentSortCol === 'district') { va = a.district; vb = b.district; }
         else if (currentSortCol === 'tambonCount') { va = a.activeTambons; vb = b.activeTambons; }
+        else if (currentSortCol === 'rate') { va = a.rate ?? -1; vb = b.rate ?? -1; }
         else if (currentSortCol === 'share') { va = a.share; vb = b.share; }
         else if (currentSortCol === 'deaths') { va = a.deaths; vb = b.deaths; }
         else { va = a.cases; vb = b.cases; }
@@ -1286,6 +1313,7 @@ function renderTable() {
             <td>อ.${d.district}</td>
             <td>${d.activeTambons} / ${d.tambons.length} ตำบล</td>
             <td><span class="badge ${getCaseClass(d.cases)}">${d.cases.toLocaleString()} ราย</span></td>
+            <td>${d.rate !== null ? d.rate.toFixed(2) : '—'}</td>
             <td>${d.share.toFixed(1)}%</td>
             <td>${d.deaths.toLocaleString()}</td>
         `;
@@ -1302,6 +1330,7 @@ function renderTable() {
                 <td>↳ ต.${t.name}</td>
                 <td>ตำบล</td>
                 <td><span class="badge ${getCaseClass(t.cases)}">${t.cases.toLocaleString()}</span></td>
+                <td>—</td>
                 <td>${tShare}%</td>
                 <td>${(t.deaths || 0).toLocaleString()}</td>
             `;
