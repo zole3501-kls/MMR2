@@ -17,8 +17,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
     <style>
         /* ===== ธีมประจำหน้า VPD: กุหลาบเฝ้าระวังโรค (Surveillance Crimson) ===== */
         :root {
@@ -264,10 +266,46 @@
         .trend-sub { margin: 0 0 14px 0; font-size: 13px; color: #64748b; }
         .trend-canvas { position: relative; height: 290px; width: 100%; }
 
-        .charts-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+        /* Spot Map */
+        .map-container { margin-bottom: 20px; }
+        .map-card {
+            background: #ffffff; padding: 20px 24px; border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+        }
+        .map-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 12px; position: relative; z-index: 20;
+        }
+        .map-header h3 { margin: 0; font-size: 16px; color: #1e293b; }
+        .map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #64748b; }
+        .map-reset-btn {
+            border: 1px solid #fecdd3; background: #fff1f2; color: #9f1239;
+            padding: 5px 12px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+        }
+        .map-reset-btn:hover { background: #be123c; color: #ffffff; border-color: #be123c; }
+        #vpdSpotMap {
+            width: 100%; height: 430px; border-radius: 14px; overflow: hidden;
+            border: 1.5px solid #e2e8f0; background: #f8fafc; z-index: 1; position: relative;
+        }
+        #vpdSpotMap .leaflet-tile-pane { filter: saturate(0.85) brightness(1.03); }
+        .spot-label {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            padding: 1px 6px !important;
+            font-family: 'Prompt', sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            color: #1e293b !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12) !important;
+        }
+        .spot-label::before { display: none !important; }
+
+        .charts-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; align-items: start; }
         .chart-card {
             background: #ffffff; padding: 20px 24px; border-radius: 16px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; height: 410px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; min-height: 410px;
         }
         .chart-card h3 { margin: 0 0 12px 0; font-size: 16px; color: #1e293b; }
         .canvas-container { position: relative; height: 330px; width: 100%; }
@@ -400,9 +438,12 @@
             .dc-name { font-size: 12.5px !important; text-align: left !important; }
             .dc-pct { align-self: flex-end !important; font-size: 11.5px !important; padding: 2px 7px !important; }
 
-            .trend-card, .chart-card { padding: 14px 10px !important; border-radius: 16px !important; min-width: 0 !important; }
-            .chart-card { height: 340px !important; }
+            .trend-card, .chart-card, .map-card { padding: 14px 10px !important; border-radius: 16px !important; min-width: 0 !important; }
+            .map-header h3 { font-size: 14.5px !important; }
+            #vpdSpotMap { height: 340px !important; }
+            .chart-card { height: auto !important; min-height: 330px !important; }
             .canvas-container { height: 265px !important; max-width: 100% !important; overflow: hidden !important; }
+            #areaCanvasWrap { height: 430px !important; }
             .trend-canvas { height: 240px !important; max-width: 100% !important; overflow: hidden !important; }
 
             .insight-card { padding: 16px 14px !important; border-radius: 16px !important; }
@@ -522,10 +563,27 @@
         </div>
     </div>
 
+    <div class="map-container">
+        <div class="map-card">
+            <div class="map-header">
+                <h3 id="spotMapTitle">🗺️ แผนที่จุดการกระจายโรค (Spot Map 18 อำเภอ จ.กาฬสินธุ์)</h3>
+                <div class="map-legend">
+                    <span>ขนาด/สีจุด:</span>
+                    <span class="badge case-zero">0 ราย</span>
+                    <span class="badge case-low">1–10</span>
+                    <span class="badge case-med">11–30</span>
+                    <span class="badge case-high">&gt; 30</span>
+                    <button class="map-reset-btn" onclick="selectDistrict('ทั้งหมด')" type="button">🔄 ภาพรวมจังหวัด</button>
+                </div>
+            </div>
+            <div id="vpdSpotMap"></div>
+        </div>
+    </div>
+
     <div class="charts-container">
-        <div class="chart-card">
+        <div class="chart-card" id="areaChartCard">
             <h3 id="areaChartTitle">📊 จำนวนผู้ป่วยรายอำเภอ (18 อำเภอ จ.กาฬสินธุ์)</h3>
-            <div class="canvas-container">
+            <div class="canvas-container" id="areaCanvasWrap">
                 <canvas id="areaChart"></canvas>
             </div>
         </div>
@@ -723,7 +781,29 @@ const KALASIN_DISTRICTS = [
     "ยางตลาด", "ร่องคำ", "สมเด็จ", "สหัสขันธ์", "สามชัย",
     "หนองกุงศรี", "ห้วยผึ้ง", "ห้วยเม็ก"
 ];
+const KALASIN_COORDS = {
+    "เมืองกาฬสินธุ์": [16.4328, 103.5066],
+    "กมลาไสย": [16.3384, 103.5756],
+    "ยางตลาด": [16.4022, 103.3731],
+    "กุฉินารายณ์": [16.5410, 104.0500],
+    "สมเด็จ": [16.7046, 103.7494],
+    "ท่าคันโท": [16.9400, 103.2444],
+    "หนองกุงศรี": [16.6558, 103.2939],
+    "ห้วยเม็ก": [16.5898, 103.2355],
+    "สหัสขันธ์": [16.7200, 103.5668],
+    "คำม่วง": [16.9233, 103.6317],
+    "เขาวง": [16.7000, 104.0900],
+    "นาคู": [16.7415, 104.0610],
+    "นามน": [16.5752, 103.7866],
+    "ดอนจาน": [16.4707, 103.7120],
+    "ร่องคำ": [16.2740, 103.7540],
+    "ฆ้องชัย": [16.2607, 103.4746],
+    "สามชัย": [16.8531, 103.5330],
+    "ห้วยผึ้ง": [16.6042, 103.8747]
+};
 const AGE_ORDER = ["<1", "1-4", "5-9", "10-14", "15-19", "20-29", "30-39", "40-49", "50-59", "60+"];
+let spotMapInst = null;
+let spotLayerGroup = null;
 
 function yearKeys() {
     const base = new Set(['2568', '2569', '2570', ...Object.keys(VPD_DATA.years || {})]);
@@ -1024,6 +1104,12 @@ function renderCharts() {
         vals = sortedT.map(x => x.cases);
     }
 
+    const wrap = document.getElementById('areaCanvasWrap');
+    if (wrap) {
+        const dynH = Math.max(360, labels.length * 25);
+        wrap.style.height = dynH + 'px';
+    }
+
     areaChartInst = new Chart(document.getElementById('areaChart').getContext('2d'), {
         type: 'bar',
         data: {
@@ -1049,7 +1135,7 @@ function renderCharts() {
             },
             scales: {
                 x: { beginAtZero: true, suggestedMax: Math.max(...vals, 5) * 1.18, ticks: { precision: 0 } },
-                y: { ticks: { font: { family: "'Prompt'", size: 11.5 } }, grid: { display: false } }
+                y: { ticks: { autoSkip: false, font: { family: "'Prompt'", size: 11.5 } }, grid: { display: false } }
             }
         }
     });
@@ -1253,6 +1339,95 @@ window.addEventListener('scroll', () => {
     if (btn) btn.classList.toggle('show', window.scrollY > 300);
 }, { passive: true });
 
+function renderSpotMap() {
+    const el = document.getElementById('vpdSpotMap');
+    if (!el || typeof L === 'undefined') {
+        if (el) el.innerHTML = '<div style="padding:24px;text-align:center;color:#64748b;">ไม่สามารถโหลดแผนที่ Leaflet ได้ในขณะนี้</div>';
+        return;
+    }
+
+    if (!spotMapInst) {
+        spotMapInst = L.map('vpdSpotMap', { scrollWheelZoom: false }).setView([16.58, 103.64], 9);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18
+        }).addTo(spotMapInst);
+        spotLayerGroup = L.layerGroup().addTo(spotMapInst);
+    } else {
+        spotMapInst.closePopup();
+        spotLayerGroup.clearLayers();
+    }
+
+    const dis = diseaseObj() || { cases: 0 };
+    const dists = getDistrictSummary(dis);
+    const maxCases = Math.max(...dists.map(d => d.cases), 1);
+    const meta = DISEASE_META[selectedDisease] || DISEASE_META['all_vpd'];
+    document.getElementById('spotMapTitle').textContent =
+        `🗺️ แผนที่จุดการกระจายโรค (Spot Map 18 อำเภอ) · ${meta.short}` +
+        (selectedDistrict !== 'ทั้งหมด' ? ` — อ.${selectedDistrict}` : '');
+
+    const boundsPts = [];
+    dists.forEach(d => {
+        const coords = KALASIN_COORDS[d.district];
+        if (!coords) return;
+        boundsPts.push(coords);
+        const c = d.cases;
+        const isSel = selectedDistrict === d.district;
+        const color = c > 30 ? '#be123c' : c > 10 ? '#ea580c' : c > 0 ? '#f59e0b' : '#10b981';
+        const radius = c === 0 ? 7 : Math.round(9 + (Math.sqrt(c) / Math.sqrt(maxCases)) * 20);
+
+        const marker = L.circleMarker(coords, {
+            radius: isSel ? Math.max(radius + 4, 16) : radius,
+            color: isSel ? '#4c0519' : '#ffffff',
+            weight: isSel ? 3 : 2,
+            fillColor: color,
+            fillOpacity: selectedDistrict === 'ทั้งหมด' || isSel ? 0.85 : 0.35
+        });
+
+        const topTambons = [...d.tambons]
+            .filter(t => t.cases > 0)
+            .sort((a, b) => b.cases - a.cases)
+            .slice(0, 5)
+            .map(t => `ต.${t.name}: <b>${t.cases}</b> ราย`)
+            .join('<br>');
+
+        marker.bindPopup(
+            `<div style="font-family:'Prompt',sans-serif;font-size:12.5px;line-height:1.5;">` +
+            `<strong style="color:#881337;font-size:14px;">อ.${d.district}</strong><br>` +
+            `ผู้ป่วยสะสม: <b style="color:${color};">${c.toLocaleString()} ราย</b> (เสียชีวิต ${d.deaths} ราย)` +
+            (topTambons ? `<hr style="margin:6px 0;border:0;border-top:1px dashed #cbd5e1;"><b>ตำบลที่พบสูงสุด:</b><br>${topTambons}` : '') +
+            `</div>`,
+            { autoPan: false }
+        );
+
+        const showPermanent = isSel || (window.innerWidth > 768 && c > 0 && c >= maxCases * 0.35);
+        marker.bindTooltip(`${d.district} (${c})`, {
+            permanent: showPermanent,
+            direction: 'top',
+            offset: [0, -Math.min(radius, 12)],
+            className: 'spot-label'
+        });
+
+        marker.on('click', () => {
+            if (selectedDistrict !== d.district) selectDistrict(d.district);
+        });
+
+        marker.addTo(spotLayerGroup);
+        if (isSel) marker.openPopup();
+    });
+
+    setTimeout(() => {
+        spotMapInst.invalidateSize();
+        if (selectedDistrict !== 'ทั้งหมด' && KALASIN_COORDS[selectedDistrict]) {
+            spotMapInst.setView(KALASIN_COORDS[selectedDistrict], 11, { animate: true });
+        } else if (boundsPts.length) {
+            spotMapInst.fitBounds(boundsPts, { padding: [26, 26], animate: true });
+        } else {
+            spotMapInst.setView([16.58, 103.64], 9, { animate: true });
+        }
+    }, 80);
+}
+
 function renderNoDataBanner() {
     const has = yearHasData(selectedYear);
     const banner = document.getElementById('noDataBanner');
@@ -1266,7 +1441,7 @@ function renderNoDataBanner() {
         document.getElementById('subtitle').textContent =
             `จังหวัดกาฬสินธุ์ | ปี พ.ศ. ${selectedYear} · ยังไม่มีข้อมูลในระบบ DDC`;
     }
-    document.querySelectorAll('.context-banner, .kpi-container, .grid-container, .trend-container, .charts-container, .insights-container, .table-container, .btn-download')
+    document.querySelectorAll('.context-banner, .kpi-container, .grid-container, .trend-container, .map-container, .charts-container, .insights-container, .table-container, .btn-download')
         .forEach(el => { el.style.display = has ? '' : 'none'; });
 }
 
@@ -1278,6 +1453,7 @@ function renderAll() {
     renderKPIs();
     renderDistrictGrid();
     renderWeeklyChart();
+    renderSpotMap();
     renderCharts();
     renderInsights();
     renderTable();
