@@ -235,7 +235,7 @@ def empty_disease_entry(base_districts):
             d: {
                 "cases": 0,
                 "deaths": 0,
-                "tambons": [{"name": t, "cases": 0, "deaths": 0} for t in sorted(ts)]
+                "tambons": [{"name": t, "cases": 0, "deaths": 0, "villages": {}} for t in sorted(ts)]
             }
             for d, ts in sorted(base_districts.items())
         }
@@ -292,11 +292,11 @@ def extract_sheet29_snapshot(c29, base_districts):
     while len(weekly) > 52 and weekly[-1] == 0:
         weekly.pop()
 
-    # Tambon & District table
+    # Tambon, District & Village (หมู่) table
     _, t_rows = c29.get_summary("ตำบล")
     dist_map = {}
     for d, ts in base_districts.items():
-        dist_map[d] = {t: {"cases": 0, "deaths": 0} for t in ts}
+        dist_map[d] = {t: {"cases": 0, "deaths": 0, "villages": {}} for t in ts}
 
     for r in t_rows:
         m_name = (r[0] or "").strip()
@@ -308,18 +308,29 @@ def extract_sheet29_snapshot(c29, base_districts):
         if t_name in NULLS:
             t_name = "ไม่ระบุ"
         tmap = dist_map.setdefault(d_name, {})
-        t_entry = tmap.setdefault(t_name, {"cases": 0, "deaths": 0})
+        t_entry = tmap.setdefault(t_name, {"cases": 0, "deaths": 0, "villages": {}})
         if m_name.startswith("รวมผู้ป่วย"):
             t_entry["cases"] = val
         elif m_name.startswith("รวมผู้เสียชีวิต"):
             t_entry["deaths"] = val
+        elif m_name.startswith("หมู่ ") and val > 0:
+            moo_num = m_name.replace("หมู่ ", "").strip()
+            t_entry["villages"][moo_num] = val
 
     districts_out = {}
     for d_name in sorted(dist_map.keys()):
-        tambons = [
-            {"name": tn, "cases": tv["cases"], "deaths": tv["deaths"]}
-            for tn, tv in sorted(dist_map[d_name].items())
-        ]
+        tambons = []
+        for tn, tv in sorted(dist_map[d_name].items()):
+            vmap = dict(tv["villages"])
+            v_sum = sum(vmap.values())
+            if tv["cases"] > v_sum:
+                vmap["0"] = tv["cases"] - v_sum
+            tambons.append({
+                "name": tn,
+                "cases": tv["cases"],
+                "deaths": tv["deaths"],
+                "villages": vmap
+            })
         districts_out[d_name] = {
             "cases": sum(x["cases"] for x in tambons),
             "deaths": sum(x["deaths"] for x in tambons),
