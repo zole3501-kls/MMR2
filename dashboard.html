@@ -142,6 +142,7 @@
         .scope-btn[data-vac="pcv"]  { --v1: #115e59; --v2: #134e4a; --vt: #ecfdf5; --vb: #99f6e4; --vi: #0f766e; --vg: rgba(17, 94, 89, 0.50); }
         .scope-btn[data-vac="epi"]  { --v1: #a21caf; --v2: #701a75; --vt: #fdf4ff; --vb: #f5d0fe; --vi: #a21caf; --vg: rgba(162, 28, 175, 0.50); }
         .scope-btn[data-vac="flu"]  { --v1: #d97706; --v2: #b45309; --vt: #fffbeb; --vb: #fde68a; --vi: #b45309; --vg: rgba(217, 119, 6, 0.50); }
+        .scope-btn[data-vac="home"] { --v1: #0f766e; --v2: #115e59; --vt: #f0fdfa; --vb: #99f6e4; --vi: #0f766e; --vg: rgba(15, 118, 110, 0.40); }
         .scope-btn[data-vac="vpd"]  { --v1: #be123c; --v2: #881337; --vt: #fff1f2; --vb: #fecdd3; --vi: #be123c; --vg: rgba(190, 18, 60, 0.50); }
         .scope-btn[data-vac] {
             background: linear-gradient(180deg, #ffffff 0%, var(--vt) 170%);
@@ -612,6 +613,7 @@
                 font-size: 12px !important;
                 text-decoration: none !important;
             }
+            .scope-group.nav-group .scope-btn[data-vac="home"],
             .scope-group.nav-group .scope-btn[data-vac="vpd"] {
                 grid-column: 1 / -1 !important;
             }
@@ -1172,6 +1174,7 @@
         <div class="scope-group nav-group">
             <span class="scope-label">🗂️ เมนู / แดชบอร์ด</span>
             <div class="scope-pills">
+                <a class="scope-btn" data-vac="home" href="index.html" title="กลับสู่หน้าแรกเลือก 5 เมนู">หน้าหลัก</a>
                 <button class="scope-btn active" data-vac="mmr2" type="button" aria-current="page">MMR2</button>
                 <a class="scope-btn" data-vac="pcv" href="PCVdashboard.html">PCV</a>
                 <a class="scope-btn" data-vac="epi" href="EPIdashboard.html">EPI</a>
