@@ -503,6 +503,99 @@ def verify_years(years_out):
 
 
 VPD_BLOCK_RE = re.compile(r'const VPD_DATA = \{[\s\S]*?\n\};')
+VAC_REF_BLOCK_RE = re.compile(r'const VPD_VAC_REF = \{[\s\S]*?\};')
+
+
+def extract_vaccine_coverage_ref(git_dir):
+    """ดึง % ความครอบคลุมวัคซีนรายอำเภอจาก dashboard.html, EPIdashboard.html, Fludashboard.html"""
+    from collections import defaultdict
+    out = {}
+    mmr_path = os.path.join(git_dir, 'dashboard.html')
+    if os.path.exists(mmr_path):
+        txt = open(mmr_path, encoding='utf-8').read()
+        blocks = re.findall(r'"(25\d\d)"\s*:\s*\{\s*datecom:\s*"([^"]*)"\s*,\s*rows:\s*`(.*?)`\s*\}', txt, re.S)
+        by_yr = {y: (dc, rows) for y, dc, rows in blocks}
+        if by_yr:
+            yr = "2569" if "2569" in by_yr else sorted(by_yr.keys())[-1]
+            dc, rows_txt = by_yr[yr]
+            agg = defaultdict(lambda: [0, 0])
+            for ln in rows_txt.strip().splitlines():
+                cols = ln.split(",")
+                if len(cols) < 12:
+                    continue
+                dist = cols[1].strip()
+                for q in range(4):
+                    agg[dist][0] += int(float(cols[4 + q * 2] or 0))
+                    agg[dist][1] += int(float(cols[5 + q * 2] or 0))
+            out["mmr2"] = {
+                "label": f"MMR2 (ปีงบฯ {yr})",
+                "href": "dashboard.html",
+                "datecom": dc,
+                "districts": {d: round(v / t * 100, 2) if t > 0 else 0.0 for d, (t, v) in sorted(agg.items())}
+            }
+
+    epi_path = os.path.join(git_dir, 'EPIdashboard.html')
+    if os.path.exists(epi_path):
+        txt = open(epi_path, encoding='utf-8').read()
+        blocks = re.findall(r'"(25\d\d)"\s*:\s*\{\s*datecom:\s*"([^"]*)"\s*,\s*rows:\s*`(.*?)`\s*\}', txt, re.S)
+        by_yr = {y: (dc, rows) for y, dc, rows in blocks}
+        r11_m = re.search(r"const R11\s*=\s*\[(.*?)\];", txt, re.S)
+        r21_m = re.search(r"const R21\s*=\s*\[(.*?)\];", txt, re.S)
+        if by_yr and r11_m and r21_m:
+            yr = "2569" if "2569" in by_yr else sorted(by_yr.keys())[-1]
+            dc, rows_txt = by_yr[yr]
+            r11_keys = re.findall(r"\[\s*'([^']+)'", r11_m.group(1))
+            r21_keys = re.findall(r"\[\s*'([^']+)'", r21_m.group(1))
+            targets = {}
+            if "mmr" in r11_keys:
+                targets["mmr"] = ("MMR 9 เดือน", 0, 1 + r11_keys.index("mmr"))
+            if "hbv3" in r11_keys:
+                targets["hbv3"] = ("HBV 6 เดือน", 0, 1 + r11_keys.index("hbv3"))
+            if "dtp4" in r21_keys:
+                targets["dtp4"] = ("DTP 1 ปี 6 เดือน", 18, 19 + r21_keys.index("dtp4"))
+            if "opv4" in r21_keys:
+                targets["opv4"] = ("OPV 1 ปี 6 เดือน", 18, 19 + r21_keys.index("opv4"))
+            if "je2" in r21_keys:
+                targets["je2"] = ("LAJE/JE 1 ปี", 18, 19 + r21_keys.index("je2"))
+            agg = {k: defaultdict(lambda: [0, 0]) for k in targets}
+            for ln in rows_txt.strip().splitlines():
+                cols = ln.split(",")
+                if len(cols) < 100:
+                    continue
+                dist = cols[1].strip()
+                for q in range(4):
+                    base = 4 + q * 24
+                    for k, (_, t_slot, v_slot) in targets.items():
+                        agg[k][dist][0] += int(float(cols[base + t_slot] or 0))
+                        agg[k][dist][1] += int(float(cols[base + v_slot] or 0))
+            for k, (lbl, _, _) in targets.items():
+                out[k] = {
+                    "label": f"{lbl} (ปีงบฯ {yr})",
+                    "href": "EPIdashboard.html",
+                    "datecom": dc,
+                    "districts": {d: round(v / t * 100, 2) if t > 0 else 0.0 for d, (t, v) in sorted(agg[k].items())}
+                }
+
+    flu_path = os.path.join(git_dir, 'Fludashboard.html')
+    if os.path.exists(flu_path):
+        raw = open(flu_path, encoding='utf-8').read()
+        m_dc = re.search(r'datecom:\s*"([^"]*)"', raw)
+        m_rows = re.search(r'const FLU_DATA\s*=\s*\{[\s\S]*?rows:\s*`(\[[\s\S]*?\])`', raw)
+        if m_rows:
+            rows = json.loads(m_rows.group(1))
+            agg = defaultdict(lambda: [0, 0])
+            for r in rows:
+                d = (r.get("district") or "").strip()
+                if d:
+                    agg[d][0] += int(float(r.get("v11t", 0) or 0) + float(r.get("v12t", 0) or 0))
+                    agg[d][1] += int(float(r.get("v11v", 0) or 0) + float(r.get("v12v", 0) or 0))
+            out["flu"] = {
+                "label": "วัคซีนไข้หวัดใหญ่ (สปสช.)",
+                "href": "Fludashboard.html",
+                "datecom": m_dc.group(1) if m_dc else "",
+                "districts": {d: round(v / t * 100, 2) if t > 0 else 0.0 for d, (t, v) in sorted(agg.items())}
+            }
+    return out
 
 
 def render_vpd_block(datecom, years_out):
@@ -511,7 +604,7 @@ def render_vpd_block(datecom, years_out):
     return f"const VPD_DATA = {{\n  datecom: {d_js},\n  years: {y_js}\n}};"
 
 
-def update_html(new_block):
+def update_html(new_block, vac_ref=None):
     print("📝 กำลังเขียนข้อมูลลงใน VPDdashboard.html...")
     with open(HTML_PATH, 'r', encoding='utf-8', newline='') as f:
         html_content = f.read()
@@ -521,6 +614,9 @@ def update_html(new_block):
         print("❌ ไม่พบบล็อก VPD_DATA ใน VPDdashboard.html")
         sys.exit(1)
     new_html = VPD_BLOCK_RE.sub(lambda m: new_block, html_content, count=1)
+    if vac_ref and VAC_REF_BLOCK_RE.search(new_html):
+        vac_js = "const VPD_VAC_REF = " + json.dumps(vac_ref, ensure_ascii=False, separators=(",", ":")) + ";"
+        new_html = VAC_REF_BLOCK_RE.sub(lambda m: vac_js, new_html, count=1)
     with open(HTML_PATH, 'w', encoding='utf-8', newline='') as f:
         f.write(new_html)
     print("✅ อัปเดต VPDdashboard.html สำเร็จ!")
@@ -576,7 +672,8 @@ def main():
     thai_yr = now_bkk.year + 543
     datecom = f"ข้อมูล ณ วันที่ {now_bkk.day} {THAI_MONTHS[now_bkk.month]} {thai_yr} เวลา {now_bkk.strftime('%H:%M')} น."
 
-    update_html(render_vpd_block(datecom, years_out))
+    vac_ref = extract_vaccine_coverage_ref(GIT_DIR)
+    update_html(render_vpd_block(datecom, years_out), vac_ref=vac_ref)
     git_ok = run_git(datecom)
     if not git_ok:
         sys.exit(1)
