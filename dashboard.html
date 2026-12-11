@@ -1777,7 +1777,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.1 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.2 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -2000,7 +2000,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2641,7 +2641,7 @@
     let mmr2BoundaryLayer = null;
     let mmr2VpdLayer = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.5.1';
+    const APP_VERSION = 'v2.5.2';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -4654,27 +4654,19 @@
         }).filter(x => x.pct !== null);
 
         const pass95 = grpList.filter(x => x.pct >= 95).sort((a, b) => b.pct - a.pct);
-        const near95 = grpList.filter(x => x.pct >= 90 && x.pct < 95).sort((a, b) => b.pct - a.pct);
         const needFollow = grpList.filter(x => x.g95 > 0).sort((a, b) => b.g95 - a.g95 || a.pct - b.pct);
         const unitLbl = m.isAllDist ? 'อ.' : 'แห่ง';
 
         lines.push(`━━━━━━━━━━━━━━━`);
         if (pass95.length > 0) {
-            const pNames = pass95.slice(0, 3).map(x => `${x.name} ${x.pct.toFixed(0)}%`).join(', ');
-            lines.push(`🌟 ≥95% (${pass95.length}${unitLbl}): ${pNames}${pass95.length > 3 ? `..` : ''}`);
-        }
-        if (near95.length > 0 && pass95.length < 4) {
-            const nNames = near95.slice(0, 3).map(x => `${x.name} ${x.pct.toFixed(0)}%`).join(', ');
-            lines.push(`📌 90–94% (${near95.length}${unitLbl}): ${nNames}${near95.length > 3 ? `..` : ''}`);
+            const pNames = pass95.map(x => `${x.name} ${x.pct.toFixed(1)}% (${x.m}/${x.t})`).join(', ');
+            lines.push(`🌟 ≥95% (${pass95.length}${unitLbl}): ${pNames}`);
         }
         if (needFollow.length > 0) {
-            lines.push(`🚨 เร่งติดตาม (ขาด 95% มากสุด):`);
-            needFollow.slice(0, 4).forEach(x => {
-                lines.push(`• ${x.name} ${x.pct.toFixed(1)}% (${x.m}/${x.t} · ขาด ${x.g95})`);
+            lines.push(`🚨 <95% ครบทั้ง ${needFollow.length} ${m.isAllDist ? 'อำเภอ' : 'แห่ง'} (เรียงขาดมาก→น้อย):`);
+            needFollow.forEach((x, i) => {
+                lines.push(`${i + 1}.${x.name} ${x.pct.toFixed(1)}% (${x.m}/${x.t} ขาด${x.g95})`);
             });
-            if (needFollow.length > 4) {
-                lines.push(`  (+อีก ${needFollow.length - 4} ${unitLbl} <95%)`);
-            }
         } else {
             lines.push(`✅ ทุก${m.isAllDist ? 'อำเภอ' : 'หน่วยบริการ'}ผ่านเกณฑ์ 95% แล้ว`);
         }
