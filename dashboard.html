@@ -1777,7 +1777,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.0 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.1 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -2000,7 +2000,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2641,7 +2641,7 @@
     let mmr2BoundaryLayer = null;
     let mmr2VpdLayer = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.5.0';
+    const APP_VERSION = 'v2.5.1';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -4573,39 +4573,137 @@
         document.body.style.overflow = '';
     };
 
+    function shortThaiDate(datecom) {
+        if (!datecom) return '-';
+        const mMap = {
+            'มกราคม': 'ม.ค.', 'กุมภาพันธ์': 'ก.พ.', 'มีนาคม': 'มี.ค.', 'เมษายน': 'เม.ย.',
+            'พฤษภาคม': 'พ.ค.', 'มิถุนายน': 'มิ.ย.', 'กรกฎาคม': 'ก.ค.', 'สิงหาคม': 'ส.ค.',
+            'กันยายน': 'ก.ย.', 'ตุลาคม': 'ต.ค.', 'พฤศจิกายน': 'พ.ย.', 'ธันวาคม': 'ธ.ค.'
+        };
+        let s = String(datecom);
+        Object.keys(mMap).forEach(full => { s = s.replace(full, mMap[full]); });
+        s = s.replace(/\b25(\d{2})\b/, '$1').replace(/\s*เวลา\s*/, ' ').replace(/\s*น\.$/, '');
+        return s.trim();
+    }
+
+    function shortQuarterTag() {
+        if (selectedQuarter === 'all') return 'ทั้งปี';
+        if (selectedQuarter === 'insp1') return 'Q1+2';
+        if (selectedQuarter === 'insp2') return 'Q1-3';
+        return 'Q' + selectedQuarter;
+    }
+
+    function shortPlaceName(name, isDistrict) {
+        if (!name) return '';
+        if (isDistrict) return name === 'เมืองกาฬสินธุ์' ? 'เมืองฯ' : name;
+        return name.replace(/^โรงพยาบาลส่งเสริมสุขภาพตำบล/, 'รพ.สต.').replace(/^โรงพยาบาล/, 'รพ.');
+    }
+
+    function buildCompactLineText(isExec) {
+        const m = buildExecutiveSummaryModel();
+        const areaTag = m.isAllDist ? 'ทั้งจังหวัด' : 'อ.' + shortPlaceName(selectedDistrict, true);
+        const agShort = selectedAgency === 'ทั้งหมด' ? '' : ' · ' + selectedAgency.replace('สำนักงานสาธารณสุขจังหวัด', 'สสจ.').replace('องค์การบริหารส่วนจังหวัด', 'อบจ.');
+        const qTag = shortQuarterTag();
+        const dateShort = shortThaiDate(HDC_DATA[selectedYear].datecom);
+
+        const yoyShort = m.yoy.available
+            ? `📉 เทียบปี ${String(m.yoy.prevYear).slice(-2)}: ${m.yoy.diff > 0 ? '+' : ''}${m.yoy.diff.toFixed(2)}% (${m.yoy.qLabel})`
+            : '';
+
+        const headerTitle = isExec
+            ? `📑 ผู้บริหาร MMR2 กาฬสินธุ์ (${APP_VERSION})`
+            : `📊 MMR2 กาฬสินธุ์ (${APP_VERSION})`;
+
+        const lines = [
+            headerTitle,
+            `📍 ${areaTag} · ปี ${String(selectedYear).slice(-2)} ${qTag}${agShort}`,
+            `🕒 ณ ${dateShort}`,
+            `━━━━━━━━━━━━━━━`
+        ];
+        if (isExec) {
+            lines.push(`${m.verdict.badge.split('·')[0].trim()}`);
+        }
+        lines.push(`🎯 เป้า ${m.sumT.toLocaleString()} | 💉 ฉีด ${m.sumM.toLocaleString()} (${m.pct.toFixed(2)}%)`);
+        if (yoyShort) lines.push(yoyShort);
+        lines.push(`⏳ ไม่ฉีด ${m.unvac.toLocaleString()} | ขาด 90%: ${m.gap90.toLocaleString()} | 95%: ${m.gap95.toLocaleString()}`);
+
+        if (m.agencies.length >= 2) {
+            const agParts = m.agencies.map(a => {
+                const sn = a.name.replace('สำนักงานสาธารณสุขจังหวัด', 'สสจ.').replace('องค์การบริหารส่วนจังหวัด', 'อบจ.');
+                return `${sn} ${a.pct !== null ? a.pct.toFixed(1) + '%' : '-'}`;
+            });
+            lines.push(`🏛️ ${agParts.join(' | ')}`);
+        }
+
+        // สรุปกลุ่มผลงานรายอำเภอหรือรายหน่วย (กระชับ 1 หน้าจอมือถือ)
+        const grp = {};
+        m.filtered.forEach(it => {
+            const k = m.isAllDist ? it.district : it.unit;
+            if (!grp[k]) grp[k] = { t: 0, m: 0 };
+            grp[k].t += it.target;
+            grp[k].m += it.mmr2;
+        });
+        const grpList = Object.keys(grp).map(k => {
+            const t = grp[k].t, mm = grp[k].m;
+            return {
+                name: shortPlaceName(k, m.isAllDist),
+                t, m: mm,
+                pct: t > 0 ? (mm / t) * 100 : null,
+                g95: calcGapToTarget(t, mm, 95)
+            };
+        }).filter(x => x.pct !== null);
+
+        const pass95 = grpList.filter(x => x.pct >= 95).sort((a, b) => b.pct - a.pct);
+        const near95 = grpList.filter(x => x.pct >= 90 && x.pct < 95).sort((a, b) => b.pct - a.pct);
+        const needFollow = grpList.filter(x => x.g95 > 0).sort((a, b) => b.g95 - a.g95 || a.pct - b.pct);
+        const unitLbl = m.isAllDist ? 'อ.' : 'แห่ง';
+
+        lines.push(`━━━━━━━━━━━━━━━`);
+        if (pass95.length > 0) {
+            const pNames = pass95.slice(0, 3).map(x => `${x.name} ${x.pct.toFixed(0)}%`).join(', ');
+            lines.push(`🌟 ≥95% (${pass95.length}${unitLbl}): ${pNames}${pass95.length > 3 ? `..` : ''}`);
+        }
+        if (near95.length > 0 && pass95.length < 4) {
+            const nNames = near95.slice(0, 3).map(x => `${x.name} ${x.pct.toFixed(0)}%`).join(', ');
+            lines.push(`📌 90–94% (${near95.length}${unitLbl}): ${nNames}${near95.length > 3 ? `..` : ''}`);
+        }
+        if (needFollow.length > 0) {
+            lines.push(`🚨 เร่งติดตาม (ขาด 95% มากสุด):`);
+            needFollow.slice(0, 4).forEach(x => {
+                lines.push(`• ${x.name} ${x.pct.toFixed(1)}% (${x.m}/${x.t} · ขาด ${x.g95})`);
+            });
+            if (needFollow.length > 4) {
+                lines.push(`  (+อีก ${needFollow.length - 4} ${unitLbl} <95%)`);
+            }
+        } else {
+            lines.push(`✅ ทุก${m.isAllDist ? 'อำเภอ' : 'หน่วยบริการ'}ผ่านเกณฑ์ 95% แล้ว`);
+        }
+
+        if (isExec && m.paretoN > 0 && m.unvac > 0) {
+            lines.push(`🎯 Top${m.paretoN} รพ.สต.: ${m.paretoSum}/${m.unvac} คน (${m.paretoShare.toFixed(0)}%)`);
+        }
+
+        const vpd = getLatestVpdYearData();
+        if (vpd && vpd.totals) {
+            if (m.isAllDist) {
+                const distStats = getDistrictStatsMap();
+                const riskD = Object.keys(vpd.districts || {}).filter(d => distStats[d] && distStats[d].pct !== null && distStats[d].pct < 95);
+                const riskTxt = riskD.slice(0, 2).map(d => shortPlaceName(d, true)).join(',');
+                lines.push(`🦠 VPD${String(vpd.year).slice(-2)}: หัด ${vpd.totals.measles || 0}, คางทูม ${vpd.totals.mumps || 0}${riskTxt ? ` (เสี่ยง: ${riskTxt}..)` : ''}`);
+            } else if (vpd.districts && vpd.districts[selectedDistrict]) {
+                const r = vpd.districts[selectedDistrict];
+                lines.push(`🦠 VPD อ.${shortPlaceName(selectedDistrict, true)}: ${formatVpdDiseaseText(r)}`);
+            }
+        }
+
+        lines.push(`🔗 https://zole3501-kls.github.io/MMR2/dashboard.html`);
+        return lines.join('\n');
+    }
+
     window.copyExecBrief = function() {
         if (!yearHasData(selectedYear)) { showToast('ยังไม่มีข้อมูลสำหรับคัดลอก'); return; }
-        const m = buildExecutiveSummaryModel();
-        const areaText = m.isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : `อำเภอ${selectedDistrict}`;
-        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
-        const pass95Units = (m.bands['100'] || 0) + (m.bands['95-99'] || 0);
-        const lines = [
-            `📑 สรุปข้อมูลผู้บริหาร · วัคซีน MMR2 (${APP_VERSION})`,
-            `📍 ${areaText} · ${agencyText}`,
-            `📅 ปีงบฯ ${selectedYear} (${quarterLabel()}) | ข้อมูล ณ ${HDC_DATA[selectedYear].datecom}`,
-            `──────────────────`,
-            `${m.verdict.badge}`,
-            `🎯 เป้าหมาย ${m.sumT.toLocaleString()} คน | 💉 ฉีดได้ ${m.sumM.toLocaleString()} คน (${m.pct.toFixed(2)}%)`,
-            `⏳ ยังไม่ได้ฉีด ${m.unvac.toLocaleString()} คน (ขาด 90%: ${m.gap90.toLocaleString()} · ขาด 95%: ${m.gap95.toLocaleString()} คน)`,
-            `🏢 ผ่านเกณฑ์ ≥95%: ${pass95Units}/${m.totalWithPct} หน่วยบริการ`
-        ];
-        if (m.agencies.length) {
-            lines.push('', '🏛️ เทียบสังกัด:');
-            m.agencies.forEach(a => {
-                lines.push(`• ${a.name}: ${a.pct !== null ? a.pct.toFixed(2) + '%' : '-'} (${a.m}/${a.t} · ขาด 95%: ${a.gap95} คน)`);
-            });
-        }
-        if (m.priorityAreas.length) {
-            lines.push('', `🚨 จุดเน้นเร่งติดตาม (${m.isAllDist ? 'อำเภอ' : 'หน่วยบริการ'}):`);
-            m.priorityAreas.slice(0, 5).forEach((x, i) => {
-                lines.push(`${i + 1}. ${x.name}: ${x.pct.toFixed(2)}% (ขาด 95%: ${x.gap95} คน)`);
-            });
-        }
-        if (m.paretoN > 0 && m.unvac > 0) {
-            lines.push('', `📌 Focus Top ${m.paretoN} รพ.สต. ครอบคลุม ${m.paretoShare.toFixed(1)}% ของเด็กที่ยังไม่ได้ฉีด (${m.paretoSum}/${m.unvac} คน)`);
-        }
-        lines.push('', '🔗 ดูรายละเอียด: https://zole3501-kls.github.io/MMR2/dashboard.html');
-        copyTextWithFeedback(lines.join('\n'), 'btnCopyExecLine', '📋 คัดลอกสรุปผู้บริหาร (LINE)', '📋 คัดลอกสรุปผู้บริหารสำหรับส่ง LINE แล้ว');
+        const text = buildCompactLineText(true);
+        copyTextWithFeedback(text, 'btnCopyExecLine', '📋 คัดลอกสรุปผู้บริหาร (LINE)', '📋 คัดลอกสรุปผู้บริหาร (พอดี 1 หน้าจอ) แล้ว');
     };
 
     window.printExecSummary = function() {
@@ -4938,70 +5036,8 @@
             showToast('ยังไม่มีข้อมูลสำหรับคัดลอก');
             return;
         }
-        const filteredData = getFilteredData();
-        let sumT = 0, sumM = 0;
-        filteredData.forEach(it => { sumT += it.target; sumM += it.mmr2; });
-        const pct = sumT > 0 ? (sumM / sumT) * 100 : 0;
-        const unvac = Math.max(0, sumT - sumM);
-        const gap90 = calcGapToTarget(sumT, sumM, 90);
-        const gap95 = calcGapToTarget(sumT, sumM, 95);
-
-        const yoy = computeYoYComparison(filteredData);
-        let yoyLine = '';
-        if (yoy.available) {
-            const sign = yoy.diff > 0 ? '+' : '';
-            yoyLine = ` (${sign}${yoy.diff.toFixed(2)}% เทียบปี ${yoy.prevYear} ช่วง ${yoy.qLabel})`;
-        }
-
-        const isAllDist = (selectedDistrict === 'ทั้งหมด');
-        const areaName = isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : `อำเภอ${selectedDistrict}`;
-        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
-
-        // สรุปกลุ่มผลงานรายอำเภอหรือรายหน่วยบริการ
-        const grp = {};
-        filteredData.forEach(it => {
-            const k = isAllDist ? it.district : it.unit;
-            if (!grp[k]) grp[k] = { t: 0, m: 0 };
-            grp[k].t += it.target;
-            grp[k].m += it.mmr2;
-        });
-        const list = Object.keys(grp).map(k => {
-            const t = grp[k].t, m = grp[k].m;
-            return { name: k, t, m, pct: t > 0 ? (m / t) * 100 : null, g90: calcGapToTarget(t, m, 90), g95: calcGapToTarget(t, m, 95) };
-        }).filter(x => x.pct !== null);
-
-        const pass95 = list.filter(x => x.pct >= 95).sort((a, b) => b.pct - a.pct);
-        const under90 = list.filter(x => x.pct < 90).sort((a, b) => a.pct - b.pct);
-        const labelUnit = isAllDist ? 'อำเภอ' : 'หน่วยบริการ';
-
-        const lines = [
-            `📊 สรุปความครอบคลุมวัคซีน MMR2 (${APP_VERSION})`,
-            `📍 ${areaName} · ${agencyText}`,
-            `📅 ปีงบฯ ${selectedYear} (${quarterLabel()})`,
-            `🕒 ข้อมูล HDC ณ วันที่ ${HDC_DATA[selectedYear].datecom}`,
-            `──────────────────`,
-            `🎯 เป้าหมาย: ${sumT.toLocaleString()} คน`,
-            `💉 ฉีดแล้ว: ${sumM.toLocaleString()} คน (${pct.toFixed(2)}%)${yoyLine}`,
-            `⏳ ยังไม่ได้ฉีด: ${unvac.toLocaleString()} คน`,
-            `   • เกณฑ์ 90% (HDC): ${gap90 > 0 ? 'ขาดอีก ' + gap90.toLocaleString() + ' คน' : '✅ ผ่านเกณฑ์แล้ว'}`,
-            `   • เกณฑ์ 95% (กำจัดโรคหัด): ${gap95 > 0 ? 'ขาดอีก ' + gap95.toLocaleString() + ' คน' : '✅ ผ่านเกณฑ์แล้ว'}`
-        ];
-
-        if (pass95.length > 0) {
-            const topNames = pass95.slice(0, 8).map(x => `${x.name} (${x.pct.toFixed(1)}%)`).join(', ');
-            lines.push(``, `🌟 ผ่านเกณฑ์ ≥95% (${pass95.length} ${labelUnit}): ${topNames}${pass95.length > 8 ? ` และอีก ${pass95.length - 8} แห่ง` : ''}`);
-        }
-        if (under90.length > 0) {
-            lines.push(``, `⚠️ ต้องเร่งติดตาม <90% (${under90.length} ${labelUnit}):`);
-            under90.slice(0, 10).forEach((x, idx) => {
-                lines.push(`${idx + 1}. ${x.name}: ${x.pct.toFixed(2)}% (${x.m}/${x.t} · ขาด 90%: ${x.g90}, ขาด 95%: ${x.g95} คน)`);
-            });
-            if (under90.length > 10) lines.push(`... และอีก ${under90.length - 10} ${labelUnit}`);
-        }
-        lines.push(``, `🔗 ดูรายละเอียด: https://zole3501-kls.github.io/MMR2/dashboard.html`);
-
-        const text = lines.join('\n');
-        copyTextWithFeedback(text, 'btnCopyLine', '📋 คัดลอกสรุปส่ง LINE', '📋 คัดลอกสรุปสำหรับส่ง LINE แล้ว');
+        const text = buildCompactLineText(false);
+        copyTextWithFeedback(text, 'btnCopyLine', '📋 คัดลอกสรุปส่ง LINE', '📋 คัดลอกสรุปสำหรับส่ง LINE (1 หน้าจอมือถือ) แล้ว');
     };
 
     function fallbackCopyText(text, onSuccess) {
