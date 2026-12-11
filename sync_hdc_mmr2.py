@@ -177,11 +177,23 @@ def fetch_hdc_data(year):
 
 
 HDC_BLOCK_RE = re.compile(r'const HDC_DATA = \{[\s\S]*?\n\};')
+MMR2_VPD_REF_RE = re.compile(r'const MMR2_VPD_REF = \{[\s\S]*?\};')
 YEAR_ENTRY_RE = re.compile(
     r'"(\d{4})":\s*\{\s*datecom:\s*(null|"(?:[^"\\]|\\.)*"),\s*rows:\s*`([\s\S]*?)`'
     r'(?:,\s*note:\s*(null|"(?:[^"\\]|\\.)*"))?\s*\}'
 )
 LEGACY_RE = re.compile(r'const rawData = `([\s\S]*?)`;')
+
+KNOWN_DISTRICTS = (
+    'เมืองกาฬสินธุ์', 'กมลาไสย', 'กุฉินารายณ์', 'คำม่วง', 'ฆ้องชัย', 'ดอนจาน',
+    'ท่าคันโท', 'นาคู', 'นามน', 'ยางตลาด', 'ร่องคำ', 'สมเด็จ',
+    'สหัสขันธ์', 'สามชัย', 'หนองกุงศรี', 'ห้วยผึ้ง', 'ห้วยเม็ก', 'เขาวง'
+)
+MMR_VPD_DISEASES = {
+    'measles': ('Measles', 'Measles with complication'),
+    'rubella': ('Rubella,  Rubella without complication', 'Congenital rubella syndrome'),
+    'mumps': ('Mumps',),
+}
 
 
 def parse_row_metadata(line, metadata_map):
@@ -232,9 +244,121 @@ def parse_existing(html_content):
     sys.exit(1)
 
 
+def load_sibling_metadata(git_dir, metadata_map):
+    """ยืมเมตาดาต้าอำเภอ/สังกัดของหน่วยบริการที่ยังขาด จากแดชบอร์ด EPI/PCV ใน repo เดียวกัน"""
+    added = 0
+    siblings = (
+        ('EPIdashboard.html', re.compile(r'const EPI_DATA = \{[\s\S]*?\n\};')),
+        ('PCVdashboard.html', re.compile(r'const PCV_DATA = \{[\s\S]*?\n\};')),
+    )
+    for fname, block_re in siblings:
+        fpath = os.path.join(git_dir, fname)
+        if not os.path.exists(fpath):
+            continue
+        try:
+            content = open(fpath, 'r', encoding='utf-8').read()
+        except OSError:
+            continue
+        block = block_re.search(content)
+        if not block:
+            continue
+        for m in YEAR_ENTRY_RE.finditer(block.group(0)):
+            for line in m.group(3).split('\n'):
+                line = line.strip()
+                if not line:
+                    continue
+                parts = line.split(',')
+                if len(parts) < 4:
+                    continue
+                unit_full = parts[2].strip()
+                hospcode = unit_full.split(':')[0].strip() if ':' in unit_full else unit_full
+                district = parts[1].strip()
+                if hospcode and district and hospcode not in metadata_map:
+                    parse_row_metadata(line, metadata_map)
+                    added += 1
+    if added:
+        print(f"ℹ️  ยืมเมตาดาต้าหน่วยบริการเพิ่มเติมจาก EPI/PCV ได้ {added} หน่วย")
+
+
+def infer_district_from_item(item, unit_name):
+    """พยายามระบุชื่ออำเภอจากฟิลด์ใน API หรือชื่อหน่วยบริการ"""
+    for key in ('district_name', 'amphur_name', 'amp_name', 'district', 'amphur'):
+        val = (item.get(key) or '').strip()
+        if val:
+            clean = re.sub(r'^(อำเภอ|อ\.)\s*', '', val).strip()
+            for d in KNOWN_DISTRICTS:
+                if d in clean or clean in d:
+                    return d
+    for d in KNOWN_DISTRICTS:
+        if d in unit_name:
+            return d
+    return ''
+
+
+def infer_agency_from_item(item):
+    """ระบุสังกัดหน่วยบริการใหม่ (สสจ. หรือ อบจ.)"""
+    for key in ('department_name', 'organization_type_name', 'ministry_name', 'agency', 'a_name'):
+        val = (item.get(key) or '').strip()
+        if 'อบจ' in val or 'องค์การบริหารส่วนจังหวัด' in val:
+            return 'องค์การบริหารส่วนจังหวัด'
+    return 'สำนักงานสาธารณสุขจังหวัด'
+
+
+def build_mmr2_vpd_ref(git_dir):
+    """ดึงสรุปสถานการณ์โรคหัด/หัดเยอรมัน/คางทูมรายอำเภอจาก VPDdashboard.html"""
+    vpd_path = os.path.join(git_dir, 'VPDdashboard.html')
+    if not os.path.exists(vpd_path):
+        return None
+    try:
+        raw = open(vpd_path, 'r', encoding='utf-8').read()
+    except OSError:
+        return None
+    idx = raw.find('const VPD_DATA')
+    if idx < 0:
+        return None
+    chunk = raw[idx:]
+    m_dc = re.search(r'datecom:\s*"([^"]*)"', chunk)
+    m_yr = re.search(r'const VPD_DATA\s*=\s*\{[\s\S]*?years:\s*(\{[\s\S]*?\})\s*\};', chunk)
+    if not m_yr:
+        return None
+    try:
+        vpd_years = json.loads(m_yr.group(1))
+    except json.JSONDecodeError:
+        return None
+
+    years_out = {}
+    for y in sorted(vpd_years.keys(), reverse=True)[:3]:
+        dis = (vpd_years.get(y) or {}).get('diseases', {})
+        totals = {'measles': 0, 'rubella': 0, 'mumps': 0}
+        dists = {}
+        for cat, dkeys in MMR_VPD_DISEASES.items():
+            for dk in dkeys:
+                dobj = dis.get(dk)
+                if not dobj:
+                    continue
+                totals[cat] += int(dobj.get('cases', 0) or 0)
+                for dname, dinfo in (dobj.get('districts') or {}).items():
+                    c = int((dinfo or {}).get('cases', 0) or 0)
+                    if c > 0:
+                        dists.setdefault(dname, {})
+                        dists[dname][cat] = dists[dname].get(cat, 0) + c
+        years_out[y] = {'totals': totals, 'districts': dists}
+
+    if not years_out:
+        return None
+    latest_y = sorted(years_out.keys(), reverse=True)[0]
+    return {
+        'datecom': m_dc.group(1) if m_dc else '',
+        'latestYear': latest_y,
+        'years': years_out,
+    }
+
+
 def generate_year_rows(inner_data, metadata_map):
     """สร้างแถวข้อมูล 12 คอลัมน์: idx,district,code:name,agency,t1,m1,t2,m2,t3,m3,t4,m4"""
     rows_data = []
+    max_idx = max((v[0] for v in metadata_map.values() if isinstance(v[0], int) and v[0] < 999), default=0)
+    unresolved_units = []
 
     for item in inner_data:
         a_code = (item.get('a_code') or '').strip()
@@ -249,16 +373,26 @@ def generate_year_rows(inner_data, metadata_map):
         if a_code in metadata_map:
             idx, district, unit_full, agency = metadata_map[a_code]
         else:
-            idx = 999
-            district = ""
+            max_idx += 1
+            idx = max_idx
             a_name = (item.get('a_name') or '').strip()
             unit_name_clean = a_name.split(':')[1].strip() if ':' in a_name else a_name
             unit_full = f"{a_code}:{unit_name_clean}"
-            agency = "สำนักงานสาธารณสุขจังหวัด"
+            district = infer_district_from_item(item, unit_name_clean)
+            agency = infer_agency_from_item(item)
+            if not district:
+                district = "ไม่ระบุอำเภอ"
+                unresolved_units.append(f"{a_code}:{unit_name_clean}")
+            else:
+                print(f"ℹ️  พบหน่วยบริการใหม่ {unit_full} -> ระบุอำเภออัตโนมัติ: {district} ({agency})")
             metadata_map[a_code] = (idx, district, unit_full, agency)
 
         cells = [str(idx), district, unit_full, agency] + [fmt_num(v) for v in values]
         rows_data.append((idx, ','.join(cells)))
+
+    if unresolved_units:
+        print(f"⚠️  พบหน่วยบริการใหม่ {len(unresolved_units)} แห่งที่ยังไม่ทราบอำเภอ (ตั้งค่าเป็น 'ไม่ระบุอำเภอ'): "
+              + ', '.join(unresolved_units))
 
     rows_data.sort(key=lambda x: x[0])
     return '\n'.join(line for _, line in rows_data)
@@ -340,7 +474,7 @@ def render_hdc_block(years):
     return 'const HDC_DATA = {\n' + ',\n'.join(parts) + '\n};'
 
 
-def update_html(years):
+def update_html(years, vpd_ref=None):
     print("📝 แก้ไขไฟล์ dashboard.html...")
     with open(HTML_PATH, 'r', encoding='utf-8') as f:
         html_content = f.read()
@@ -354,6 +488,11 @@ def update_html(years):
     else:
         print("❌ ไม่พบตำแหน่งสำหรับเขียนบล็อกข้อมูล")
         sys.exit(1)
+
+    if vpd_ref and MMR2_VPD_REF_RE.search(new_html):
+        vpd_js = 'const MMR2_VPD_REF = ' + json.dumps(vpd_ref, ensure_ascii=False, separators=(',', ':')) + ';'
+        new_html = MMR2_VPD_REF_RE.sub(lambda m: vpd_js, new_html, count=1)
+        print(f"🔗 อัปเดตข้อมูลอ้างอิง VPD ({vpd_ref.get('latestYear')}) ใน dashboard.html แล้ว")
 
     with open(HTML_PATH, 'w', encoding='utf-8') as f:
         f.write(new_html)
@@ -421,6 +560,7 @@ def main():
     with open(HTML_PATH, 'r', encoding='utf-8') as f:
         html_content = f.read()
     metadata_map, years = parse_existing(html_content)
+    load_sibling_metadata(GIT_DIR, metadata_map)
 
     # ปีที่รายงานยังไม่มีวัคซีน MMR2 ไม่เอามาแสดง รวมถึงของเดิมที่ค้างอยู่ในไฟล์
     obsolete = sorted(y for y in years if int(y) < MMR2_FIRST_YEAR)
@@ -466,7 +606,8 @@ def main():
         print("❌ ไม่มีข้อมูลปีงบประมาณใดเลย ทั้งจาก API และของเดิม — ยกเลิกการเขียนไฟล์")
         sys.exit(1)
 
-    update_html(years)
+    vpd_ref = build_mmr2_vpd_ref(GIT_DIR)
+    update_html(years, vpd_ref=vpd_ref)
     git_ok = run_git(years)
 
     print("=" * 60)
