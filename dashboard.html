@@ -1244,6 +1244,9 @@
             .exec-trend-grid { grid-template-columns: 1fr !important; }
             .exec-modal-actions { width: 100% !important; }
             .exec-modal-actions button { flex: 1 1 auto !important; justify-content: center !important; font-size: 11.5px !important; padding: 7px 10px !important; }
+            .jpg-preview-toolbar { flex-direction: column !important; align-items: stretch !important; }
+            .jpg-mode-pills, .jpg-action-group { width: 100% !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .jpg-mode-btn, .jpg-btn-act { justify-content: center !important; text-align: center !important; padding: 7px 6px !important; font-size: 11px !important; }
         }
 
         /* Actionable Gap Cell, Clickable Row & Unit Q1-Q4 Modal */
@@ -1333,7 +1336,7 @@
         .exec-btn-mini.jpg:hover { background: #0369a1; }
         .exec-btn-mini:disabled { opacity: 0.65; cursor: wait; }
 
-        /* สำหรับสร้างภาพ JPG คุณภาพสูง (บังคับเลย์เอาต์ Desktop 920px แม้กดจากมือถือ) */
+        /* สำหรับสร้างภาพ JPG คุณภาพสูง (รองรับทั้งโหมดแนวตั้ง 540px อ่านชัดบนมือถือ และแนวนอน 920px) */
         .exec-export-capture {
             width: 920px !important; max-width: 920px !important; max-height: none !important;
             overflow: visible !important; border-radius: 18px !important;
@@ -1347,12 +1350,76 @@
         .exec-export-capture .exec-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         .exec-export-capture .exec-trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         .exec-export-capture .unit-modal-body { padding: 18px 22px !important; }
+
+        /* โหมดการ์ดแนวตั้ง (540px, ตัวอักษรใหญ่พิเศษ อ่านคมชัดทันทีในหน้าจอมือถือ/LINE โดยไม่ต้องซูม) */
+        .exec-export-capture.exec-export-portrait { width: 540px !important; max-width: 540px !important; }
+        .exec-export-portrait .unit-modal-head { padding: 18px 20px !important; }
+        .exec-export-portrait .unit-modal-title { font-size: 21px !important; line-height: 1.3 !important; }
+        .exec-export-portrait .unit-modal-meta { font-size: 13.5px !important; gap: 4px 10px !important; margin-top: 6px !important; }
+        .exec-export-portrait .unit-modal-body { padding: 18px 18px !important; }
+        .exec-export-portrait .exec-verdict-box { padding: 15px 16px !important; }
+        .exec-export-portrait .exec-verdict-badge { font-size: 15.5px !important; }
+        .exec-export-portrait .exec-verdict-text { font-size: 14.5px !important; line-height: 1.65 !important; }
+        .exec-export-portrait .exec-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+        .exec-export-portrait .exec-kpi-box { padding: 12px 10px !important; }
+        .exec-export-portrait .exec-kpi-lbl { font-size: 13px !important; }
+        .exec-export-portrait .exec-kpi-val { font-size: 28px !important; }
+        .exec-export-portrait .exec-kpi-sub { font-size: 12px !important; line-height: 1.4 !important; }
+        .exec-export-portrait .exec-thermo-head { font-size: 13.5px !important; }
+        .exec-export-portrait .exec-thermo-labels { font-size: 12px !important; }
+        .exec-export-portrait .exec-two-col { grid-template-columns: 1fr !important; gap: 12px !important; }
+        .exec-export-portrait .exec-panel { padding: 14px 15px !important; }
+        .exec-export-portrait .exec-panel h4 { font-size: 15.5px !important; }
+        .exec-export-portrait .exec-stack-legend { font-size: 12.5px !important; gap: 6px 12px !important; }
+        .exec-export-portrait .exec-mini-table th { font-size: 12.5px !important; padding: 7px 6px !important; }
+        .exec-export-portrait .exec-mini-table td { font-size: 13px !important; padding: 8px 6px !important; }
+        .exec-export-portrait .exec-rank-item { font-size: 13.5px !important; padding: 8px 10px !important; }
+        .exec-export-portrait .exec-rank-meta { font-size: 12px !important; }
+        .exec-export-portrait .exec-rank-val { font-size: 13.5px !important; }
+        .exec-export-portrait .exec-pareto-banner { font-size: 13px !important; padding: 9px 11px !important; }
+        .exec-export-portrait .exec-trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+        .exec-export-portrait .exec-rec-box { padding: 15px 16px !important; }
+        .exec-export-portrait .exec-rec-box h4 { font-size: 15.5px !important; }
+        .exec-export-portrait .exec-rec-list { font-size: 14px !important; line-height: 1.68 !important; }
+        .exec-export-portrait .exec-export-footer { font-size: 12px !important; padding: 12px 18px !important; flex-wrap: wrap; gap: 4px 10px; }
+
         .exec-export-footer {
             padding: 10px 22px 14px; border-top: 1px dashed #cbd5e1;
             display: flex; justify-content: space-between; align-items: center;
             font-size: 11.5px; color: #64748b; font-weight: 600; background: #f8fafc;
             border-radius: 0 0 16px 16px;
         }
+
+        /* Modal แสดงตัวอย่างรูป JPG สำหรับมือถือ / LINE (กดค้างบันทึก, แชร์, หรือดาวน์โหลด) */
+        .jpg-preview-dialog { max-width: 680px; }
+        .jpg-tip-banner {
+            background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a;
+            border-radius: 12px; padding: 10px 13px; font-size: 12.5px; font-weight: 600;
+            line-height: 1.5; margin-bottom: 12px;
+        }
+        .jpg-preview-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .jpg-mode-pills { display: inline-flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 999px; border: 1px solid #cbd5e1; }
+        .jpg-mode-btn {
+            border: none; background: transparent; color: #475569; padding: 5px 11px; border-radius: 999px;
+            font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+        }
+        .jpg-mode-btn.active { background: #1e1b4b; color: #ffffff; }
+        .jpg-action-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .jpg-btn-act {
+            border: none; padding: 8px 14px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+            font-size: 12.5px; font-weight: 600; cursor: pointer; color: #ffffff; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .jpg-btn-act.share { background: linear-gradient(135deg, #06c755 0%, #059669 100%); }
+        .jpg-btn-act.dl { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); }
+        .jpg-preview-frame {
+            background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px;
+            text-align: center; max-height: 60vh; overflow-y: auto;
+        }
+        .jpg-preview-frame img {
+            max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); -webkit-touch-callout: default; user-select: auto;
+        }
+        .jpg-preview-meta { margin-top: 8px; font-size: 11.5px; color: #64748b; text-align: center; font-weight: 500; }
 
         .exec-verdict-box {
             border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid #cbd5e1;
@@ -1536,7 +1603,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.1 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.2 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1736,7 +1803,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -1756,6 +1823,36 @@
             <button type="button" class="unit-modal-close" onclick="closeExecSummary()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
         </div>
         <div class="unit-modal-body" id="execModalBody"></div>
+    </div>
+</div>
+
+<!-- Modal แสดงตัวอย่างรูป JPG สำหรับบันทึก / แชร์ (รองรับมือถือ & LINE Browser) -->
+<div class="unit-modal-backdrop" id="jpgPreviewModal" role="dialog" aria-modal="true" aria-labelledby="jpgPreviewTitle" style="z-index:10002;" onclick="if(event.target===this) closeJpgPreview()">
+    <div class="unit-modal-dialog jpg-preview-dialog">
+        <div class="unit-modal-head">
+            <div>
+                <h2 class="unit-modal-title" id="jpgPreviewTitle">🖼️ ภาพสรุปผู้บริหารพร้อมบันทึก / แชร์</h2>
+                <div class="unit-modal-meta" id="jpgPreviewSub">ความคมชัดสูง อ่านง่ายบนมือถือ</div>
+            </div>
+            <button type="button" class="unit-modal-close" onclick="closeJpgPreview()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+        <div class="unit-modal-body">
+            <div class="jpg-tip-banner">📱 <strong>วิธีบันทึกบนมือถือ / LINE:</strong> กดปุ่ม <strong>แชร์ / ส่งเข้า LINE</strong> หรือ <strong>ดาวน์โหลด</strong> ด้านล่าง (หากเปิดในแอป LINE สามารถ<strong>กดค้างที่รูปภาพ</strong> แล้วเลือก <em>"บันทึกรูปภาพ"</em> ได้ทันที)</div>
+            <div class="jpg-preview-toolbar">
+                <div class="jpg-mode-pills" role="group" aria-label="เลือกรูปแบบภาพ">
+                    <button type="button" class="jpg-mode-btn active" id="jpgModePortrait" onclick="exportExecJpg('portrait')">📱 แนวตั้ง (ชัดบนมือถือ)</button>
+                    <button type="button" class="jpg-mode-btn" id="jpgModeWide" onclick="exportExecJpg('wide')">🖥️ แนวนอน (920px)</button>
+                </div>
+                <div class="jpg-action-group">
+                    <button type="button" class="jpg-btn-act share" id="btnShareJpg" onclick="shareExportedJpg()">📤 แชร์ / ส่ง LINE</button>
+                    <button type="button" class="jpg-btn-act dl" id="btnDownloadJpg" onclick="downloadExportedJpg()">⬇️ ดาวน์โหลด (.jpg)</button>
+                </div>
+            </div>
+            <div class="jpg-preview-frame">
+                <img id="jpgPreviewImg" alt="ภาพสรุปข้อมูลผู้บริหาร MMR2" />
+            </div>
+            <div class="jpg-preview-meta" id="jpgPreviewMeta"></div>
+        </div>
     </div>
 </div>
 
@@ -2340,7 +2437,7 @@
     let trendChartInst = null;
     let unitQuarterChartInst = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.3.1';
+    const APP_VERSION = 'v2.3.2';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -3713,6 +3810,8 @@
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            const jpgM = document.getElementById('jpgPreviewModal');
+            if (jpgM && jpgM.classList.contains('open')) { closeJpgPreview(); return; }
             const unitM = document.getElementById('unitModal');
             if (unitM && unitM.classList.contains('open')) closeUnitModal();
             const execM = document.getElementById('execModal');
@@ -4099,14 +4198,82 @@
         });
     }
 
-    window.exportExecJpg = async function() {
+    let currentJpgExport = null;
+    let currentJpgMode = 'portrait';
+
+    function canvasToJpegBlob(canvas, quality) {
+        return new Promise((resolve) => {
+            if (canvas.toBlob) {
+                canvas.toBlob(b => resolve(b), 'image/jpeg', quality);
+            } else {
+                resolve(null);
+            }
+        }).then(blob => {
+            if (blob) return blob;
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const parts = dataUrl.split(',');
+            const bin = atob(parts[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return new Blob([arr], { type: 'image/jpeg' });
+        });
+    }
+
+    window.closeJpgPreview = function() {
+        const prevModal = document.getElementById('jpgPreviewModal');
+        if (prevModal) prevModal.classList.remove('open');
+        const execModal = document.getElementById('execModal');
+        if (!execModal || !execModal.classList.contains('open')) {
+            document.body.style.overflow = '';
+        }
+    };
+
+    window.downloadExportedJpg = function() {
+        if (!currentJpgExport) return;
+        const link = document.createElement('a');
+        link.download = currentJpgExport.filename;
+        link.href = currentJpgExport.blobUrl || currentJpgExport.dataUrl;
+        link.rel = 'noopener';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => { if (link.parentNode) link.parentNode.removeChild(link); }, 300);
+        showToast('⬇️ กำลังดาวน์โหลดไฟล์ ' + currentJpgExport.filename);
+    };
+
+    window.shareExportedJpg = async function() {
+        if (!currentJpgExport || !currentJpgExport.blob) return;
+        try {
+            const file = new File([currentJpgExport.blob], currentJpgExport.filename, { type: 'image/jpeg' });
+            if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+                await navigator.share({
+                    files: [file],
+                    title: 'สรุปข้อมูลผู้บริหาร วัคซีน MMR2 จังหวัดกาฬสินธุ์'
+                });
+                showToast('📤 แชร์รูปภาพสำเร็จ');
+                return;
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+        showToast('💡 เบราว์เซอร์นี้ไม่รองรับปุ่มแชร์ กรุณากดค้างที่รูปภาพเพื่อบันทึกหรือกดดาวน์โหลด');
+    };
+
+    window.exportExecJpg = async function(modeOverride) {
         if (!yearHasData(selectedYear)) { showToast('ยังไม่มีข้อมูลสำหรับส่งออกรูปภาพ'); return; }
         const modal = document.getElementById('execModal');
         if (!modal || !modal.classList.contains('open')) openExecSummary();
 
+        const mode = modeOverride || currentJpgMode || 'portrait';
+        currentJpgMode = mode;
+
         const btn = document.getElementById('btnExportExecJpg');
         const origLabel = '🖼️ ส่งออกรูปภาพ (JPG)';
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังสร้างภาพ JPG...'; }
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังสร้างภาพ...'; }
+        const pBtn = document.getElementById('jpgModePortrait');
+        const wBtn = document.getElementById('jpgModeWide');
+        if (pBtn) pBtn.classList.toggle('active', mode === 'portrait');
+        if (wBtn) wBtn.classList.toggle('active', mode === 'wide');
 
         let stage = null;
         try {
@@ -4114,40 +4281,79 @@
             const dialog = modal.querySelector('.exec-modal-dialog');
             const clone = dialog.cloneNode(true);
             clone.classList.add('exec-export-capture');
+            if (mode === 'portrait') clone.classList.add('exec-export-portrait');
 
+            const targetW = mode === 'portrait' ? 540 : 920;
             const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
             const foot = document.createElement('div');
             foot.className = 'exec-export-footer';
-            foot.innerHTML = `<span>MMR2 Dashboard ${APP_VERSION} · สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์</span><span>ส่งออกเมื่อ ${nowStr}</span>`;
+            foot.innerHTML = `<span>MMR2 Dashboard ${APP_VERSION} · สสจ.กาฬสินธุ์</span><span>ส่งออกเมื่อ ${nowStr}</span>`;
             clone.appendChild(foot);
 
             stage = document.createElement('div');
-            stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:920px;background:#ffffff;z-index:-1;pointer-events:none;';
+            stage.style.cssText = `position:fixed;left:-10000px;top:0;width:${targetW}px;background:#ffffff;z-index:-1;pointer-events:none;`;
             stage.appendChild(clone);
             document.body.appendChild(stage);
 
             if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            const rawH = Math.max(400, clone.scrollHeight);
+            // ป้องกันภาพแตกหรือขาวบน iOS/Android จากข้อจำกัดขนาด Canvas สูงสุด
+            const maxByDim = Math.min(3800 / targetW, 3800 / rawH);
+            const maxByArea = Math.sqrt(14000000 / (targetW * rawH));
+            const safeScale = Math.max(1.5, Math.min(3, maxByDim, maxByArea));
+
             const canvas = await h2c(clone, {
-                scale: 2,
+                scale: safeScale,
                 backgroundColor: '#ffffff',
                 useCORS: true,
                 logging: false,
-                windowWidth: 1000
+                windowWidth: targetW + 60
             });
 
             const qSlug = selectedQuarter === 'all' ? 'all'
                 : (selectedQuarter === 'insp1' || selectedQuarter === 'insp2' ? selectedQuarter : 'Q' + selectedQuarter);
-            const filename = `MMR2_Executive_FY${selectedYear}_${qSlug}.jpg`;
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+            const suffix = mode === 'portrait' ? '_Mobile' : '_Wide';
+            const filename = `MMR2_Executive_FY${selectedYear}_${qSlug}${suffix}.jpg`;
 
-            const link = document.createElement('a');
-            link.download = filename;
-            link.href = dataUrl;
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('🖼️ บันทึกรูปภาพสรุปผู้บริหาร (.jpg) แล้ว');
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
+            const blob = await canvasToJpegBlob(canvas, 0.98);
+            if (currentJpgExport && currentJpgExport.blobUrl) URL.revokeObjectURL(currentJpgExport.blobUrl);
+            const blobUrl = URL.createObjectURL(blob);
+            currentJpgExport = { blob, blobUrl, dataUrl, filename, width: canvas.width, height: canvas.height };
+
+            const prevModal = document.getElementById('jpgPreviewModal');
+            const imgEl = document.getElementById('jpgPreviewImg');
+            const metaEl = document.getElementById('jpgPreviewMeta');
+            const subEl = document.getElementById('jpgPreviewSub');
+            const shareBtn = document.getElementById('btnShareJpg');
+
+            if (imgEl) imgEl.src = dataUrl;
+            if (subEl) subEl.textContent = mode === 'portrait'
+                ? 'รูปแบบการ์ดแนวตั้ง (ตัวอักษรใหญ่ อ่านคมชัดบนมือถือ/LINE)'
+                : 'รูปแบบหน้ากว้าง Desktop (920px)';
+            if (metaEl) metaEl.textContent = `ไฟล์: ${filename} · ขนาดภาพ ${canvas.width} × ${canvas.height} px (${Math.round(blob.size / 1024)} KB)`;
+            if (shareBtn) {
+                let canShareFile = false;
+                try {
+                    const testFile = new File([blob], filename, { type: 'image/jpeg' });
+                    canShareFile = !!(navigator.share && (!navigator.canShare || navigator.canShare({ files: [testFile] })));
+                } catch (e) { canShareFile = false; }
+                shareBtn.style.display = canShareFile ? '' : 'none';
+            }
+
+            if (prevModal) {
+                prevModal.classList.add('open');
+                const pDialog = prevModal.querySelector('.jpg-preview-dialog');
+                if (pDialog) pDialog.scrollTop = 0;
+                document.body.style.overflow = 'hidden';
+            }
+
+            // บน Desktop ดาวน์โหลดให้อัตโนมัติทันทีด้วย ส่วนบนมือถือให้เลือกกดบันทึก/แชร์/กดค้างที่รูปได้อย่างปลอดภัย
+            if (window.innerWidth > 768 && !modeOverride) {
+                downloadExportedJpg();
+            } else {
+                showToast('🖼️ สร้างภาพสรุปผู้บริหารเรียบร้อยแล้ว');
+            }
         } catch (err) {
             console.error('JPG export failed:', err);
             showToast('ไม่สามารถสร้างรูปภาพได้ กรุณาลองใหม่อีกครั้ง');
