@@ -686,6 +686,21 @@
                 justify-content: center !important;
                 padding: 6px 6px !important;
                 font-size: 11px !important;
+                flex-direction: column !important;
+                gap: 2px !important;
+                line-height: 1.2 !important;
+                white-space: normal !important;
+                text-align: center !important;
+                min-width: 0 !important;
+            }
+            #inspectionPills .scope-btn .scope-tag {
+                font-size: 8.5px !important;
+                padding: 1px 6px !important;
+            }
+            .scope-ytd-note {
+                font-size: 11px !important;
+                padding: 8px 10px !important;
+                line-height: 1.45 !important;
             }
 
             /* เข็มวัคซีน (PCV 2 เข็ม / EPI 22 เข็ม): ปรับเป็น grid สวยงาม ไม่ล้นจอ */
@@ -1260,6 +1275,18 @@
         .unit-year-pills { display: flex; flex-wrap: wrap; gap: 8px; }
         .unit-year-pill { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 7px 12px; font-size: 12px; font-weight: 600; color: #334155; }
         .unit-year-pill.current { background: var(--t-tint1); border-color: var(--t-dom); color: var(--t-ink); }
+        .scope-ytd-note {
+            width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px;
+            padding: 9px 14px; border-radius: 12px; font-size: 12.5px; line-height: 1.5;
+            background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81;
+        }
+        .scope-ytd-note[hidden] { display: none !important; }
+        .btn-ytd-reset {
+            border: 1px solid #4338ca; background: #ffffff; color: #3730a3; padding: 4px 12px;
+            border-radius: 999px; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700;
+            cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+        }
+        .btn-ytd-reset:hover { background: #4338ca; color: #ffffff; }
         .version-footer { text-align: center; font-size: 12px; color: #64748b; margin: 18px 0 6px; font-weight: 500; }
 
     </style></head>
@@ -1271,7 +1298,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.1 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.2 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button class="btn-download" onclick="exportTableToCSV()">
@@ -1304,6 +1331,7 @@
             <span class="scope-label">📋 ตรวจราชการ</span>
             <div class="scope-pills" id="inspectionPills"></div>
         </div>
+        <div class="scope-ytd-note" id="ytdNoteBanner" hidden></div>
     </div>
 
     <div class="nodata-banner" id="noDataBanner" hidden></div>
@@ -1451,7 +1479,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.1.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.1.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 
 <!-- Modal รายละเอียดรายไตรมาส (Q1-Q4) ของหน่วยบริการ -->
@@ -2033,7 +2061,7 @@
     let agencyChartInst = null;
     let trendChartInst = null;
     let unitQuarterChartInst = null;
-    const APP_VERSION = 'v2.1.1';
+    const APP_VERSION = 'v2.1.2';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -2065,12 +2093,28 @@
         return { fy: String(fy), fq };
     }
 
+    function getCurrentYtdQuarterValue(qs) {
+        if (!qs || !qs.length) return 'all';
+        const cur = getCurrentFiscalInfo();
+        if (cur.fq === 1) return qs.includes(1) ? 1 : qs[0];
+        if (cur.fq === 2) {
+            if (qs.includes(1) && qs.includes(2)) return 'insp1';
+            return qs.includes(2) ? 2 : qs[qs.length - 1];
+        }
+        if (cur.fq === 3) {
+            if (qs.includes(1) && qs.includes(2) && qs.includes(3)) return 'insp2';
+            if (qs.includes(1) && qs.includes(2)) return 'insp1';
+            return qs[qs.length - 1];
+        }
+        return qs.length >= 2 ? 'all' : qs[0];
+    }
+
     function getDefaultQuarterForYear(y) {
         const qs = availableQuarters(y);
         if (!qs.length) return 'all';
         const cur = getCurrentFiscalInfo();
-        if (String(y) === cur.fy && qs.includes(cur.fq)) {
-            return cur.fq;
+        if (String(y) === cur.fy) {
+            return getCurrentYtdQuarterValue(qs);
         }
         return qs.length >= 2 ? 'all' : qs[0];
     }
@@ -2204,17 +2248,22 @@
 
     function quarterLabel() {
         const qs = availableQuarters(selectedYear);
+        const cur = getCurrentFiscalInfo();
+        const isCurFY = (String(selectedYear) === cur.fy);
+        const ytdVal = isCurFY ? getCurrentYtdQuarterValue(qs) : null;
+        const isYtdMode = isCurFY && (String(selectedQuarter) === String(ytdVal));
+        const ytdSuffix = isYtdMode ? ' · สะสมถึงปัจจุบัน' : '';
+
         if (selectedQuarter === 'all') {
-            return qs.length === 4 ? 'ทั้งปีงบประมาณ (ไตรมาส 1-4)' : 'รวมไตรมาส ' + qs.join(', ');
+            return (qs.length === 4 ? 'ทั้งปีงบประมาณ (ไตรมาส 1-4)' : 'รวมไตรมาส ' + qs.join(', ')) + ytdSuffix;
         }
         if (selectedQuarter === 'insp1') {
-            return 'ตรวจราชการรอบที่ 1 (ไตรมาส 1+2)';
+            return 'ตรวจราชการรอบที่ 1 (ไตรมาส 1+2)' + ytdSuffix;
         }
         if (selectedQuarter === 'insp2') {
-            return 'ตรวจราชการรอบที่ 2 (ไตรมาส 1+2+3)';
+            return 'ตรวจราชการรอบที่ 2 (ไตรมาส 1+2+3)' + ytdSuffix;
         }
-        const cur = getCurrentFiscalInfo();
-        const isCurrentQ = (String(selectedYear) === cur.fy && Number(selectedQuarter) === cur.fq);
+        const isCurrentQ = isCurFY && Number(selectedQuarter) === cur.fq;
         return 'ไตรมาสที่ ' + selectedQuarter + (isCurrentQ ? ' (ไตรมาสปัจจุบัน)' : '');
     }
 
@@ -2241,41 +2290,64 @@
         });
 
         const quarterPills = document.getElementById('quarterPills');
+        const inspectionPills = document.getElementById('inspectionPills');
+        const ytdNoteBanner = document.getElementById('ytdNoteBanner');
         quarterPills.innerHTML = '';
+        if (inspectionPills) inspectionPills.innerHTML = '';
         const qs = availableQuarters(selectedYear);
         if (!qs.length) {
             quarterPills.innerHTML = '<span class="scope-none">— ไม่มีข้อมูลไตรมาส —</span>';
+            if (ytdNoteBanner) ytdNoteBanner.hidden = true;
             return;
         }
         const cur = getCurrentFiscalInfo();
+        const isCurFY = (String(selectedYear) === cur.fy);
+        const ytdVal = isCurFY ? getCurrentYtdQuarterValue(qs) : null;
+
         const addQuarterBtn = (value, label) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.setAttribute('data-quarter', String(value));
-            const isCurQ = (String(selectedYear) === cur.fy && Number(value) === cur.fq);
+            const isYtdTarget = isCurFY && String(value) === String(ytdVal);
             btn.className = 'scope-btn' + (String(selectedQuarter) === String(value) ? ' active' : '');
-            btn.innerHTML = label + (isCurQ ? ' <span class="scope-tag" style="padding:1px 6px;font-size:10px;">ปัจจุบัน</span>' : '');
-            if (isCurQ) btn.title = 'ไตรมาสปัจจุบันตามปฏิทินปีงบประมาณ';
+            btn.innerHTML = label + (isYtdTarget ? ' <span class="scope-tag" style="padding:1px 6px;font-size:10px;">สะสมปัจจุบัน</span>' : '');
+            if (isYtdTarget) btn.title = 'ยอดสะสมตั้งแต่ต้นปีงบประมาณจนถึงไตรมาสปัจจุบัน';
             btn.addEventListener('click', () => selectQuarter(value));
             quarterPills.appendChild(btn);
         };
         if (qs.length >= 2) addQuarterBtn('all', 'ทั้งปี');
         qs.forEach(q => addQuarterBtn(q, 'ไตรมาส ' + q));
 
-        const inspectionPills = document.getElementById('inspectionPills');
         if (inspectionPills) {
-            inspectionPills.innerHTML = '';
             const addInspBtn = (value, label, tooltip) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
+                const isYtdTarget = isCurFY && String(value) === String(ytdVal);
                 btn.className = 'scope-btn' + (String(selectedQuarter) === String(value) ? ' active' : '');
-                btn.textContent = label;
+                btn.innerHTML = label + (isYtdTarget ? ' <span class="scope-tag" style="padding:1px 6px;font-size:10px;">สะสมปัจจุบัน</span>' : '');
                 if (tooltip) btn.title = tooltip;
                 btn.addEventListener('click', () => selectQuarter(value));
                 inspectionPills.appendChild(btn);
             };
             addInspBtn('insp1', 'รอบที่ 1 (ไตรมาส 1+2)', 'ผลงานสะสมไตรมาสที่ 1 และ 2');
             addInspBtn('insp2', 'รอบที่ 2 (ไตรมาส 1+2+3)', 'ผลงานสะสมไตรมาสที่ 1, 2 และ 3');
+        }
+
+        if (ytdNoteBanner) {
+            if (!isCurFY || !yearHasData(selectedYear)) {
+                ytdNoteBanner.hidden = true;
+            } else {
+                const ytdLabels = { 1: 'ไตรมาส 1', insp1: 'ไตรมาส 1+2 (รอบที่ 1)', insp2: 'ไตรมาส 1+2+3 (รอบที่ 2)', all: 'ทั้งปี (ไตรมาส 1–4)' };
+                const ytdDesc = ytdLabels[String(ytdVal)] || ('ไตรมาส ' + cur.fq);
+                ytdNoteBanner.hidden = false;
+                if (String(selectedQuarter) === String(ytdVal)) {
+                    ytdNoteBanner.innerHTML = `<span>🕒 <strong>โหมดสะสมถึงไตรมาสปัจจุบัน (${ytdDesc}):</strong> ระบบเลือกช่วงสะสมตั้งแต่ต้นปีงบฯ ${selectedYear} จนถึงไตรมาสที่ ${cur.fq} ให้อัตโนมัติ (เป้าหมายไตรมาสปัจจุบันจะทยอยครบกำหนดฉีดตลอด 3 เดือน · สลับดูช่วงอื่นได้ด้านบน)</span>`;
+                } else {
+                    ytdNoteBanner.innerHTML = `<span>ℹ️ กำลังดูช่วง <strong>${quarterLabel()}</strong> ของปีงบฯ ${selectedYear}</span><button type="button" class="btn-ytd-reset" id="btnYtdReset">↩ กลับสู่สะสมปัจจุบัน (${ytdDesc})</button>`;
+                    const resetBtn = document.getElementById('btnYtdReset');
+                    if (resetBtn) resetBtn.addEventListener('click', () => selectQuarter(ytdVal));
+                }
+            }
         }
     }
 
