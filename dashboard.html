@@ -658,10 +658,20 @@
                 justify-content: center !important;
             }
             #quarterPills .scope-btn:not([data-quarter="all"]) {
-                padding: 6px 2px !important;
+                padding: 5px 2px !important;
                 font-size: 11px !important;
                 justify-content: center !important;
                 text-align: center !important;
+                flex-direction: column !important;
+                gap: 2px !important;
+                line-height: 1.15 !important;
+                white-space: normal !important;
+                min-width: 0 !important;
+            }
+            #quarterPills .scope-btn:not([data-quarter="all"]) .scope-tag {
+                font-size: 8.5px !important;
+                padding: 1px 5px !important;
+                line-height: 1.1 !important;
             }
 
             /* ตรวจราชการ 2 ปุ่ม: 2 คอลัมน์ 50% / 50% */
@@ -1261,7 +1271,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.0 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.1 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button class="btn-download" onclick="exportTableToCSV()">
@@ -1441,7 +1451,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.1.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.1.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 
 <!-- Modal รายละเอียดรายไตรมาส (Q1-Q4) ของหน่วยบริการ -->
@@ -2023,7 +2033,7 @@
     let agencyChartInst = null;
     let trendChartInst = null;
     let unitQuarterChartInst = null;
-    const APP_VERSION = 'v2.1.0';
+    const APP_VERSION = 'v2.1.1';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -2045,6 +2055,24 @@
         if (!target || target <= 0) return 0;
         const neededTotal = Math.ceil((target * pctGoal) / 100 - 1e-9);
         return Math.max(0, neededTotal - vaccinated);
+    }
+
+    function getCurrentFiscalInfo() {
+        const bkk = new Date(Date.now() + 7 * 3600 * 1000);
+        const m = bkk.getUTCMonth() + 1;
+        const fy = bkk.getUTCFullYear() + 543 + (m >= 10 ? 1 : 0);
+        const fq = m >= 10 ? 1 : (m <= 3 ? 2 : (m <= 6 ? 3 : 4));
+        return { fy: String(fy), fq };
+    }
+
+    function getDefaultQuarterForYear(y) {
+        const qs = availableQuarters(y);
+        if (!qs.length) return 'all';
+        const cur = getCurrentFiscalInfo();
+        if (String(y) === cur.fy && qs.includes(cur.fq)) {
+            return cur.fq;
+        }
+        return qs.length >= 2 ? 'all' : qs[0];
     }
 
     function getUseQuarters(year, qVal) {
@@ -2185,7 +2213,9 @@
         if (selectedQuarter === 'insp2') {
             return 'ตรวจราชการรอบที่ 2 (ไตรมาส 1+2+3)';
         }
-        return 'ไตรมาสที่ ' + selectedQuarter;
+        const cur = getCurrentFiscalInfo();
+        const isCurrentQ = (String(selectedYear) === cur.fy && Number(selectedQuarter) === cur.fq);
+        return 'ไตรมาสที่ ' + selectedQuarter + (isCurrentQ ? ' (ไตรมาสปัจจุบัน)' : '');
     }
 
     function renderSubtitle() {
@@ -2217,10 +2247,15 @@
             quarterPills.innerHTML = '<span class="scope-none">— ไม่มีข้อมูลไตรมาส —</span>';
             return;
         }
+        const cur = getCurrentFiscalInfo();
         const addQuarterBtn = (value, label) => {
             const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-quarter', String(value));
+            const isCurQ = (String(selectedYear) === cur.fy && Number(value) === cur.fq);
             btn.className = 'scope-btn' + (String(selectedQuarter) === String(value) ? ' active' : '');
-            btn.textContent = label;
+            btn.innerHTML = label + (isCurQ ? ' <span class="scope-tag" style="padding:1px 6px;font-size:10px;">ปัจจุบัน</span>' : '');
+            if (isCurQ) btn.title = 'ไตรมาสปัจจุบันตามปฏิทินปีงบประมาณ';
             btn.addEventListener('click', () => selectQuarter(value));
             quarterPills.appendChild(btn);
         };
@@ -2283,8 +2318,7 @@
     window.selectYear = function(y) {
         if (y === selectedYear) return;
         selectedYear = y;
-        const qs = availableQuarters(y);
-        selectedQuarter = qs.length >= 2 ? 'all' : (qs[0] || 'all');
+        selectedQuarter = getDefaultQuarterForYear(y);
         selectedDistrict = 'ทั้งหมด';
         selectedAgency = 'ทั้งหมด';
         currentPerformanceFilter = 'all';
@@ -3290,10 +3324,9 @@
         downloadLink.click(); document.body.removeChild(downloadLink);
     }
 
-    // เริ่มที่ปีล่าสุดที่มีข้อมูล (จะสลับไปปี 2570 เองเมื่อ HDC เผยแพร่ข้อมูล)
+    // เริ่มที่ปีล่าสุดที่มีข้อมูล และเปิดที่ไตรมาสปัจจุบันโดยอัตโนมัติ (ถ้าเป็นปีงบประมาณปัจจุบัน)
     selectedYear = latestYearWithData() || yearKeys()[yearKeys().length - 1];
-    const initQuarters = availableQuarters(selectedYear);
-    selectedQuarter = initQuarters.length >= 2 ? 'all' : (initQuarters[0] || 'all');
+    selectedQuarter = getDefaultQuarterForYear(selectedYear);
     refreshAll();
 </script>
 <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">▲</button>
