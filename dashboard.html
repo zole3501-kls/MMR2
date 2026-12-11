@@ -1329,6 +1329,30 @@
         .exec-btn-mini:hover { background: rgba(255, 255, 255, 0.28); }
         .exec-btn-mini.line { background: #06c755; border-color: #059669; }
         .exec-btn-mini.line:hover { background: #05b34c; }
+        .exec-btn-mini.jpg { background: #0284c7; border-color: #0369a1; }
+        .exec-btn-mini.jpg:hover { background: #0369a1; }
+        .exec-btn-mini:disabled { opacity: 0.65; cursor: wait; }
+
+        /* สำหรับสร้างภาพ JPG คุณภาพสูง (บังคับเลย์เอาต์ Desktop 920px แม้กดจากมือถือ) */
+        .exec-export-capture {
+            width: 920px !important; max-width: 920px !important; max-height: none !important;
+            overflow: visible !important; border-radius: 18px !important;
+            box-shadow: none !important; animation: none !important; background: #ffffff !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+        .exec-export-capture .unit-modal-head { position: static !important; border-radius: 16px 16px 0 0 !important; }
+        .exec-export-capture .exec-modal-actions,
+        .exec-export-capture .unit-modal-close { display: none !important; }
+        .exec-export-capture .exec-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+        .exec-export-capture .exec-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .exec-export-capture .exec-trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+        .exec-export-capture .unit-modal-body { padding: 18px 22px !important; }
+        .exec-export-footer {
+            padding: 10px 22px 14px; border-top: 1px dashed #cbd5e1;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 11.5px; color: #64748b; font-weight: 600; background: #f8fafc;
+            border-radius: 0 0 16px 16px;
+        }
 
         .exec-verdict-box {
             border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid #cbd5e1;
@@ -1512,7 +1536,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.0 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.1 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1712,7 +1736,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.1 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -1725,6 +1749,7 @@
                 <div class="unit-modal-meta" id="execModalMeta"></div>
                 <div class="exec-modal-actions">
                     <button type="button" class="exec-btn-mini line" id="btnCopyExecLine" onclick="copyExecBrief()">📋 คัดลอกสรุปผู้บริหาร (LINE)</button>
+                    <button type="button" class="exec-btn-mini jpg" id="btnExportExecJpg" onclick="exportExecJpg()">🖼️ ส่งออกรูปภาพ (JPG)</button>
                     <button type="button" class="exec-btn-mini" onclick="printExecSummary()">🖨️ พิมพ์ / PDF รายงานผู้บริหาร</button>
                 </div>
             </div>
@@ -1751,6 +1776,7 @@
 <!-- วางไลบรารีกราฟไว้ท้าย body เพื่อให้หน้าเว็บวาดขึ้นจอก่อน ไม่ต้องรอไฟล์ดาวน์โหลดตอนเปิดครั้งแรก -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 <script>
     Chart.register(ChartDataLabels);
 
@@ -2314,7 +2340,7 @@
     let trendChartInst = null;
     let unitQuarterChartInst = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.3.0';
+    const APP_VERSION = 'v2.3.1';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -4060,6 +4086,75 @@
         if (!modal || !modal.classList.contains('open')) openExecSummary();
         document.body.classList.add('printing-exec');
         window.print();
+    };
+
+    function ensureHtml2Canvas() {
+        if (typeof window.html2canvas === 'function') return Promise.resolve(window.html2canvas);
+        return new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+            s.onload = () => typeof window.html2canvas === 'function' ? resolve(window.html2canvas) : reject(new Error('html2canvas unavailable'));
+            s.onerror = () => reject(new Error('โหลดไลบรารีสร้างภาพไม่สำเร็จ'));
+            document.head.appendChild(s);
+        });
+    }
+
+    window.exportExecJpg = async function() {
+        if (!yearHasData(selectedYear)) { showToast('ยังไม่มีข้อมูลสำหรับส่งออกรูปภาพ'); return; }
+        const modal = document.getElementById('execModal');
+        if (!modal || !modal.classList.contains('open')) openExecSummary();
+
+        const btn = document.getElementById('btnExportExecJpg');
+        const origLabel = '🖼️ ส่งออกรูปภาพ (JPG)';
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังสร้างภาพ JPG...'; }
+
+        let stage = null;
+        try {
+            const h2c = await ensureHtml2Canvas();
+            const dialog = modal.querySelector('.exec-modal-dialog');
+            const clone = dialog.cloneNode(true);
+            clone.classList.add('exec-export-capture');
+
+            const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+            const foot = document.createElement('div');
+            foot.className = 'exec-export-footer';
+            foot.innerHTML = `<span>MMR2 Dashboard ${APP_VERSION} · สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์</span><span>ส่งออกเมื่อ ${nowStr}</span>`;
+            clone.appendChild(foot);
+
+            stage = document.createElement('div');
+            stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:920px;background:#ffffff;z-index:-1;pointer-events:none;';
+            stage.appendChild(clone);
+            document.body.appendChild(stage);
+
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            const canvas = await h2c(clone, {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                logging: false,
+                windowWidth: 1000
+            });
+
+            const qSlug = selectedQuarter === 'all' ? 'all'
+                : (selectedQuarter === 'insp1' || selectedQuarter === 'insp2' ? selectedQuarter : 'Q' + selectedQuarter);
+            const filename = `MMR2_Executive_FY${selectedYear}_${qSlug}.jpg`;
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('🖼️ บันทึกรูปภาพสรุปผู้บริหาร (.jpg) แล้ว');
+        } catch (err) {
+            console.error('JPG export failed:', err);
+            showToast('ไม่สามารถสร้างรูปภาพได้ กรุณาลองใหม่อีกครั้ง');
+        } finally {
+            if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+            if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+        }
     };
 
     let toastTimer = null;
