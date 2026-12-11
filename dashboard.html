@@ -1256,6 +1256,8 @@
             .map-head h3 { font-size: 14px !important; }
             #mmr2Map { height: 290px !important; }
             .map-legend { font-size: 10.5px !important; gap: 6px 8px !important; padding: 7px 9px !important; }
+            .map-dist-label { font-size: 8.5px !important; padding: 0.5px 3.5px !important; border-radius: 4px !important; }
+            .map-dist-label .map-dist-pct { display: none !important; }
         }
 
         /* Actionable Gap Cell, Clickable Row & Unit Q1-Q4 Modal */
@@ -1563,6 +1565,23 @@
         .map-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
         .map-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(15,23,42,0.2); display: inline-block; }
         .map-vpd-dot { width: 11px; height: 11px; border-radius: 50%; background: #be123c; border: 2px solid #ffffff; box-shadow: 0 0 0 1.5px #be123c; display: inline-block; }
+        .map-toggle-pill.label-toggle { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+        .map-toggle-pill.label-toggle input { accent-color: #4338ca; }
+        .map-dist-label-wrap { background: transparent !important; border: none !important; pointer-events: none !important; }
+        .map-dist-label {
+            display: inline-flex; align-items: center; gap: 3px;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.92); color: #0f172a;
+            border: 1px solid rgba(15, 23, 42, 0.24); border-radius: 6px;
+            padding: 1.5px 5.5px; font-family: 'Prompt', sans-serif;
+            font-size: 10.5px; font-weight: 700; line-height: 1.15; white-space: nowrap;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); pointer-events: none;
+        }
+        .map-dist-label.active {
+            background: #1e1b4b; color: #ffffff; border-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(30, 27, 75, 0.45);
+        }
+        .map-dist-pct { font-size: 9.5px; font-weight: 600; opacity: 0.88; }
 
         /* Modal แสดงตัวอย่างรูป JPG สำหรับมือถือ / LINE (กดค้างบันทึก, แชร์, หรือดาวน์โหลด) */
         .jpg-preview-dialog { max-width: 680px; }
@@ -1777,7 +1796,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.2 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.3 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1893,6 +1912,7 @@
         <div class="map-head">
             <h3>🗺️ แผนที่ความครอบคลุม MMR2 (18 อำเภอ จ.กาฬสินธุ์)</h3>
             <div class="map-controls">
+                <label class="map-toggle-pill label-toggle"><input type="checkbox" id="chkShowDistrictLabels" checked onchange="renderDistrictMap()"> 🏷️ ชื่ออำเภอ</label>
                 <label class="map-toggle-pill"><input type="checkbox" id="chkShowVpdOverlay" checked onchange="renderDistrictMap()"> แสดงจุดผู้ป่วยหัด/คางทูม (VPD)</label>
                 <button type="button" class="map-reset-btn" onclick="selectDistrict('ทั้งหมด')">🔄 ดูทั้งจังหวัด</button>
             </div>
@@ -2000,7 +2020,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.5.3 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2640,8 +2660,9 @@
     let mmr2MapInst = null;
     let mmr2BoundaryLayer = null;
     let mmr2VpdLayer = null;
+    let mmr2LabelLayer = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.5.2';
+    const APP_VERSION = 'v2.5.3';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -4178,14 +4199,17 @@
                 try { mmr2MapInst.fitBounds(mmr2BoundaryLayer.getBounds(), { padding: [14, 14] }); } catch (e) {}
             }
             mmr2VpdLayer = L.layerGroup().addTo(mmr2MapInst);
+            mmr2LabelLayer = L.layerGroup().addTo(mmr2MapInst);
         } else {
             mmr2MapInst.closePopup();
             if (mmr2VpdLayer) mmr2VpdLayer.clearLayers();
+            if (mmr2LabelLayer) mmr2LabelLayer.clearLayers();
         }
 
         const distStats = getDistrictStatsMap();
         const vpd = getLatestVpdYearData();
         const showVpd = !!(document.getElementById('chkShowVpdOverlay') && document.getElementById('chkShowVpdOverlay').checked);
+        const showLabels = !!(document.getElementById('chkShowDistrictLabels') && document.getElementById('chkShowDistrictLabels').checked);
 
         if (mmr2BoundaryLayer) {
             mmr2BoundaryLayer.setStyle(feature => {
@@ -4230,10 +4254,39 @@
                     layer.openPopup();
                 }
 
-                if (showVpd && vpdTxt && mmr2VpdLayer) {
-                    const center = layer.getBounds().getCenter();
+                const center = layer.getBounds().getCenter();
+                const hasVpdDot = !!(showVpd && vpdTxt && mmr2VpdLayer);
+                const LABEL_NUDGE = {
+                    'ฆ้องชัย': [-0.032, -0.052],
+                    'กมลาไสย': [0.002, 0.016],
+                    'ร่องคำ': [0.024, 0.040],
+                    'เมืองกาฬสินธุ์': [-0.016, -0.020],
+                    'ดอนจาน': [-0.014, 0.028],
+                    'สามชัย': [0.018, -0.024],
+                    'คำม่วง': [0.026, 0.022],
+                    'หนองกุงศรี': [0.010, -0.028],
+                    'สหัสขันธ์': [-0.014, 0.018]
+                };
+
+                if (showLabels && mmr2LabelLayer) {
+                    const nudge = LABEL_NUDGE[name] || [0, 0];
+                    const labelLat = (hasVpdDot ? center.lat - 0.017 : center.lat) + nudge[0];
+                    const labelLng = center.lng + nudge[1];
+                    const shortDist = (name === 'เมืองกาฬสินธุ์' && window.innerWidth <= 768) ? 'เมืองฯ' : name;
+                    const pctBadge = st.pct !== null ? `<span class="map-dist-pct">${st.pct.toFixed(0)}%</span>` : '';
+                    const isSel = selectedDistrict !== 'ทั้งหมด' && name === selectedDistrict;
+                    const icon = L.divIcon({
+                        className: 'map-dist-label-wrap',
+                        html: `<span class="map-dist-label${isSel ? ' active' : ''}">${shortDist}${pctBadge}</span>`,
+                        iconSize: [0, 0]
+                    });
+                    L.marker([labelLat, labelLng], { icon, interactive: false }).addTo(mmr2LabelLayer);
+                }
+
+                if (hasVpdDot) {
+                    const dotLat = showLabels ? center.lat + 0.015 : center.lat;
                     const totalCases = (vpdRec.measles || 0) + (vpdRec.rubella || 0) + (vpdRec.mumps || 0);
-                    const marker = L.circleMarker(center, {
+                    const marker = L.circleMarker([dotLat, center.lng], {
                         radius: Math.min(13, 6 + totalCases * 1.4),
                         color: '#ffffff',
                         weight: 2,
