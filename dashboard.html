@@ -1390,6 +1390,98 @@
             border-radius: 0 0 16px 16px;
         }
 
+        /* การ์ด Infographic ผู้บริหาร 720px (ตัวอักษรใหญ่ อ่านง่ายบนมือถือ/LINE โดยไม่ต้องซูม) */
+        .exec-poster {
+            width: 720px; background: #ffffff; border-radius: 22px; overflow: hidden;
+            border: 2px solid #cbd5e1; font-family: 'Prompt', sans-serif; color: #0f172a;
+            box-sizing: border-box;
+        }
+        .exec-poster-head {
+            background: linear-gradient(125deg, #1e1b4b 0%, #4338ca 52%, #6d28d9 100%);
+            color: #ffffff; padding: 24px 28px 20px;
+        }
+        .exec-poster-kicker {
+            display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32);
+            padding: 4px 14px; border-radius: 999px; font-size: 15px; font-weight: 700; margin-bottom: 10px;
+        }
+        .exec-poster-title { font-size: 27px; font-weight: 800; line-height: 1.25; margin: 0; }
+        .exec-poster-meta { font-size: 15.5px; color: #e0e7ff; margin-top: 6px; font-weight: 500; line-height: 1.45; }
+        .exec-poster-body { padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px; background: #f8fafc; }
+
+        .exec-poster-hero {
+            background: #ffffff; border-radius: 18px; padding: 18px 20px;
+            border: 2px solid #cbd5e1; display: flex; flex-direction: column; gap: 14px;
+        }
+        .exec-poster-hero.pass95 { border-color: #10b981; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%); }
+        .exec-poster-hero.pass90 { border-color: #84cc16; background: linear-gradient(180deg, #f7fee7 0%, #ffffff 55%); }
+        .exec-poster-hero.watch { border-color: #f97316; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 55%); }
+        .exec-poster-hero.urgent { border-color: #ef4444; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 55%); }
+
+        .exec-poster-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .exec-poster-pct-block { flex: 1; min-width: 0; }
+        .exec-poster-verdict { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+        .exec-poster-bigpct { font-size: 56px; font-weight: 800; line-height: 1.05; color: #1e1b4b; letter-spacing: -1px; }
+        .exec-poster-yoy {
+            display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px;
+            font-size: 15px; font-weight: 700; background: #f1f5f9; color: #334155;
+        }
+        .exec-poster-yoy.up { background: #d1fae5; color: #065f46; }
+        .exec-poster-yoy.down { background: #fee2e2; color: #b91c1c; }
+
+        .exec-poster-stats3 { width: 285px; display: flex; flex-direction: column; gap: 8px; flex: none; }
+        .exec-poster-stat {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 14px;
+            font-size: 16px; font-weight: 600; color: #334155;
+        }
+        .exec-poster-stat.gap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .exec-poster-stat strong { font-size: 21px; font-weight: 800; color: #0f172a; }
+        .exec-poster-stat.gap strong { color: #9f1239; }
+        .exec-poster-gapnote { font-size: 15px; font-weight: 700; color: #9f1239; text-align: right; }
+
+        .exec-poster-track { position: relative; height: 22px; background: #e2e8f0; border-radius: 999px; }
+        .exec-poster-fill { height: 100%; border-radius: 999px; }
+        .exec-poster-tick { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; }
+        .exec-poster-tick.t90 { left: 90%; background: #d97706; }
+        .exec-poster-tick.t95 { left: 95%; background: #059669; }
+        .exec-poster-tlegend { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 700; color: #475569; margin-top: 6px; }
+
+        .exec-poster-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .exec-poster-card {
+            background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 15px 16px;
+        }
+        .exec-poster-card h3 {
+            margin: 0 0 10px 0; font-size: 17.5px; font-weight: 800; color: #1e1b4b;
+            border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+        }
+        .exec-poster-agrow {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 15.5px;
+        }
+        .exec-poster-agrow:last-child { border-bottom: none; padding-bottom: 0; }
+        .exec-poster-agpct { font-size: 20px; font-weight: 800; }
+
+        .exec-poster-rank {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 8px 11px; border-radius: 10px; margin-bottom: 7px; font-size: 16px; font-weight: 700;
+        }
+        .exec-poster-rank:last-child { margin-bottom: 0; }
+        .exec-poster-rank.good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; }
+        .exec-poster-rank.warn { background: #fff1f2; border: 1px solid #fecdd3; color: #881337; }
+        .exec-poster-rank small { display: block; font-size: 13.5px; font-weight: 500; color: #475569; margin-top: 1px; }
+
+        .exec-poster-action {
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+            border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 14px 18px;
+        }
+        .exec-poster-action h3 { margin: 0 0 8px 0; font-size: 17.5px; font-weight: 800; color: #312e81; }
+        .exec-poster-action ul { margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6; color: #1e293b; font-weight: 500; }
+        .exec-poster-action li + li { margin-top: 4px; }
+        .exec-poster-foot {
+            background: #ffffff; border-top: 1.5px solid #e2e8f0; padding: 12px 24px;
+            display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #475569;
+        }
+
         /* Modal แสดงตัวอย่างรูป JPG สำหรับมือถือ / LINE (กดค้างบันทึก, แชร์, หรือดาวน์โหลด) */
         .jpg-preview-dialog { max-width: 680px; }
         .jpg-tip-banner {
@@ -1603,7 +1695,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.2 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.4.0 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1803,7 +1895,7 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.4.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -1840,8 +1932,8 @@
             <div class="jpg-tip-banner">📱 <strong>วิธีบันทึกบนมือถือ / LINE:</strong> กดปุ่ม <strong>แชร์ / ส่งเข้า LINE</strong> หรือ <strong>ดาวน์โหลด</strong> ด้านล่าง (หากเปิดในแอป LINE สามารถ<strong>กดค้างที่รูปภาพ</strong> แล้วเลือก <em>"บันทึกรูปภาพ"</em> ได้ทันที)</div>
             <div class="jpg-preview-toolbar">
                 <div class="jpg-mode-pills" role="group" aria-label="เลือกรูปแบบภาพ">
-                    <button type="button" class="jpg-mode-btn active" id="jpgModePortrait" onclick="exportExecJpg('portrait')">📱 แนวตั้ง (ชัดบนมือถือ)</button>
-                    <button type="button" class="jpg-mode-btn" id="jpgModeWide" onclick="exportExecJpg('wide')">🖥️ แนวนอน (920px)</button>
+                    <button type="button" class="jpg-mode-btn active" id="jpgModePortrait" onclick="exportExecJpg('poster')">📱 การ์ดผู้บริหาร (อ่านชัด)</button>
+                    <button type="button" class="jpg-mode-btn" id="jpgModeWide" onclick="exportExecJpg('wide')">📄 แบบละเอียด (920px)</button>
                 </div>
                 <div class="jpg-action-group">
                     <button type="button" class="jpg-btn-act share" id="btnShareJpg" onclick="shareExportedJpg()">📤 แชร์ / ส่ง LINE</button>
@@ -2437,7 +2529,7 @@
     let trendChartInst = null;
     let unitQuarterChartInst = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.3.2';
+    const APP_VERSION = 'v2.4.0';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -4199,7 +4291,7 @@
     }
 
     let currentJpgExport = null;
-    let currentJpgMode = 'portrait';
+    let currentJpgMode = 'poster';
 
     function canvasToJpegBlob(canvas, quality) {
         return new Promise((resolve) => {
@@ -4259,12 +4351,140 @@
         showToast('💡 เบราว์เซอร์นี้ไม่รองรับปุ่มแชร์ กรุณากดค้างที่รูปภาพเพื่อบันทึกหรือกดดาวน์โหลด');
     };
 
+    function buildExecPosterElement() {
+        const m = buildExecutiveSummaryModel();
+        const areaText = m.isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : 'อำเภอ' + selectedDistrict;
+        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+        const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+
+        let yoyCls = '';
+        let yoyText = `เทียบปี ${m.yoy.prevYear}: ไม่มีข้อมูลช่วงเดียวกัน`;
+        if (m.yoy.available) {
+            const s = m.yoy.diff > 0 ? '▲ +' : (m.yoy.diff < 0 ? '▼ ' : '');
+            yoyCls = m.yoy.diff > 0.005 ? 'up' : (m.yoy.diff < -0.005 ? 'down' : '');
+            yoyText = `${s}${m.yoy.diff.toFixed(2)}% เทียบปี ${m.yoy.prevYear} (${m.yoy.qLabel})`;
+        }
+
+        const thermoPct = Math.min(100, Math.max(0, m.pct));
+        const thermoColor = getPerfLevel(m.pct).color;
+        const pass95Units = (m.bands['100'] || 0) + (m.bands['95-99'] || 0);
+        const pass90Units = pass95Units + (m.bands['90-94'] || 0);
+        const under90Units = Math.max(0, m.totalWithPct - pass90Units);
+
+        const agHtml = m.agencies.map(a => {
+            const shortName = a.name.replace('สำนักงานสาธารณสุขจังหวัด', 'สสจ.').replace('องค์การบริหารส่วนจังหวัด', 'อบจ.');
+            const c = a.pct === null ? '#64748b' : getPerfLevel(a.pct).color;
+            return `<div class="exec-poster-agrow">
+                <div><strong>${shortName}</strong> <span style="font-size:14px;color:#64748b">(${a.m}/${a.t})</span></div>
+                <div class="exec-poster-agpct" style="color:${c}">${a.pct === null ? '-' : a.pct.toFixed(2) + '%'}</div>
+            </div>`;
+        }).join('');
+
+        const top3Html = (m.topPerformers.slice(0, 3).map((x, i) => `
+            <div class="exec-poster-rank good">
+                <div>${i + 1}. ${x.name}<small>ฉีด ${x.m.toLocaleString()} / ${x.t.toLocaleString()} คน</small></div>
+                <div style="color:#065f46;font-size:19px;">${x.pct.toFixed(2)}%</div>
+            </div>`).join('')) || '<div class="exec-poster-rank good">ไม่มีข้อมูล</div>';
+
+        const prio3Html = (m.priorityAreas.slice(0, 3).map((x, i) => `
+            <div class="exec-poster-rank warn">
+                <div>${i + 1}. ${x.name}<small>${x.pct.toFixed(2)}% (${x.m}/${x.t} คน)</small></div>
+                <div style="color:#9f1239;font-size:17px;">ขาด ${x.gap95.toLocaleString()}</div>
+            </div>`).join('')) || '<div class="exec-poster-rank good">✅ ผ่าน 95% ทุกพื้นที่</div>';
+
+        const shortRecs = [];
+        if (m.priorityAreas.length > 0) {
+            const pNames = m.priorityAreas.slice(0, 3).map(x => `${x.name} (ขาด ${x.gap95})`).join(', ');
+            shortRecs.push(`<strong>เร่งติดตามกลุ่มหลัก:</strong> ${pNames}`);
+        }
+        if (m.quickWins.length > 0) {
+            shortRecs.push(`<strong>Quick Wins:</strong> มี ${m.quickWins.length} หน่วยที่ขาด ≤ 3 คนก็ผ่าน 95%`);
+        }
+        if (m.paretoN > 0 && m.unvac > 0) {
+            shortRecs.push(`<strong>Focus Top ${m.paretoN} รพ.สต.:</strong> รวมเด็กตกหล่น ${m.paretoSum.toLocaleString()} จาก ${m.unvac.toLocaleString()} คน (${m.paretoShare.toFixed(1)}%)`);
+        }
+        if (!shortRecs.length) {
+            shortRecs.push('คงมาตรฐานความครอบคลุม ≥ 95% และติดตามเด็กย้ายเข้าใหม่ต่อเนื่อง');
+        }
+
+        const el = document.createElement('div');
+        el.className = 'exec-poster';
+        el.innerHTML = `
+            <div class="exec-poster-head">
+                <div class="exec-poster-kicker">📑 สรุปข้อมูลสำหรับผู้บริหาร · วัคซีน MMR2</div>
+                <h2 class="exec-poster-title">${areaText} · ปีงบฯ ${selectedYear}</h2>
+                <div class="exec-poster-meta">${quarterLabel()} · ${agencyText}<br>ข้อมูล HDC ณ วันที่ ${HDC_DATA[selectedYear].datecom}</div>
+            </div>
+            <div class="exec-poster-body">
+                <div class="exec-poster-hero ${m.verdict.cls}">
+                    <div class="exec-poster-hero-top">
+                        <div class="exec-poster-pct-block">
+                            <div class="exec-poster-verdict">${m.verdict.badge}</div>
+                            <div class="exec-poster-bigpct">${m.pct.toFixed(2)}%</div>
+                            <div class="exec-poster-yoy ${yoyCls}">${yoyText}</div>
+                        </div>
+                        <div class="exec-poster-stats3">
+                            <div class="exec-poster-stat"><span>🎯 เป้าหมาย</span><strong>${m.sumT.toLocaleString()}</strong></div>
+                            <div class="exec-poster-stat"><span>💉 ฉีดได้แล้ว</span><strong style="color:#065f46">${m.sumM.toLocaleString()}</strong></div>
+                            <div class="exec-poster-stat gap"><span>⏳ ยังไม่ฉีด</span><strong>${m.unvac.toLocaleString()}</strong></div>
+                            <div class="exec-poster-gapnote">ขาดถึง 90%: ${m.gap90.toLocaleString()} คน · ถึง 95%: ${m.gap95.toLocaleString()} คน</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="exec-poster-track">
+                            <div class="exec-poster-fill" style="width:${thermoPct.toFixed(2)}%;background:${thermoColor};"></div>
+                            <div class="exec-poster-tick t90"></div>
+                            <div class="exec-poster-tick t95"></div>
+                        </div>
+                        <div class="exec-poster-tlegend">
+                            <span>0%</span>
+                            <span><span style="color:#b45309">▮ เกณฑ์ HDC 90%</span> &nbsp; <span style="color:#047857">▮ กำจัดโรคหัด 95%</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exec-poster-grid2">
+                    <div class="exec-poster-card">
+                        <h3>🏢 เทียบตามสังกัด</h3>
+                        ${agHtml}
+                    </div>
+                    <div class="exec-poster-card">
+                        <h3>📊 หน่วยบริการ (${m.totalWithPct} แห่ง)</h3>
+                        <div style="font-size:17px;font-weight:700;color:#065f46;margin-bottom:5px;">✓ ผ่าน ≥95%: ${pass95Units} แห่ง (${m.totalWithPct ? ((pass95Units / m.totalWithPct) * 100).toFixed(0) : 0}%)</div>
+                        <div style="font-size:16px;font-weight:600;color:#4d7c0f;margin-bottom:5px;">• ผ่าน ≥90%: ${pass90Units} แห่ง (${m.totalWithPct ? ((pass90Units / m.totalWithPct) * 100).toFixed(0) : 0}%)</div>
+                        <div style="font-size:16px;font-weight:600;color:#b91c1c;">• ต้องติดตาม &lt;90%: ${under90Units} แห่ง</div>
+                    </div>
+                </div>
+
+                <div class="exec-poster-grid2">
+                    <div class="exec-poster-card">
+                        <h3>🏆 ${m.isAllDist ? 'ผลงานเด่น Top 3' : 'หน่วยเด่น Top 3'}</h3>
+                        ${top3Html}
+                    </div>
+                    <div class="exec-poster-card">
+                        <h3>🚨 เร่งติดตาม (ขาด 95%)</h3>
+                        ${prio3Html}
+                    </div>
+                </div>
+
+                <div class="exec-poster-action">
+                    <h3>💡 ข้อสั่งการสำคัญ</h3>
+                    <ul>${shortRecs.map(r => `<li>${r}</li>`).join('')}</ul>
+                </div>
+            </div>
+            <div class="exec-poster-foot">
+                <span>สสจ.กาฬสินธุ์ · MMR2 ${APP_VERSION}</span>
+                <span>ส่งออก ${nowStr}</span>
+            </div>`;
+        return el;
+    }
+
     window.exportExecJpg = async function(modeOverride) {
         if (!yearHasData(selectedYear)) { showToast('ยังไม่มีข้อมูลสำหรับส่งออกรูปภาพ'); return; }
         const modal = document.getElementById('execModal');
         if (!modal || !modal.classList.contains('open')) openExecSummary();
 
-        const mode = modeOverride || currentJpgMode || 'portrait';
+        const mode = modeOverride || currentJpgMode || 'poster';
         currentJpgMode = mode;
 
         const btn = document.getElementById('btnExportExecJpg');
@@ -4272,37 +4492,41 @@
         if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังสร้างภาพ...'; }
         const pBtn = document.getElementById('jpgModePortrait');
         const wBtn = document.getElementById('jpgModeWide');
-        if (pBtn) pBtn.classList.toggle('active', mode === 'portrait');
+        if (pBtn) pBtn.classList.toggle('active', mode === 'poster');
         if (wBtn) wBtn.classList.toggle('active', mode === 'wide');
 
         let stage = null;
         try {
             const h2c = await ensureHtml2Canvas();
-            const dialog = modal.querySelector('.exec-modal-dialog');
-            const clone = dialog.cloneNode(true);
-            clone.classList.add('exec-export-capture');
-            if (mode === 'portrait') clone.classList.add('exec-export-portrait');
-
-            const targetW = mode === 'portrait' ? 540 : 920;
-            const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
-            const foot = document.createElement('div');
-            foot.className = 'exec-export-footer';
-            foot.innerHTML = `<span>MMR2 Dashboard ${APP_VERSION} · สสจ.กาฬสินธุ์</span><span>ส่งออกเมื่อ ${nowStr}</span>`;
-            clone.appendChild(foot);
+            let captureEl;
+            let targetW;
+            if (mode === 'poster') {
+                targetW = 720;
+                captureEl = buildExecPosterElement();
+            } else {
+                targetW = 920;
+                const dialog = modal.querySelector('.exec-modal-dialog');
+                captureEl = dialog.cloneNode(true);
+                captureEl.classList.add('exec-export-capture');
+                const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+                const foot = document.createElement('div');
+                foot.className = 'exec-export-footer';
+                foot.innerHTML = `<span>MMR2 Dashboard ${APP_VERSION} · สสจ.กาฬสินธุ์</span><span>ส่งออกเมื่อ ${nowStr}</span>`;
+                captureEl.appendChild(foot);
+            }
 
             stage = document.createElement('div');
             stage.style.cssText = `position:fixed;left:-10000px;top:0;width:${targetW}px;background:#ffffff;z-index:-1;pointer-events:none;`;
-            stage.appendChild(clone);
+            stage.appendChild(captureEl);
             document.body.appendChild(stage);
 
             if (document.fonts && document.fonts.ready) await document.fonts.ready;
-            const rawH = Math.max(400, clone.scrollHeight);
-            // ป้องกันภาพแตกหรือขาวบน iOS/Android จากข้อจำกัดขนาด Canvas สูงสุด
+            const rawH = Math.max(400, captureEl.scrollHeight);
             const maxByDim = Math.min(3800 / targetW, 3800 / rawH);
             const maxByArea = Math.sqrt(14000000 / (targetW * rawH));
-            const safeScale = Math.max(1.5, Math.min(3, maxByDim, maxByArea));
+            const safeScale = Math.max(1.5, Math.min(2.6, maxByDim, maxByArea));
 
-            const canvas = await h2c(clone, {
+            const canvas = await h2c(captureEl, {
                 scale: safeScale,
                 backgroundColor: '#ffffff',
                 useCORS: true,
@@ -4312,7 +4536,7 @@
 
             const qSlug = selectedQuarter === 'all' ? 'all'
                 : (selectedQuarter === 'insp1' || selectedQuarter === 'insp2' ? selectedQuarter : 'Q' + selectedQuarter);
-            const suffix = mode === 'portrait' ? '_Mobile' : '_Wide';
+            const suffix = mode === 'poster' ? '_Poster' : '_Detail920';
             const filename = `MMR2_Executive_FY${selectedYear}_${qSlug}${suffix}.jpg`;
 
             const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
@@ -4328,9 +4552,9 @@
             const shareBtn = document.getElementById('btnShareJpg');
 
             if (imgEl) imgEl.src = dataUrl;
-            if (subEl) subEl.textContent = mode === 'portrait'
-                ? 'รูปแบบการ์ดแนวตั้ง (ตัวอักษรใหญ่ อ่านคมชัดบนมือถือ/LINE)'
-                : 'รูปแบบหน้ากว้าง Desktop (920px)';
+            if (subEl) subEl.textContent = mode === 'poster'
+                ? 'การ์ดผู้บริหารตัวอักษรใหญ่ (อ่านคมชัดบนมือถือ/LINE ไม่ต้องซูม)'
+                : 'รายงานฉบับละเอียดเต็มหน้า (920px)';
             if (metaEl) metaEl.textContent = `ไฟล์: ${filename} · ขนาดภาพ ${canvas.width} × ${canvas.height} px (${Math.round(blob.size / 1024)} KB)`;
             if (shareBtn) {
                 let canShareFile = false;
