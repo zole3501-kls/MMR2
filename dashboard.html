@@ -47,9 +47,20 @@
         .header h1 { margin: 0; font-size: 24px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         .header p { margin: 6px 0 0 0; color: #e0e7ff; font-size: 14px; opacity: 0.9; }
         
+        .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .btn-action {
+            border: none; padding: 10px 16px; border-radius: 50px; font-family: 'Prompt', sans-serif;
+            font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+            display: inline-flex; align-items: center; gap: 6px; color: #ffffff;
+        }
+        .btn-action:hover { transform: translateY(-2px); }
+        .btn-line { background: linear-gradient(135deg, #06c755 0%, #059669 100%); box-shadow: 0 4px 10px rgba(6, 199, 85, 0.35); }
+        .btn-line:hover { background: linear-gradient(135deg, #05b34c 0%, #047857 100%); box-shadow: 0 6px 14px rgba(6, 199, 85, 0.45); }
+        .btn-print { background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.42); backdrop-filter: blur(6px); }
+        .btn-print:hover { background: rgba(255, 255, 255, 0.28); }
         .btn-download {
-            background: #10b981; color: white; border: none; padding: 10px 20px;
-            border-radius: 50px; font-family: 'Prompt', sans-serif; font-size: 14px;
+            background: #10b981; color: white; border: none; padding: 10px 18px;
+            border-radius: 50px; font-family: 'Prompt', sans-serif; font-size: 13.5px;
             font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
         }
         .btn-download:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 6px 8px rgba(16, 185, 129, 0.4); }
@@ -206,9 +217,13 @@
 
         /* ส่วนของกราฟ */
         .charts-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 20px; }
-        .chart-card { background: #ffffff; padding: 20px 25px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; height: 400px; position: relative; min-width: 0; }
-        .chart-card h3 { margin: 0 0 15px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px; }
-        .canvas-container { position: relative; height: 320px; width: 100%; min-width: 0; }
+        .chart-card { background: #ffffff; padding: 20px 25px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; height: 420px; position: relative; min-width: 0; display: flex; flex-direction: column; }
+        .chart-card h3 { margin: 0 0 6px 0; font-size: 16px; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+        .chart-ref-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px 0; font-size: 11.5px; color: #64748b; font-weight: 600; }
+        .chart-ref-item { display: inline-flex; align-items: center; gap: 5px; }
+        .chart-ref-dash { width: 16px; height: 0; border-top: 2px dashed #d97706; display: inline-block; }
+        .chart-ref-dash.green { border-top-color: #059669; }
+        .canvas-container { position: relative; flex: 1; min-height: 250px; width: 100%; min-width: 0; }
 
         /* กราฟแนวโน้มข้ามปีงบประมาณ */
         .trend-container { margin-bottom: 20px; }
@@ -433,11 +448,11 @@
         }
         .header > *:not(.header-mark) { position: relative; z-index: 1; }
         .header-mark {
-            position: absolute; right: 250px; top: 50%; transform: translateY(-50%); z-index: 0;
-            font-size: 88px; font-weight: 800; letter-spacing: 4px; line-height: 1;
-            color: rgba(255, 255, 255, 0.12); pointer-events: none; user-select: none;
+            position: absolute; right: 500px; top: 50%; transform: translateY(-50%); z-index: 0;
+            font-size: 82px; font-weight: 800; letter-spacing: 4px; line-height: 1;
+            color: rgba(255, 255, 255, 0.11); pointer-events: none; user-select: none;
         }
-        @media (max-width: 1100px) { .header-mark { display: none; } }
+        @media (max-width: 1240px) { .header-mark { display: none; } }
         .header h1 { display: flex; align-items: center; gap: 12px; font-weight: 700; }
         .header-icon {
             display: inline-flex; align-items: center; justify-content: center; flex: none;
@@ -576,12 +591,21 @@
                 border-radius: 10px !important;
             }
             .header p { font-size: 11.5px !important; opacity: 0.9 !important; line-height: 1.4 !important; }
-            .btn-download {
+            .header-actions {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                width: 100% !important;
+            }
+            .btn-action, .btn-download {
                 width: 100% !important;
                 justify-content: center !important;
-                padding: 10px 12px !important;
-                font-size: 13px !important;
+                padding: 9px 8px !important;
+                font-size: 12px !important;
                 border-radius: 10px !important;
+            }
+            .btn-download {
+                grid-column: 1 / -1 !important;
             }
 
             /* 2. Scope Bar (เมนูชนิดวัคซีน + ปี + ไตรมาส): แสดงครบทุกปุ่ม ไม่ต้องเลื่อนขวา */
@@ -1289,6 +1313,94 @@
         .btn-ytd-reset:hover { background: #4338ca; color: #ffffff; }
         .version-footer { text-align: center; font-size: 12px; color: #64748b; margin: 18px 0 6px; font-weight: 500; }
 
+        /* Toast notification (คัดลอก LINE สำเร็จ) */
+        .toast-notice {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+            background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 999px;
+            font-size: 13px; font-weight: 600; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+            z-index: 10005; opacity: 0; pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap; max-width: 90vw;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* Print / PDF Stylesheet */
+        .print-report-header { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 11mm; }
+            body {
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 0 !important; margin: 0 !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            body::before, body::after,
+            .header, .scope-bar, .grid-container, .filter-section,
+            .table-search-bar, .pagination-container, .btn-back-to-top,
+            .unit-modal-backdrop, .toast-notice, .unit-drill-hint { display: none !important; }
+
+            .dashboard-container { max-width: 100% !important; width: 100% !important; }
+            .print-report-header {
+                display: block !important; border-bottom: 2px solid #1e1b4b;
+                padding-bottom: 8px; margin-bottom: 12px;
+            }
+            .print-report-header h2 { margin: 0 0 3px 0; font-size: 17px; color: #1e1b4b; }
+            .print-report-meta { font-size: 11px; color: #475569; line-height: 1.5; }
+
+            .kpi-container {
+                display: grid !important; grid-template-columns: repeat(4, 1fr) !important;
+                gap: 8px !important; margin-bottom: 12px !important;
+            }
+            .kpi-card {
+                padding: 10px 6px !important; border-radius: 10px !important;
+                box-shadow: none !important; break-inside: avoid; min-height: 0 !important;
+                grid-column: auto !important; order: 0 !important;
+            }
+            .kpi-icon { font-size: 16px !important; margin-bottom: 2px !important; }
+            .kpi-title { font-size: 10.5px !important; }
+            .kpi-value { font-size: 20px !important; }
+            .kpi-yoy, .kpi-gap-pill { font-size: 9px !important; padding: 2px 6px !important; }
+
+            .trend-container, .charts-container, .insights-container {
+                margin-bottom: 10px !important; gap: 10px !important; break-inside: avoid;
+            }
+            .charts-container { grid-template-columns: 1.4fr 1fr !important; }
+            .insights-container { grid-template-columns: repeat(2, 1fr) !important; }
+            .trend-card, .chart-card {
+                padding: 10px 12px !important; box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important; height: auto !important; min-height: 0 !important;
+                break-inside: avoid;
+            }
+            .trend-canvas { height: 185px !important; }
+            .canvas-container { height: 195px !important; min-height: 195px !important; }
+            .insight-card {
+                padding: 10px 12px !important; box-shadow: none !important; border-radius: 10px !important;
+                break-inside: avoid;
+            }
+            .insight-card h3 { font-size: 13px !important; margin-bottom: 8px !important; padding-bottom: 6px !important; }
+            .pill { font-size: 10.5px !important; padding: 3px 8px !important; box-shadow: none !important; }
+
+            .table-container {
+                box-shadow: none !important; border: 1px solid #cbd5e1 !important;
+                padding: 0 !important; overflow: visible !important; border-radius: 8px !important;
+            }
+            .table-wrapper { max-height: none !important; overflow: visible !important; }
+            #dataTable, #dataTable tbody { display: table !important; width: 100% !important; min-width: 0 !important; }
+            #dataTable thead { display: table-header-group !important; }
+            #dataTable tbody { display: table-row-group !important; }
+            #dataTable tbody tr {
+                display: table-row !important; break-inside: avoid; background: #ffffff !important; padding: 0 !important;
+            }
+            #dataTable tbody tr:nth-child(even) { background: #f8fafc !important; }
+            #dataTable th, #dataTable td {
+                display: table-cell !important; position: static !important;
+                padding: 5px 6px !important; font-size: 10.5px !important;
+                border-bottom: 1px solid #e2e8f0 !important; white-space: normal !important;
+            }
+            #dataTable tbody td::before { display: none !important; content: none !important; }
+            #dataTable tbody td:nth-child(3) { display: table-cell !important; }
+            #dataTable th { background: #1e293b !important; color: #ffffff !important; }
+            .version-footer { font-size: 10px !important; margin-top: 8px !important; }
+        }
+
     </style></head>
 <body>
 
@@ -1298,13 +1410,24 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.2 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.2.0 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
+            <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
+                📋 คัดลอกสรุปส่ง LINE
+            </button>
+            <button type="button" class="btn-action btn-print" onclick="printReport()">
+                🖨️ พิมพ์รายงาน / PDF
+            </button>
             <button class="btn-download" onclick="exportTableToCSV()">
                 📥 ดาวน์โหลดตาราง (CSV)
             </button>
         </div>
+    </div>
+
+    <div class="print-report-header" id="printReportHeader">
+        <h2>🛡️ รายงานความครอบคลุมวัคซีน MMR2 จังหวัดกาฬสินธุ์</h2>
+        <div class="print-report-meta" id="printReportMeta"></div>
     </div>
 
     <div class="scope-bar">
@@ -1425,12 +1548,20 @@
     <div class="charts-container">
         <div class="chart-card">
             <h3 id="mainChartTitle">📊 กราฟแท่งผลงานรายอำเภอ</h3>
+            <div class="chart-ref-legend">
+                <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
+                <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+            </div>
             <div class="canvas-container">
                 <canvas id="districtChart"></canvas>
             </div>
         </div>
         <div class="chart-card">
             <h3>🏢 กราฟแท่งเปรียบเทียบสังกัด</h3>
+            <div class="chart-ref-legend">
+                <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
+                <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+            </div>
             <div class="canvas-container">
                 <canvas id="agencyChart"></canvas>
             </div>
@@ -1479,8 +1610,9 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.1.2 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.2.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
+<div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
 <!-- Modal รายละเอียดรายไตรมาส (Q1-Q4) ของหน่วยบริการ -->
 <div class="unit-modal-backdrop" id="unitModal" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle" onclick="if(event.target===this) closeUnitModal()">
@@ -2061,7 +2193,8 @@
     let agencyChartInst = null;
     let trendChartInst = null;
     let unitQuarterChartInst = null;
-    const APP_VERSION = 'v2.1.2';
+    let isPrintingAllRows = false;
+    const APP_VERSION = 'v2.2.0';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -2366,7 +2499,7 @@
                 '<p>แดชบอร์ดนี้ดึงข้อมูลจาก HDC อัตโนมัติทุกวันอยู่แล้ว ' +
                 'จึงจะแสดงข้อมูลปี ' + selectedYear + ' ให้ทันทีที่ HDC เผยแพร่ข้อมูล โดยไม่ต้องแก้ไขอะไรเพิ่ม</p>';
         }
-        document.querySelectorAll('.grid-container, .filter-section, .kpi-container, .trend-container, .charts-container, .insights-container, .table-container, .btn-download')
+        document.querySelectorAll('.grid-container, .filter-section, .kpi-container, .trend-container, .charts-container, .insights-container, .table-container, .header-actions')
             .forEach(el => { el.style.display = has ? '' : 'none'; });
     }
 
@@ -2693,7 +2826,7 @@
 
         document.getElementById('trendSub').textContent =
             (scopeParts.length ? scopeParts.join(' · ') : 'ทั้งจังหวัดกาฬสินธุ์') + ' · ' +
-            qTrendText + ' · เส้นประคือเป้าหมาย 90% ของ HDC';
+            qTrendText + ' · เส้นประ 90% เป้าหมาย HDC และ 95% กำจัดโรคหัด';
 
         if (trendChartInst) { trendChartInst.destroy(); trendChartInst = null; }
 
@@ -2722,7 +2855,7 @@
         const labels = series.map(s => 'พ.ศ. ' + s.year);
         const pcts = series.map(s => s.pct);
         const yMin = Math.max(0, Math.floor(Math.min(90, Math.min.apply(null, pcts)) - 5));
-        const yMax = Math.min(115, Math.ceil(Math.max(90, Math.max.apply(null, pcts)) + 5));
+        const yMax = Math.min(115, Math.ceil(Math.max(95, Math.max.apply(null, pcts)) + 5));
 
         trendChartInst = new Chart(canvas.getContext('2d'), {
             type: 'line',
@@ -2758,6 +2891,16 @@
                         pointRadius: 0,
                         fill: false,
                         datalabels: { display: false }
+                    },
+                    {
+                        label: 'กำจัดโรคหัด 95%',
+                        data: labels.map(() => 95),
+                        borderColor: '#059669',
+                        borderDash: [3, 3],
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false,
+                        datalabels: { display: false }
                     }
                 ]
             },
@@ -2772,6 +2915,7 @@
                         callbacks: {
                             label: ctx => {
                                 if (ctx.datasetIndex === 1) return 'เป้าหมาย HDC: 90.00%';
+                                if (ctx.datasetIndex === 2) return 'เกณฑ์กำจัดโรคหัด: 95.00%';
                                 const s = series[ctx.dataIndex];
                                 return 'ครอบคลุม ' + s.pct.toFixed(2) + '% (' +
                                     s.mmr2.toLocaleString() + ' / ' + s.target.toLocaleString() + ' คน)';
@@ -2785,6 +2929,54 @@
                 }
             }
         });
+    }
+
+    const barTargetLinesPlugin = {
+        id: 'barTargetLines',
+        afterDatasetsDraw(chart) {
+            const yScale = chart.scales && chart.scales.y;
+            const area = chart.chartArea;
+            if (!yScale || !area) return;
+            const ctx = chart.ctx;
+            const targets = [
+                { val: 90, color: '#d97706', label: '90%' },
+                { val: 95, color: '#059669', label: '95%' }
+            ];
+            ctx.save();
+            targets.forEach(t => {
+                if (t.val < yScale.min || t.val > yScale.max) return;
+                const y = yScale.getPixelForValue(t.val);
+                ctx.beginPath();
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = t.color;
+                ctx.moveTo(area.left, y);
+                ctx.lineTo(area.right, y);
+                ctx.stroke();
+
+                ctx.setLineDash([]);
+                ctx.font = "700 10px 'Prompt', sans-serif";
+                ctx.fillStyle = t.color;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = t.val === 95 ? 'bottom' : 'top';
+                ctx.fillText(t.label, area.right - 2, t.val === 95 ? y - 2 : y + 2);
+            });
+            ctx.restore();
+        }
+    };
+
+    function buildBarTooltipCallbacks(arr) {
+        return {
+            label: ctx => {
+                const d = arr[ctx.dataIndex];
+                if (!d) return '';
+                const gap95 = calcGapToTarget(d.target, d.mmr2, 95);
+                const gapNote = d.target > 0
+                    ? (gap95 === 0 ? ' · ✓ ผ่าน 95%' : ` · ขาด 95%: ${gap95.toLocaleString()} คน`)
+                    : '';
+                return `ครอบคลุม ${d.pct.toFixed(2)}% (${d.mmr2.toLocaleString()} / ${d.target.toLocaleString()} คน${gapNote})`;
+            }
+        };
     }
 
     function renderCharts(filteredData) {
@@ -2803,6 +2995,8 @@
         let mainArr = Object.keys(mainMap).map(k => {
             return {
                 name: k,
+                target: mainMap[k].target,
+                mmr2: mainMap[k].mmr2,
                 pct: mainMap[k].target > 0 ? (mainMap[k].mmr2 / mainMap[k].target) * 100 : 0
             };
         });
@@ -2816,6 +3010,7 @@
         const ctxDist = document.getElementById('districtChart').getContext('2d');
         districtChartInst = new Chart(ctxDist, {
             type: 'bar',
+            plugins: [barTargetLinesPlugin],
             data: {
                 labels: mainLabels,
                 datasets: [{
@@ -2830,6 +3025,7 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
+                    tooltip: { callbacks: buildBarTooltipCallbacks(mainArr) },
                     datalabels: {
                         anchor: 'end',
                         align: 'end',
@@ -2838,7 +3034,7 @@
                     }
                 },
                 scales: {
-                    y: { beginAtZero: true, max: 115, ticks: { callback: function(val) { return val + '%' } } },
+                    y: { beginAtZero: true, max: 118, ticks: { callback: function(val) { return val + '%' } } },
                     x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } }
                 }
             }
@@ -2854,6 +3050,8 @@
         let agArr = Object.keys(agMap).map(k => {
             return {
                 name: k,
+                target: agMap[k].target,
+                mmr2: agMap[k].mmr2,
                 pct: agMap[k].target > 0 ? (agMap[k].mmr2 / agMap[k].target) * 100 : 0
             };
         });
@@ -2867,6 +3065,7 @@
         const ctxAg = document.getElementById('agencyChart').getContext('2d');
         agencyChartInst = new Chart(ctxAg, {
             type: 'bar',
+            plugins: [barTargetLinesPlugin],
             data: {
                 labels: agLabels,
                 datasets: [{
@@ -2881,6 +3080,7 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
+                    tooltip: { callbacks: buildBarTooltipCallbacks(agArr) },
                     datalabels: {
                         anchor: 'end',
                         align: 'end',
@@ -2889,7 +3089,7 @@
                     }
                 },
                 scales: {
-                    y: { beginAtZero: true, max: 115, ticks: { callback: function(val) { return val + '%' } } }
+                    y: { beginAtZero: true, max: 118, ticks: { callback: function(val) { return val + '%' } } }
                 }
             }
         });
@@ -3087,10 +3287,10 @@
             });
         }
 
-        // ตัดข้อมูลตาม Pagination
+        // ตัดข้อมูลตาม Pagination (ถ้ากำลังพิมพ์รายงานให้แสดงครบทุกแถว)
         const totalRows = filteredData.length;
         const startIndex = (currentPage - 1) * rowsPerPage;
-        const paginatedData = filteredData.slice(startIndex, startIndex + rowsPerPage);
+        const paginatedData = isPrintingAllRows ? filteredData : filteredData.slice(startIndex, startIndex + rowsPerPage);
 
         tableBody.innerHTML = '';
         paginatedData.forEach(item => {
@@ -3369,6 +3569,155 @@
         if (e.key === 'Escape') {
             const modal = document.getElementById('unitModal');
             if (modal && modal.classList.contains('open')) closeUnitModal();
+        }
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.copyLineSummary = function() {
+        if (!yearHasData(selectedYear)) {
+            showToast('ยังไม่มีข้อมูลสำหรับคัดลอก');
+            return;
+        }
+        const filteredData = getFilteredData();
+        let sumT = 0, sumM = 0;
+        filteredData.forEach(it => { sumT += it.target; sumM += it.mmr2; });
+        const pct = sumT > 0 ? (sumM / sumT) * 100 : 0;
+        const unvac = Math.max(0, sumT - sumM);
+        const gap90 = calcGapToTarget(sumT, sumM, 90);
+        const gap95 = calcGapToTarget(sumT, sumM, 95);
+
+        const yoy = computeYoYComparison(filteredData);
+        let yoyLine = '';
+        if (yoy.available) {
+            const sign = yoy.diff > 0 ? '+' : '';
+            yoyLine = ` (${sign}${yoy.diff.toFixed(2)}% เทียบปี ${yoy.prevYear} ช่วง ${yoy.qLabel})`;
+        }
+
+        const isAllDist = (selectedDistrict === 'ทั้งหมด');
+        const areaName = isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : `อำเภอ${selectedDistrict}`;
+        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+
+        // สรุปกลุ่มผลงานรายอำเภอหรือรายหน่วยบริการ
+        const grp = {};
+        filteredData.forEach(it => {
+            const k = isAllDist ? it.district : it.unit;
+            if (!grp[k]) grp[k] = { t: 0, m: 0 };
+            grp[k].t += it.target;
+            grp[k].m += it.mmr2;
+        });
+        const list = Object.keys(grp).map(k => {
+            const t = grp[k].t, m = grp[k].m;
+            return { name: k, t, m, pct: t > 0 ? (m / t) * 100 : null, g90: calcGapToTarget(t, m, 90), g95: calcGapToTarget(t, m, 95) };
+        }).filter(x => x.pct !== null);
+
+        const pass95 = list.filter(x => x.pct >= 95).sort((a, b) => b.pct - a.pct);
+        const under90 = list.filter(x => x.pct < 90).sort((a, b) => a.pct - b.pct);
+        const labelUnit = isAllDist ? 'อำเภอ' : 'หน่วยบริการ';
+
+        const lines = [
+            `📊 สรุปความครอบคลุมวัคซีน MMR2 (${APP_VERSION})`,
+            `📍 ${areaName} · ${agencyText}`,
+            `📅 ปีงบฯ ${selectedYear} (${quarterLabel()})`,
+            `🕒 ข้อมูล HDC ณ วันที่ ${HDC_DATA[selectedYear].datecom}`,
+            `──────────────────`,
+            `🎯 เป้าหมาย: ${sumT.toLocaleString()} คน`,
+            `💉 ฉีดแล้ว: ${sumM.toLocaleString()} คน (${pct.toFixed(2)}%)${yoyLine}`,
+            `⏳ ยังไม่ได้ฉีด: ${unvac.toLocaleString()} คน`,
+            `   • เกณฑ์ 90% (HDC): ${gap90 > 0 ? 'ขาดอีก ' + gap90.toLocaleString() + ' คน' : '✅ ผ่านเกณฑ์แล้ว'}`,
+            `   • เกณฑ์ 95% (กำจัดโรคหัด): ${gap95 > 0 ? 'ขาดอีก ' + gap95.toLocaleString() + ' คน' : '✅ ผ่านเกณฑ์แล้ว'}`
+        ];
+
+        if (pass95.length > 0) {
+            const topNames = pass95.slice(0, 8).map(x => `${x.name} (${x.pct.toFixed(1)}%)`).join(', ');
+            lines.push(``, `🌟 ผ่านเกณฑ์ ≥95% (${pass95.length} ${labelUnit}): ${topNames}${pass95.length > 8 ? ` และอีก ${pass95.length - 8} แห่ง` : ''}`);
+        }
+        if (under90.length > 0) {
+            lines.push(``, `⚠️ ต้องเร่งติดตาม <90% (${under90.length} ${labelUnit}):`);
+            under90.slice(0, 10).forEach((x, idx) => {
+                lines.push(`${idx + 1}. ${x.name}: ${x.pct.toFixed(2)}% (${x.m}/${x.t} · ขาด 90%: ${x.g90}, ขาด 95%: ${x.g95} คน)`);
+            });
+            if (under90.length > 10) lines.push(`... และอีก ${under90.length - 10} ${labelUnit}`);
+        }
+        lines.push(``, `🔗 ดูรายละเอียด: https://zole3501-kls.github.io/MMR2/dashboard.html`);
+
+        const text = lines.join('\n');
+        const onSuccess = () => {
+            const btn = document.getElementById('btnCopyLine');
+            if (btn) {
+                btn.textContent = '✅ คัดลอกแล้ว!';
+                if (btn._copyTimer) clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(() => { btn.textContent = '📋 คัดลอกสรุปส่ง LINE'; }, 2000);
+            }
+            showToast('📋 คัดลอกสรุปสำหรับส่ง LINE แล้ว');
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopyText(text, onSuccess));
+        } else {
+            fallbackCopyText(text, onSuccess);
+        }
+    };
+
+    function fallbackCopyText(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            onSuccess();
+        } catch (err) {
+            showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองใหม่');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function updatePrintHeader() {
+        const metaEl = document.getElementById('printReportMeta');
+        if (!metaEl || !yearHasData(selectedYear)) return;
+        const areaText = selectedDistrict === 'ทั้งหมด' ? 'ทั้งจังหวัดกาฬสินธุ์' : `อำเภอ${selectedDistrict}`;
+        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+        const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+        metaEl.innerHTML =
+            `พื้นที่: <strong>${areaText}</strong> | สังกัด: <strong>${agencyText}</strong> | ปีงบประมาณ <strong>${selectedYear}</strong> (${quarterLabel()})<br>` +
+            `ข้อมูล HDC ณ วันที่ ${HDC_DATA[selectedYear].datecom} · พิมพ์เมื่อ ${nowStr} · MMR2 Dashboard ${APP_VERSION}`;
+    }
+
+    window.printReport = function() {
+        if (!yearHasData(selectedYear)) {
+            showToast('ยังไม่มีข้อมูลสำหรับพิมพ์รายงาน');
+            return;
+        }
+        updatePrintHeader();
+        isPrintingAllRows = true;
+        renderDashboard(false);
+        window.print();
+    };
+
+    window.addEventListener('beforeprint', () => {
+        updatePrintHeader();
+        if (!isPrintingAllRows) {
+            isPrintingAllRows = true;
+            renderDashboard(false);
+        }
+    });
+
+    window.addEventListener('afterprint', () => {
+        if (isPrintingAllRows) {
+            isPrintingAllRows = false;
+            renderDashboard(false);
         }
     });
 
