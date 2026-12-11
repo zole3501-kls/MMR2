@@ -56,8 +56,8 @@
         .btn-action:hover { transform: translateY(-2px); }
         .btn-line { background: linear-gradient(135deg, #06c755 0%, #059669 100%); box-shadow: 0 4px 10px rgba(6, 199, 85, 0.35); }
         .btn-line:hover { background: linear-gradient(135deg, #05b34c 0%, #047857 100%); box-shadow: 0 6px 14px rgba(6, 199, 85, 0.45); }
-        .btn-print { background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.42); backdrop-filter: blur(6px); }
-        .btn-print:hover { background: rgba(255, 255, 255, 0.28); }
+        .btn-exec { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+        .btn-exec:hover { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.5); }
         .btn-download {
             background: #10b981; color: white; border: none; padding: 10px 18px;
             border-radius: 50px; font-family: 'Prompt', sans-serif; font-size: 13.5px;
@@ -1239,6 +1239,11 @@
             .unit-modal-head { padding: 14px 16px !important; }
             .unit-modal-qtable th, .unit-modal-qtable td { padding: 7px 4px !important; font-size: 10.5px !important; }
             .unit-modal-qtable th { white-space: nowrap; font-size: 10px !important; }
+            .exec-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .exec-two-col { grid-template-columns: 1fr !important; }
+            .exec-trend-grid { grid-template-columns: 1fr !important; }
+            .exec-modal-actions { width: 100% !important; }
+            .exec-modal-actions button { flex: 1 1 auto !important; justify-content: center !important; font-size: 11.5px !important; padding: 7px 10px !important; }
         }
 
         /* Actionable Gap Cell, Clickable Row & Unit Q1-Q4 Modal */
@@ -1312,6 +1317,78 @@
         }
         .btn-ytd-reset:hover { background: #4338ca; color: #ffffff; }
         .version-footer { text-align: center; font-size: 12px; color: #64748b; margin: 18px 0 6px; font-weight: 500; }
+
+        /* Executive Summary Modal (#execModal) */
+        .exec-modal-dialog { max-width: 920px; }
+        .exec-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+        .exec-btn-mini {
+            border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.16); color: #ffffff;
+            padding: 6px 13px; border-radius: 999px; font-family: 'Prompt', sans-serif; font-size: 12px;
+            font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.2s ease;
+        }
+        .exec-btn-mini:hover { background: rgba(255, 255, 255, 0.28); }
+        .exec-btn-mini.line { background: #06c755; border-color: #059669; }
+        .exec-btn-mini.line:hover { background: #05b34c; }
+
+        .exec-verdict-box {
+            border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid #cbd5e1;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .exec-verdict-box.pass95 { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
+        .exec-verdict-box.pass90 { background: linear-gradient(135deg, #f7fee7 0%, #ecfccb 100%); border-color: #bef264; }
+        .exec-verdict-box.watch { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border-color: #fdba74; }
+        .exec-verdict-box.urgent { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-color: #fca5a5; }
+        .exec-verdict-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #0f172a; }
+        .exec-verdict-text { font-size: 13px; color: #334155; line-height: 1.6; }
+
+        .exec-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .exec-kpi-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 10px; text-align: center; }
+        .exec-kpi-box.hi { background: #fffbeb; border-color: #fde68a; }
+        .exec-kpi-box.gap { background: #fff1f2; border-color: #fecdd3; }
+        .exec-kpi-lbl { font-size: 11px; font-weight: 600; color: #64748b; }
+        .exec-kpi-val { font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 2px; line-height: 1.15; }
+        .exec-kpi-sub { font-size: 11px; color: #475569; font-weight: 600; margin-top: 4px; }
+
+        .exec-thermo-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+        .exec-thermo-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 8px; flex-wrap: wrap; gap: 4px; }
+        .exec-thermo-track { position: relative; height: 18px; background: #e2e8f0; border-radius: 999px; overflow: visible; }
+        .exec-thermo-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+        .exec-thermo-tick { position: absolute; top: -4px; bottom: -4px; width: 2.5px; z-index: 2; border-radius: 2px; }
+        .exec-thermo-tick.t90 { left: 90%; background: #d97706; }
+        .exec-thermo-tick.t95 { left: 95%; background: #059669; }
+        .exec-thermo-labels { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; font-weight: 700; margin-top: 6px; color: #64748b; }
+        .exec-thermo-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+        .exec-thermo-lbl90 { color: #b45309; white-space: nowrap; }
+        .exec-thermo-lbl95 { color: #047857; white-space: nowrap; }
+
+        .exec-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .exec-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); min-width: 0; }
+        .exec-panel h4 { margin: 0 0 9px 0; font-size: 13.5px; font-weight: 700; color: var(--t-ink); display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 6px; }
+        .exec-stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #f1f5f9; margin-bottom: 8px; }
+        .exec-stack-legend { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 11px; color: #334155; }
+        .exec-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+        .exec-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 0; }
+        .exec-mini-table th { background: #f1f5f9; color: #334155; padding: 6px 8px; text-align: left; font-weight: 700; font-size: 11px; position: static; }
+        .exec-mini-table th:not(:first-child), .exec-mini-table td:not(:first-child) { text-align: right; }
+        .exec-mini-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; white-space: normal; font-size: 11.5px; }
+
+        .exec-rank-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+        .exec-rank-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 10px; background: #f8fafc; font-size: 12px; }
+        .exec-rank-item.warn { background: #fff1f2; border: 1px solid #fecdd3; }
+        .exec-rank-item.good { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .exec-rank-name { font-weight: 600; color: #1e293b; min-width: 0; word-break: break-word; }
+        .exec-rank-meta { font-size: 11px; color: #64748b; display: block; font-weight: 500; }
+        .exec-rank-val { font-weight: 700; white-space: nowrap; text-align: right; font-size: 12px; }
+
+        .exec-pareto-banner { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 11.5px; color: #1e3a8a; font-weight: 600; }
+        .exec-trend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .exec-trend-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 10px; text-align: center; }
+        .exec-trend-item.cur { background: var(--t-tint1); border-color: var(--t-dom); }
+        .exec-rec-box { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 13px 16px; }
+        .exec-rec-box h4 { margin: 0 0 8px 0; font-size: 13.5px; font-weight: 700; color: #312e81; }
+        .exec-rec-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #1e293b; line-height: 1.65; }
+        .exec-rec-list li + li { margin-top: 4px; }
 
         /* Toast notification (คัดลอก LINE สำเร็จ) */
         .toast-notice {
@@ -1399,6 +1476,31 @@
             #dataTable tbody td:nth-child(3) { display: table-cell !important; }
             #dataTable th { background: #1e293b !important; color: #ffffff !important; }
             .version-footer { font-size: 10px !important; margin-top: 8px !important; }
+
+            /* Print Mode for Executive Summary (#execModal) */
+            body.printing-exec .dashboard-container,
+            body.printing-exec .print-report-header,
+            body.printing-exec #unitModal { display: none !important; }
+            body.printing-exec #execModal {
+                display: block !important; position: static !important; inset: auto !important;
+                background: transparent !important; padding: 0 !important; backdrop-filter: none !important;
+            }
+            body.printing-exec .exec-modal-dialog {
+                max-width: 100% !important; max-height: none !important; overflow: visible !important;
+                box-shadow: none !important; border: none !important; border-radius: 0 !important;
+            }
+            body.printing-exec .unit-modal-head {
+                position: static !important; border-radius: 10px !important; padding: 12px 16px !important;
+                margin-bottom: 10px !important;
+            }
+            body.printing-exec .exec-modal-actions,
+            body.printing-exec .unit-modal-close { display: none !important; }
+            body.printing-exec .unit-modal-body { padding: 4px 0 !important; }
+            body.printing-exec .exec-kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
+            body.printing-exec .exec-two-col { grid-template-columns: repeat(2, 1fr) !important; }
+            body.printing-exec .exec-panel,
+            body.printing-exec .exec-verdict-box,
+            body.printing-exec .exec-rec-box { break-inside: avoid; }
         }
 
     </style></head>
@@ -1410,14 +1512,14 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.2.0 · อัพเดท 11 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.0 · อัพเดท 11 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
                 📋 คัดลอกสรุปส่ง LINE
             </button>
-            <button type="button" class="btn-action btn-print" onclick="printReport()">
-                🖨️ พิมพ์รายงาน / PDF
+            <button type="button" class="btn-action btn-exec" id="btnExecSummary" onclick="openExecSummary()">
+                📑 สรุปข้อมูลผู้บริหาร
             </button>
             <button class="btn-download" onclick="exportTableToCSV()">
                 📥 ดาวน์โหลดตาราง (CSV)
@@ -1610,9 +1712,27 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.2.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.3.0 · อัพเดทล่าสุด 11 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+<!-- Modal สรุปข้อมูลสำหรับผู้บริหาร (Executive Brief) -->
+<div class="unit-modal-backdrop" id="execModal" role="dialog" aria-modal="true" aria-labelledby="execModalTitle" onclick="if(event.target===this) closeExecSummary()">
+    <div class="unit-modal-dialog exec-modal-dialog">
+        <div class="unit-modal-head">
+            <div>
+                <h2 class="unit-modal-title" id="execModalTitle">📑 สรุปข้อมูลสำหรับผู้บริหาร · วัคซีน MMR2</h2>
+                <div class="unit-modal-meta" id="execModalMeta"></div>
+                <div class="exec-modal-actions">
+                    <button type="button" class="exec-btn-mini line" id="btnCopyExecLine" onclick="copyExecBrief()">📋 คัดลอกสรุปผู้บริหาร (LINE)</button>
+                    <button type="button" class="exec-btn-mini" onclick="printExecSummary()">🖨️ พิมพ์ / PDF รายงานผู้บริหาร</button>
+                </div>
+            </div>
+            <button type="button" class="unit-modal-close" onclick="closeExecSummary()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+        <div class="unit-modal-body" id="execModalBody"></div>
+    </div>
+</div>
 
 <!-- Modal รายละเอียดรายไตรมาส (Q1-Q4) ของหน่วยบริการ -->
 <div class="unit-modal-backdrop" id="unitModal" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle" onclick="if(event.target===this) closeUnitModal()">
@@ -2194,7 +2314,7 @@
     let trendChartInst = null;
     let unitQuarterChartInst = null;
     let isPrintingAllRows = false;
-    const APP_VERSION = 'v2.2.0';
+    const APP_VERSION = 'v2.3.0';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -3567,10 +3687,380 @@
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            const modal = document.getElementById('unitModal');
-            if (modal && modal.classList.contains('open')) closeUnitModal();
+            const unitM = document.getElementById('unitModal');
+            if (unitM && unitM.classList.contains('open')) closeUnitModal();
+            const execM = document.getElementById('execModal');
+            if (execM && execM.classList.contains('open')) closeExecSummary();
         }
     });
+
+    function copyTextWithFeedback(text, btnId, defaultText, toastMsg) {
+        const onSuccess = () => {
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.textContent = '✅ คัดลอกแล้ว!';
+                if (btn._copyTimer) clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(() => { btn.textContent = defaultText; }, 2000);
+            }
+            showToast(toastMsg);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopyText(text, onSuccess));
+        } else {
+            fallbackCopyText(text, onSuccess);
+        }
+    }
+
+    function buildExecutiveSummaryModel() {
+        const filtered = getFilteredData();
+        let sumT = 0, sumM = 0;
+        const bands = { '100': 0, '95-99': 0, '90-94': 0, '85-89': 0, '<85': 0, nodata: 0 };
+        const agMap = {};
+        const distMap = {};
+
+        filtered.forEach(it => {
+            sumT += it.target;
+            sumM += it.mmr2;
+            const lvKey = getPerfLevel(it.percent).key;
+            if (bands[lvKey] !== undefined) bands[lvKey]++;
+
+            if (!agMap[it.agency]) agMap[it.agency] = { name: it.agency, units: 0, t: 0, m: 0 };
+            agMap[it.agency].units++;
+            agMap[it.agency].t += it.target;
+            agMap[it.agency].m += it.mmr2;
+
+            if (!distMap[it.district]) distMap[it.district] = { name: it.district, units: 0, t: 0, m: 0, topGapUnit: null };
+            distMap[it.district].units++;
+            distMap[it.district].t += it.target;
+            distMap[it.district].m += it.mmr2;
+            if (it.target > 0) {
+                const curBot = distMap[it.district].topGapUnit;
+                if (!curBot || it.gap95 > curBot.gap95 || (it.gap95 === curBot.gap95 && it.unvaccinated > curBot.unvaccinated)) {
+                    distMap[it.district].topGapUnit = it;
+                }
+            }
+        });
+
+        const pct = sumT > 0 ? (sumM / sumT) * 100 : 0;
+        const unvac = Math.max(0, sumT - sumM);
+        const gap90 = calcGapToTarget(sumT, sumM, 90);
+        const gap95 = calcGapToTarget(sumT, sumM, 95);
+        const yoy = computeYoYComparison(filtered);
+
+        let verdict;
+        if (sumT === 0) {
+            verdict = { cls: 'watch', badge: 'ℹ️ ไม่มีข้อมูลเป้าหมายในขอบเขตที่เลือก', note: 'กรุณาปรับตัวกรองเพื่อดูภาพรวมความครอบคลุมวัคซีน MMR2' };
+        } else if (pct >= 95) {
+            verdict = { cls: 'pass95', badge: '🟢 บรรลุเป้าหมายกำจัดโรคหัดระดับพื้นที่ (≥ 95%)', note: `ความครอบคลุมรวม ${pct.toFixed(2)}% ผ่านเกณฑ์ 95% แล้ว (คงเหลือผู้ยังไม่ได้รับวัคซีน ${unvac.toLocaleString()} คน ควรคงมาตรการติดตามต่อเนื่อง)` };
+        } else if (pct >= 90) {
+            verdict = { cls: 'pass90', badge: '🟡 ผ่านเกณฑ์ HDC (≥ 90%) · เร่งขยับสู่เกณฑ์กำจัดโรคหัด 95%', note: `ความครอบคลุมรวม ${pct.toFixed(2)}% ผ่านเกณฑ์ 90% แล้ว ต้องฉีดเพิ่มอีก ${gap95.toLocaleString()} คน เพื่อให้ครบเกณฑ์กำจัดโรคหัด 95%` };
+        } else if (pct >= 85) {
+            verdict = { cls: 'watch', badge: '🟠 อยู่ในเกณฑ์เฝ้าระวัง (85–89.9%) · ต้องเร่งเก็บตก', note: `ความครอบคลุมรวม ${pct.toFixed(2)}% ต้องฉีดเพิ่มอีก ${gap90.toLocaleString()} คน เพื่อผ่านเกณฑ์ 90% และอีก ${gap95.toLocaleString()} คน เพื่อถึง 95%` };
+        } else {
+            verdict = { cls: 'urgent', badge: '🔴 ต่ำกว่าเกณฑ์ (< 85%) · ต้องเร่งรัดดำเนินการเชิงรุก', note: `ความครอบคลุมรวม ${pct.toFixed(2)}% ยังมีเด็กไม่ได้รับวัคซีน ${unvac.toLocaleString()} คน (ต้องฉีดเพิ่ม ${gap90.toLocaleString()} คน ถึง 90% / ${gap95.toLocaleString()} คน ถึง 95%)` };
+        }
+
+        const agencies = Object.values(agMap).map(a => ({
+            ...a,
+            pct: a.t > 0 ? (a.m / a.t) * 100 : null,
+            unvac: Math.max(0, a.t - a.m),
+            gap90: calcGapToTarget(a.t, a.m, 90),
+            gap95: calcGapToTarget(a.t, a.m, 95)
+        })).sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+
+        const isAllDist = (selectedDistrict === 'ทั้งหมด');
+        const groupList = isAllDist
+            ? Object.values(distMap).map(d => ({
+                name: 'อ.' + d.name,
+                rawName: d.name,
+                t: d.t, m: d.m,
+                pct: d.t > 0 ? (d.m / d.t) * 100 : null,
+                unvac: Math.max(0, d.t - d.m),
+                gap90: calcGapToTarget(d.t, d.m, 90),
+                gap95: calcGapToTarget(d.t, d.m, 95),
+                sub: d.topGapUnit ? `จุดเน้น: ${d.topGapUnit.unit} (ขาด ${d.topGapUnit.unvaccinated} คน)` : ''
+            }))
+            : filtered.map(u => ({
+                name: u.unit,
+                rawName: u.unit,
+                t: u.target, m: u.mmr2,
+                pct: u.percent,
+                unvac: u.unvaccinated,
+                gap90: u.gap90,
+                gap95: u.gap95,
+                sub: u.agency
+            }));
+
+        const withTarget = groupList.filter(x => x.t > 0 && x.pct !== null);
+        const topPerformers = [...withTarget].sort((a, b) => b.pct - a.pct || b.m - a.m).slice(0, 5);
+        const priorityAreas = [...withTarget].filter(x => x.gap95 > 0).sort((a, b) => b.gap95 - a.gap95 || a.pct - b.pct).slice(0, 5);
+        const quickWins = filtered.filter(u => u.percent !== null && u.percent >= 90 && u.percent < 95 && u.gap95 > 0 && u.gap95 <= 3)
+            .sort((a, b) => a.gap95 - b.gap95 || b.percent - a.percent);
+
+        // Pareto 80/20: 10 หน่วย (หรือ Top 5 เมื่อมีน้อย) ที่ยังไม่ได้ฉีดมากสุด
+        const unitsWithUnvac = filtered.filter(u => u.unvaccinated > 0).sort((a, b) => b.unvaccinated - a.unvaccinated);
+        const paretoN = Math.min(unitsWithUnvac.length, unitsWithUnvac.length > 15 ? 10 : 5);
+        const paretoSum = unitsWithUnvac.slice(0, paretoN).reduce((acc, u) => acc + u.unvaccinated, 0);
+        const paretoShare = unvac > 0 ? (paretoSum / unvac) * 100 : 0;
+
+        // คำแนะนำเชิงนโยบายอัตโนมัติ
+        const recs = [];
+        if (priorityAreas.length > 0) {
+            const topP = priorityAreas.slice(0, 3).map(x => `${x.name} (ขาด 95%: ${x.gap95.toLocaleString()} คน)`).join(', ');
+            recs.push(`<strong>เร่งติดตามเชิงรุกพื้นที่เป้าหมายหลัก:</strong> ${topP} โดยลงติดตามกลุ่มเด็กที่ถึงกำหนดฉีดแล้วในระบบ HDC/HOSxP`);
+        } else if (sumT > 0) {
+            recs.push(`<strong>รักษามาตรฐานพื้นที่ครอบคลุม ≥95%:</strong> ทุกพื้นที่ในขอบเขตนี้ผ่านเกณฑ์กำจัดโรคหัดแล้ว ควรเฝ้าระวังเด็กย้ายเข้าและติดตามนัดต่อเนื่อง`);
+        }
+        if (quickWins.length > 0) {
+            const qwNames = quickWins.slice(0, 4).map(u => `${u.unit} (ขาด ${u.gap95})`).join(', ');
+            recs.push(`<strong>เก็บตก Quick Wins (${quickWins.length} แห่ง):</strong> หน่วยบริการที่อยู่ 90–94.9% และขาดอีกไม่เกิน 3 คนก็จะถึง 95% เช่น ${qwNames}`);
+        }
+        if (agencies.length >= 2 && agencies[0].pct !== null && agencies[1].pct !== null) {
+            const diffAg = Math.abs(agencies[0].pct - agencies[1].pct);
+            if (diffAg >= 2) {
+                recs.push(`<strong>ประสานความร่วมมือระหว่างสังกัด:</strong> ${agencies[0].name} (${agencies[0].pct.toFixed(2)}%) สูงกว่า ${agencies[1].name} (${agencies[1].pct.toFixed(2)}%) อยู่ ${diffAg.toFixed(2)}% ควรสนับสนุนระบบติดตามวัคซีนร่วมกัน`);
+            }
+        }
+        if (paretoN > 0 && unvac > 0) {
+            recs.push(`<strong>บริหารทรัพยากรแบบมุ่งเป้า (Focus Top ${paretoN}):</strong> รพ.สต. ที่มีเด็กตกหล่นสูงสุด ${paretoN} แห่งแรก รวมเด็กที่ยังไม่ได้ฉีด ${paretoSum.toLocaleString()} คน (${paretoShare.toFixed(1)}% ของทั้งหมด)`);
+        }
+
+        return {
+            filtered, sumT, sumM, pct, unvac, gap90, gap95, yoy, verdict,
+            bands, totalWithPct: filtered.filter(u => u.percent !== null).length,
+            agencies, isAllDist, topPerformers, priorityAreas, quickWins,
+            paretoN, paretoSum, paretoShare, series: trendSeries(), recs
+        };
+    }
+
+    window.openExecSummary = function() {
+        const modal = document.getElementById('execModal');
+        const metaEl = document.getElementById('execModalMeta');
+        const bodyEl = document.getElementById('execModalBody');
+        if (!modal || !bodyEl) return;
+        if (!yearHasData(selectedYear)) {
+            showToast('ยังไม่มีข้อมูลสำหรับสรุปผู้บริหาร');
+            return;
+        }
+
+        const m = buildExecutiveSummaryModel();
+        const areaText = m.isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : 'อำเภอ' + selectedDistrict;
+        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+        const filterExtra = currentPerformanceFilter !== 'all' ? ` · ระดับ ${getPerfLevel(currentPerformanceFilter === '<85' ? 80 : Number(currentPerformanceFilter.split('-')[0])).label}` : '';
+        metaEl.innerHTML = [
+            `<span>📍 ${areaText}</span>`,
+            `<span>🏢 ${agencyText}${filterExtra}</span>`,
+            `<span>📅 ปีงบฯ ${selectedYear} · ${quarterLabel()}</span>`,
+            `<span>🕒 ข้อมูล ณ วันที่ ${HDC_DATA[selectedYear].datecom}</span>`
+        ].join('');
+
+        let yoyTxt = `เทียบปีก่อน (${m.yoy.prevYear}): ยังไม่มีข้อมูลช่วงเดียวกัน`;
+        if (m.yoy.available) {
+            const sign = m.yoy.diff > 0 ? '▲ +' : (m.yoy.diff < 0 ? '▼ ' : '');
+            yoyTxt = `${sign}${m.yoy.diff.toFixed(2)}% เทียบปี ${m.yoy.prevYear} (${m.yoy.qLabel})`;
+        }
+
+        const thermoPct = Math.min(100, Math.max(0, m.pct));
+        const thermoColor = getPerfLevel(m.pct).color;
+        const nTotal = m.totalWithPct || 1;
+        const bandDefs = [
+            { k: '100', lbl: '100%', c: '#0284c7' },
+            { k: '95-99', lbl: '95–99%', c: '#065f46' },
+            { k: '90-94', lbl: '90–94%', c: '#65a30d' },
+            { k: '85-89', lbl: '85–89%', c: '#ea580c' },
+            { k: '<85', lbl: '<85%', c: '#dc2626' }
+        ];
+        const stackSegments = bandDefs.map(b => {
+            const cnt = m.bands[b.k] || 0;
+            const w = (cnt / nTotal) * 100;
+            return w > 0 ? `<div style="width:${w.toFixed(2)}%;background:${b.c};" title="${b.lbl}: ${cnt} แห่ง"></div>` : '';
+        }).join('');
+        const stackLegend = bandDefs.map(b => {
+            const cnt = m.bands[b.k] || 0;
+            const share = m.totalWithPct ? ((cnt / m.totalWithPct) * 100).toFixed(0) : 0;
+            return `<span><span class="exec-dot" style="background:${b.c}"></span>${b.lbl}: <strong>${cnt}</strong> (${share}%)</span>`;
+        }).join('');
+        const pass95Units = (m.bands['100'] || 0) + (m.bands['95-99'] || 0);
+        const pass90Units = pass95Units + (m.bands['90-94'] || 0);
+
+        const agencyRows = m.agencies.map(a => `
+            <tr>
+                <td><strong>${a.name}</strong><div style="font-size:10.5px;color:#64748b">${a.units} แห่ง</div></td>
+                <td>${a.m.toLocaleString()} / ${a.t.toLocaleString()}</td>
+                <td>${a.unvac.toLocaleString()} <span style="color:#9f1239;font-size:10.5px">(${a.gap95.toLocaleString()})</span></td>
+                <td>${a.pct === null ? '-' : `<span class="badge ${getPerfLevel(a.pct).badgeClass}">${a.pct.toFixed(2)}%</span>`}</td>
+            </tr>`).join('');
+
+        const topHtml = m.topPerformers.length
+            ? m.topPerformers.map((x, i) => `
+                <li class="exec-rank-item good">
+                    <div class="exec-rank-name">${i + 1}. ${x.name}<span class="exec-rank-meta">ฉีดได้ ${x.m.toLocaleString()} / ${x.t.toLocaleString()} คน</span></div>
+                    <div class="exec-rank-val" style="color:#065f46">${x.pct.toFixed(2)}%</div>
+                </li>`).join('')
+            : '<li class="exec-rank-item">ไม่มีข้อมูล</li>';
+
+        const priorityHtml = m.priorityAreas.length
+            ? m.priorityAreas.map((x, i) => `
+                <li class="exec-rank-item warn">
+                    <div class="exec-rank-name">${i + 1}. ${x.name}<span class="exec-rank-meta">ครอบคลุม ${x.pct.toFixed(2)}% (${x.m}/${x.t})${x.sub ? ' · ' + x.sub : ''}</span></div>
+                    <div class="exec-rank-val" style="color:#9f1239">ขาด 95%: ${x.gap95.toLocaleString()} คน</div>
+                </li>`).join('')
+            : '<li class="exec-rank-item good"><div class="exec-rank-name">✅ ทุกพื้นที่ผ่านเกณฑ์ 95% แล้ว</div></li>';
+
+        const trendHtml = m.series.map((s, idx) => {
+            const prev = idx > 0 ? m.series[idx - 1] : null;
+            const dStr = prev ? `${s.pct - prev.pct >= 0 ? '+' : ''}${(s.pct - prev.pct).toFixed(2)}% เทียบปีก่อน` : 'ปีฐาน';
+            return `
+                <div class="exec-trend-item ${s.year === selectedYear ? 'cur' : ''}">
+                    <div style="font-size:11.5px;font-weight:700;color:#475569">พ.ศ. ${s.year}</div>
+                    <div style="font-size:20px;font-weight:800;color:#0f172a">${s.pct.toFixed(2)}%</div>
+                    <div style="font-size:11px;color:#64748b">${s.mmr2.toLocaleString()} / ${s.target.toLocaleString()} คน · ${dStr}</div>
+                </div>`;
+        }).join('');
+
+        bodyEl.innerHTML = `
+            <div class="exec-verdict-box ${m.verdict.cls}">
+                <div class="exec-verdict-badge">${m.verdict.badge}</div>
+                <div class="exec-verdict-text">${m.verdict.note}</div>
+            </div>
+
+            <div class="exec-kpi-grid">
+                <div class="exec-kpi-box">
+                    <div class="exec-kpi-lbl">เป้าหมายทั้งหมด</div>
+                    <div class="exec-kpi-val">${m.sumT.toLocaleString()}</div>
+                    <div class="exec-kpi-sub">${m.filtered.length.toLocaleString()} หน่วยบริการ</div>
+                </div>
+                <div class="exec-kpi-box">
+                    <div class="exec-kpi-lbl">ได้รับวัคซีน MMR2</div>
+                    <div class="exec-kpi-val" style="color:#065f46">${m.sumM.toLocaleString()}</div>
+                    <div class="exec-kpi-sub">คน</div>
+                </div>
+                <div class="exec-kpi-box hi">
+                    <div class="exec-kpi-lbl">ความครอบคลุมรวม</div>
+                    <div class="exec-kpi-val" style="color:#92400e">${m.pct.toFixed(2)}%</div>
+                    <div class="exec-kpi-sub">${yoyTxt}</div>
+                </div>
+                <div class="exec-kpi-box gap">
+                    <div class="exec-kpi-lbl">ยังไม่ได้รับวัคซีน</div>
+                    <div class="exec-kpi-val" style="color:#9f1239">${m.unvac.toLocaleString()}</div>
+                    <div class="exec-kpi-sub">ขาด 90%: ${m.gap90.toLocaleString()} · ขาด 95%: ${m.gap95.toLocaleString()}</div>
+                </div>
+            </div>
+
+            <div class="exec-thermo-card">
+                <div class="exec-thermo-head">
+                    <span>📏 ความก้าวหน้าเทียบเป้าหมายนโยบาย</span>
+                    <span>ปัจจุบัน ${m.pct.toFixed(2)}% (HDC ≥90% · กำจัดโรคหัด ≥95%)</span>
+                </div>
+                <div class="exec-thermo-track">
+                    <div class="exec-thermo-fill" style="width:${thermoPct.toFixed(2)}%;background:${thermoColor};"></div>
+                    <div class="exec-thermo-tick t90" title="เป้าหมาย HDC 90%"></div>
+                    <div class="exec-thermo-tick t95" title="กำจัดโรคหัด 95%"></div>
+                </div>
+                <div class="exec-thermo-labels">
+                    <span>0%</span>
+                    <span class="exec-thermo-legend">
+                        <span class="exec-thermo-lbl90">▮ 90% HDC</span>
+                        <span class="exec-thermo-lbl95">▮ 95% กำจัดโรคหัด</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="exec-two-col">
+                <div class="exec-panel">
+                    <h4>📊 การกระจายระดับผลงาน (${m.totalWithPct} แห่งที่มีเป้าหมาย)</h4>
+                    <div class="exec-stack-bar">${stackSegments}</div>
+                    <div class="exec-stack-legend">${stackLegend}</div>
+                    <div style="margin-top:8px;font-size:11.5px;color:#475569;">
+                        • ผ่าน ≥95%: <strong>${pass95Units}</strong> แห่ง (${m.totalWithPct ? ((pass95Units / m.totalWithPct) * 100).toFixed(1) : 0}%) · ผ่าน ≥90%: <strong>${pass90Units}</strong> แห่ง (${m.totalWithPct ? ((pass90Units / m.totalWithPct) * 100).toFixed(1) : 0}%)
+                    </div>
+                </div>
+                <div class="exec-panel">
+                    <h4>🏢 เปรียบเทียบตามสังกัดหน่วยบริการ</h4>
+                    <table class="exec-mini-table">
+                        <thead><tr><th>สังกัด</th><th>ฉีด / เป้า</th><th>ไม่ฉีด (ขาด95%)</th><th>ร้อยละ</th></tr></thead>
+                        <tbody>${agencyRows}</tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="exec-two-col">
+                <div class="exec-panel">
+                    <h4>🏆 ${m.isAllDist ? 'อำเภอผลงานเด่น (Top 5)' : 'หน่วยบริการผลงานเด่น (Top 5)'}</h4>
+                    <ul class="exec-rank-list">${topHtml}</ul>
+                </div>
+                <div class="exec-panel">
+                    <h4>🚨 ${m.isAllDist ? 'อำเภอที่ต้องเร่งติดตาม (เรียงตามจำนวนขาด 95%)' : 'หน่วยบริการที่ต้องเร่งติดตาม'}</h4>
+                    <ul class="exec-rank-list">${priorityHtml}</ul>
+                    ${m.paretoN > 0 && m.unvac > 0 ? `<div class="exec-pareto-banner">📌 กลุ่มเป้าหมายหลัก Top ${m.paretoN} หน่วยบริการ รวมเด็กยังไม่ได้ฉีด ${m.paretoSum.toLocaleString()} คน (${m.paretoShare.toFixed(1)}% ของทั้งหมด)</div>` : ''}
+                </div>
+            </div>
+
+            ${m.series.length ? `
+            <div class="exec-panel" style="margin-bottom:14px;">
+                <h4>📈 แนวโน้มเปรียบเทียบปีงบประมาณ (ช่วงไตรมาสเดียวกัน)</h4>
+                <div class="exec-trend-grid">${trendHtml}</div>
+            </div>` : ''}
+
+            <div class="exec-rec-box">
+                <h4>💡 ข้อเสนอแนะและแนวทางสั่งการเชิงรุก</h4>
+                <ul class="exec-rec-list">${m.recs.map(r => `<li>${r}</li>`).join('')}</ul>
+            </div>
+        `;
+
+        const dialogEl = modal.querySelector('.exec-modal-dialog');
+        modal.classList.add('open');
+        if (dialogEl) dialogEl.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeExecSummary = function() {
+        const modal = document.getElementById('execModal');
+        if (modal) modal.classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    window.copyExecBrief = function() {
+        if (!yearHasData(selectedYear)) { showToast('ยังไม่มีข้อมูลสำหรับคัดลอก'); return; }
+        const m = buildExecutiveSummaryModel();
+        const areaText = m.isAllDist ? 'ทั้งจังหวัดกาฬสินธุ์' : `อำเภอ${selectedDistrict}`;
+        const agencyText = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+        const pass95Units = (m.bands['100'] || 0) + (m.bands['95-99'] || 0);
+        const lines = [
+            `📑 สรุปข้อมูลผู้บริหาร · วัคซีน MMR2 (${APP_VERSION})`,
+            `📍 ${areaText} · ${agencyText}`,
+            `📅 ปีงบฯ ${selectedYear} (${quarterLabel()}) | ข้อมูล ณ ${HDC_DATA[selectedYear].datecom}`,
+            `──────────────────`,
+            `${m.verdict.badge}`,
+            `🎯 เป้าหมาย ${m.sumT.toLocaleString()} คน | 💉 ฉีดได้ ${m.sumM.toLocaleString()} คน (${m.pct.toFixed(2)}%)`,
+            `⏳ ยังไม่ได้ฉีด ${m.unvac.toLocaleString()} คน (ขาด 90%: ${m.gap90.toLocaleString()} · ขาด 95%: ${m.gap95.toLocaleString()} คน)`,
+            `🏢 ผ่านเกณฑ์ ≥95%: ${pass95Units}/${m.totalWithPct} หน่วยบริการ`
+        ];
+        if (m.agencies.length) {
+            lines.push('', '🏛️ เทียบสังกัด:');
+            m.agencies.forEach(a => {
+                lines.push(`• ${a.name}: ${a.pct !== null ? a.pct.toFixed(2) + '%' : '-'} (${a.m}/${a.t} · ขาด 95%: ${a.gap95} คน)`);
+            });
+        }
+        if (m.priorityAreas.length) {
+            lines.push('', `🚨 จุดเน้นเร่งติดตาม (${m.isAllDist ? 'อำเภอ' : 'หน่วยบริการ'}):`);
+            m.priorityAreas.slice(0, 5).forEach((x, i) => {
+                lines.push(`${i + 1}. ${x.name}: ${x.pct.toFixed(2)}% (ขาด 95%: ${x.gap95} คน)`);
+            });
+        }
+        if (m.paretoN > 0 && m.unvac > 0) {
+            lines.push('', `📌 Focus Top ${m.paretoN} รพ.สต. ครอบคลุม ${m.paretoShare.toFixed(1)}% ของเด็กที่ยังไม่ได้ฉีด (${m.paretoSum}/${m.unvac} คน)`);
+        }
+        lines.push('', '🔗 ดูรายละเอียด: https://zole3501-kls.github.io/MMR2/dashboard.html');
+        copyTextWithFeedback(lines.join('\n'), 'btnCopyExecLine', '📋 คัดลอกสรุปผู้บริหาร (LINE)', '📋 คัดลอกสรุปผู้บริหารสำหรับส่ง LINE แล้ว');
+    };
+
+    window.printExecSummary = function() {
+        const modal = document.getElementById('execModal');
+        if (!modal || !modal.classList.contains('open')) openExecSummary();
+        document.body.classList.add('printing-exec');
+        window.print();
+    };
 
     let toastTimer = null;
     function showToast(msg) {
@@ -3650,21 +4140,7 @@
         lines.push(``, `🔗 ดูรายละเอียด: https://zole3501-kls.github.io/MMR2/dashboard.html`);
 
         const text = lines.join('\n');
-        const onSuccess = () => {
-            const btn = document.getElementById('btnCopyLine');
-            if (btn) {
-                btn.textContent = '✅ คัดลอกแล้ว!';
-                if (btn._copyTimer) clearTimeout(btn._copyTimer);
-                btn._copyTimer = setTimeout(() => { btn.textContent = '📋 คัดลอกสรุปส่ง LINE'; }, 2000);
-            }
-            showToast('📋 คัดลอกสรุปสำหรับส่ง LINE แล้ว');
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopyText(text, onSuccess));
-        } else {
-            fallbackCopyText(text, onSuccess);
-        }
+        copyTextWithFeedback(text, 'btnCopyLine', '📋 คัดลอกสรุปส่ง LINE', '📋 คัดลอกสรุปสำหรับส่ง LINE แล้ว');
     };
 
     function fallbackCopyText(text, onSuccess) {
@@ -3715,6 +4191,7 @@
     });
 
     window.addEventListener('afterprint', () => {
+        document.body.classList.remove('printing-exec');
         if (isPrintingAllRows) {
             isPrintingAllRows = false;
             renderDashboard(false);
