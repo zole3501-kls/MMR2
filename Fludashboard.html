@@ -17,8 +17,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
     <style>
         /* ===== ธีมประจำหน้า Flu: อำพันอบอุ่น (Warm Amber Sun) ===== */
         :root {
@@ -82,10 +85,26 @@
         }
         .header h1 { margin: 0; font-size: 24px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         .header p { margin: 6px 0 0 0; color: #fef3c7; font-size: 14px; opacity: 0.95; }
+        .header-chip {
+            display: inline-flex; margin-top: 10px; padding: 4px 12px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff; font-size: 12px; font-weight: 600;
+        }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .btn-action {
+            border: none; padding: 10px 16px; border-radius: 50px; font-family: 'Prompt', sans-serif;
+            font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+            display: inline-flex; align-items: center; gap: 6px; color: #ffffff;
+        }
+        .btn-action:hover { transform: translateY(-2px); }
+        .btn-line { background: linear-gradient(135deg, #06c755 0%, #059669 100%); box-shadow: 0 4px 10px rgba(6, 199, 85, 0.35); }
+        .btn-line:hover { background: linear-gradient(135deg, #05b34c 0%, #047857 100%); box-shadow: 0 6px 14px rgba(6, 199, 85, 0.45); }
+        .btn-exec { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+        .btn-exec:hover { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45); }
 
         .btn-download {
-            background: #10b981; color: white; border: none; padding: 10px 20px;
-            border-radius: 50px; font-family: 'Prompt', sans-serif; font-size: 14px;
+            background: #10b981; color: white; border: none; padding: 10px 18px;
+            border-radius: 50px; font-family: 'Prompt', sans-serif; font-size: 13.5px;
             font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
             display: inline-flex; align-items: center; gap: 6px;
         }
@@ -158,10 +177,19 @@
         .kpi-card.bg-blue .kpi-icon { color: #2563eb; } .kpi-card.bg-blue .kpi-title { color: #3b82f6; } .kpi-card.bg-blue .kpi-value { color: #1e3a8a; }
         .kpi-card.bg-yellow { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border-color: #fed7aa; }
         .kpi-card.bg-yellow .kpi-icon { color: #ea580c; } .kpi-card.bg-yellow .kpi-title { color: #c2410c; } .kpi-card.bg-yellow .kpi-value { color: #7c2d12; }
+        .kpi-card.bg-rose { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); border-color: #fecdd3; }
+        .kpi-card.bg-rose .kpi-icon, .kpi-card.bg-rose .kpi-title { color: #be123c; } .kpi-card.bg-rose .kpi-value { color: #881337; }
         .kpi-icon { font-size: 26px; margin-bottom: 4px; }
         .kpi-title { font-size: 14px; font-weight: 600; }
         .kpi-value { font-size: 34px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
         .kpi-sub { font-size: 12.5px; margin-top: 6px; font-weight: 500; }
+        .kpi-gap-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+        .kpi-gap-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #9f1239; border: 1px solid #fda4af; }
+        .kpi-gap-pill.pass { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        .chart-ref-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px 0; font-size: 11.5px; color: #64748b; font-weight: 600; }
+        .chart-ref-item { display: inline-flex; align-items: center; gap: 5px; }
+        .chart-ref-dash { width: 16px; height: 0; border-top: 2px dashed #d97706; display: inline-block; }
+        .chart-ref-dash.green { border-top-color: #059669; }
 
         /* District Grid (อำเภอ) */
         .grid-container {
@@ -326,13 +354,23 @@
                 border-radius: 10px !important;
             }
             .header p { font-size: 11.5px !important; opacity: 0.9 !important; line-height: 1.4 !important; }
-            .btn-download {
+            .header-actions {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 6px !important;
+                width: 100% !important;
+            }
+            .btn-action, .btn-download {
                 width: 100% !important;
                 justify-content: center !important;
-                padding: 10px 12px !important;
-                font-size: 13px !important;
+                padding: 9px 8px !important;
+                font-size: 12px !important;
                 border-radius: 10px !important;
             }
+            .btn-download {
+                grid-column: 1 / -1 !important;
+            }
+            .header-chip { font-size: 10.5px !important; padding: 3px 10px !important; margin-top: 6px !important; }
 
             /* 2. Scope Bar (เมนูชนิดวัคซีน + ปี + ไตรมาส): แสดงครบทุกปุ่ม ไม่ต้องเลื่อนขวา */
             .scope-bar {
@@ -492,7 +530,7 @@
             }
 
             /* Companion Cards: เป้าหมาย & ฉีดแล้ว (2 คอลัมน์) */
-            .kpi-card.bg-blue, .kpi-card.bg-green, .kpi-card.bg-amber {
+            .kpi-card.bg-blue, .kpi-card.bg-green, .kpi-card.bg-amber, .kpi-card.bg-rose {
                 padding: 12px 10px !important;
                 border-radius: 14px !important;
                 display: flex !important;
@@ -503,6 +541,13 @@
                 border-width: 1.5px !important;
                 box-sizing: border-box !important;
             }
+            .kpi-card.bg-rose {
+                grid-column: 1 / -1 !important;
+                min-height: auto !important;
+                padding: 12px 12px !important;
+            }
+            .kpi-card.bg-rose .kpi-value { font-size: 24px !important; }
+            .kpi-gap-pill { font-size: 10.5px !important; padding: 2px 8px !important; }
             .kpi-card.bg-blue {
                 background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%) !important;
                 border-color: #93c5fd !important;
@@ -809,6 +854,34 @@
             #dtbl tr.sr td:nth-child(6) { grid-column: 2; grid-row: 2; }
             #dtbl tr.sr td:nth-child(6)::before { content: 'ฉีด '; color: #94a3b8; font-size: 10px; }
             #dtbl tr.sr td:nth-child(7) { grid-column: 3; grid-row: 2; justify-self: end; }
+            #dtbl tbody td.cell-gap-followup {
+                grid-column: 1 / -1 !important;
+                grid-row: 4 !important;
+                background: #fff1f2;
+                border-radius: 8px;
+                padding: 5px 8px !important;
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 11px !important;
+                margin-top: 2px;
+            }
+            #dtbl tr.sr.show td.cell-gap-followup { grid-row: 3 !important; }
+            #dtbl tbody td.cell-gap-followup::before { content: '🎯 ติดตาม'; font-size: 10px; font-weight: 700; color: #9f1239; }
+            .unit-modal-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .unit-modal-body { padding: 14px !important; }
+            .unit-modal-head { padding: 14px 16px !important; }
+            .unit-modal-qtable th, .unit-modal-qtable td { padding: 7px 4px !important; font-size: 10.5px !important; }
+            .exec-modal-actions { width: 100% !important; }
+            .exec-modal-actions button { flex: 1 1 auto !important; justify-content: center !important; font-size: 11.5px !important; padding: 7px 10px !important; }
+            .jpg-preview-toolbar { flex-direction: column !important; align-items: stretch !important; }
+            .map-container { padding: 12px 10px !important; border-radius: 16px !important; margin-bottom: 12px !important; }
+            .map-head { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+            .map-head h3 { font-size: 14px !important; }
+            #fluMap { height: 290px !important; }
+            .map-legend { font-size: 10.5px !important; gap: 6px 8px !important; padding: 7px 9px !important; }
+            .map-dist-label { font-size: 8.5px !important; padding: 0.5px 3.5px !important; border-radius: 4px !important; }
+            .map-dist-label .map-dist-pct { display: none !important; }
             .btn-back-to-top { width: 34px; height: 34px; bottom: 12px; right: 10px; font-size: 12px; opacity: 0.82; }
             
             .pagination-container {
@@ -933,6 +1006,358 @@
             }
         }
 
+        /* Actionable Gap Cell, Clickable Row & Unit Modal */
+        .gap-cell { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .gap-unvac { font-weight: 700; color: #334155; }
+        .gap-pill-95 { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+        .gap-pill-95.ok { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+        tbody tr.unit-row { cursor: pointer; transition: background-color 0.15s ease; }
+        tbody tr.unit-row:hover { background-color: #fffbeb !important; }
+        .unit-drill-hint { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--t-dom2); background: var(--t-tint1); border: 1px solid var(--t-tint1b); padding: 1px 7px; border-radius: 999px; vertical-align: middle; }
+
+        .unit-modal-backdrop {
+            position: fixed; inset: 0; z-index: 10000;
+            background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; padding: 14px;
+        }
+        .unit-modal-backdrop.open { display: flex; }
+        .unit-modal-dialog {
+            background: #ffffff; border-radius: 20px; max-width: 780px; width: 100%; max-height: 90vh;
+            overflow-y: auto; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35); border: 1px solid var(--t-line);
+        }
+        .unit-modal-head {
+            background: var(--t-head); color: #ffffff; padding: 18px 22px;
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+            position: sticky; top: 0; z-index: 5;
+        }
+        .unit-modal-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+        .unit-modal-meta { margin-top: 4px; font-size: 12.5px; color: #fef3c7; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+        .unit-modal-close {
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.16); color: #ffffff; font-size: 16px; font-weight: 700;
+            cursor: pointer; flex: none; display: flex; align-items: center; justify-content: center;
+        }
+        .unit-modal-close:hover { background: rgba(255,255,255,0.28); }
+        .unit-modal-body { padding: 20px 22px; }
+        .unit-modal-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .unit-stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 8px; text-align: center; }
+        .unit-stat-box.accent { background: #fff1f2; border-color: #fecdd3; }
+        .unit-stat-lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+        .unit-stat-val { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+        .unit-stat-sub { font-size: 10.5px; color: #64748b; margin-top: 2px; font-weight: 600; }
+        .unit-benchmark-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding: 10px 12px;
+            background: var(--t-tint1); border: 1px solid var(--t-tint1b); border-radius: 12px; font-size: 12.5px; color: var(--t-ink);
+        }
+        .unit-bench-chip { background: #ffffff; border: 1px solid var(--t-line); border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: 12px; }
+        .unit-modal-sec-title { font-size: 14px; font-weight: 700; color: var(--t-ink); margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; }
+        .unit-modal-chart-wrap { position: relative; height: 210px; width: 100%; margin-bottom: 14px; }
+        .unit-modal-qtable { width: 100%; min-width: 0; border-collapse: collapse; margin-bottom: 14px; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+        .unit-modal-qtable th { background: #1e293b; color: #ffffff; padding: 9px 10px; font-size: 12.5px; text-align: center; position: static; }
+        .unit-modal-qtable th:first-child { text-align: left; }
+        .unit-modal-qtable td { padding: 9px 10px; font-size: 12.5px; text-align: center; border-bottom: 1px solid #f1f5f9; white-space: normal; }
+        .unit-modal-qtable td:first-child { text-align: left; font-weight: 600; }
+        .unit-modal-qtable tr.total-row td { background: var(--t-tint1); font-weight: 700; border-top: 2px solid var(--t-tint1b); }
+        .version-footer { text-align: center; font-size: 12px; color: #64748b; margin: 18px 0 6px; font-weight: 500; }
+
+        /* Executive Summary Modal */
+        .exec-modal-dialog { max-width: 920px; }
+        .exec-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+        .exec-btn-mini {
+            border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.16); color: #ffffff;
+            padding: 6px 13px; border-radius: 999px; font-family: 'Prompt', sans-serif; font-size: 12px;
+            font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background 0.2s ease;
+        }
+        .exec-btn-mini:hover { background: rgba(255, 255, 255, 0.28); }
+        .exec-btn-mini.line { background: #06c755; border-color: #059669; }
+        .exec-btn-mini.line:hover { background: #05b34c; }
+        .exec-btn-mini.jpg { background: #0284c7; border-color: #0369a1; }
+        .exec-btn-mini.jpg:hover { background: #0369a1; }
+        .exec-btn-mini:disabled { opacity: 0.65; cursor: wait; }
+
+        .exec-export-capture {
+            width: 920px !important; max-width: 920px !important; max-height: none !important;
+            overflow: visible !important; border-radius: 18px !important;
+            box-shadow: none !important; animation: none !important; background: #ffffff !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+        .exec-export-capture .unit-modal-head { position: static !important; border-radius: 16px 16px 0 0 !important; }
+        .exec-export-capture .exec-modal-actions,
+        .exec-export-capture .unit-modal-close { display: none !important; }
+        .exec-export-capture .exec-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+        .exec-export-capture .exec-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .exec-export-capture .unit-modal-body { padding: 18px 22px !important; }
+        .exec-export-footer {
+            padding: 10px 22px 14px; border-top: 1px dashed #cbd5e1;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 11.5px; color: #64748b; font-weight: 600; background: #f8fafc;
+            border-radius: 0 0 16px 16px;
+        }
+
+        /* การ์ด Infographic ผู้บริหาร 720px */
+        .exec-poster {
+            width: 720px; background: #ffffff; border-radius: 22px; overflow: hidden;
+            border: 2px solid #cbd5e1; font-family: 'Prompt', sans-serif; color: #0f172a;
+            box-sizing: border-box;
+        }
+        .exec-poster-head {
+            background: linear-gradient(125deg, #78350f 0%, #b45309 45%, #d97706 100%);
+            color: #ffffff; padding: 24px 28px 20px;
+        }
+        .exec-poster-kicker {
+            display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.32);
+            padding: 4px 14px; border-radius: 999px; font-size: 15px; font-weight: 700; margin-bottom: 10px;
+        }
+        .exec-poster-title { font-size: 27px; font-weight: 800; line-height: 1.25; margin: 0; }
+        .exec-poster-meta { font-size: 15.5px; color: #fef3c7; margin-top: 6px; font-weight: 500; line-height: 1.45; }
+        .exec-poster-body { padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px; background: #f8fafc; }
+
+        .exec-poster-hero {
+            background: #ffffff; border-radius: 18px; padding: 18px 20px;
+            border: 2px solid #cbd5e1; display: flex; flex-direction: column; gap: 14px;
+        }
+        .exec-poster-hero.pass95 { border-color: #10b981; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%); }
+        .exec-poster-hero.pass90 { border-color: #84cc16; background: linear-gradient(180deg, #f7fee7 0%, #ffffff 55%); }
+        .exec-poster-hero.watch { border-color: #f97316; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 55%); }
+        .exec-poster-hero.urgent { border-color: #ef4444; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 55%); }
+
+        .exec-poster-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .exec-poster-pct-block { flex: 1; min-width: 0; }
+        .exec-poster-verdict { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+        .exec-poster-bigpct { font-size: 56px; font-weight: 800; line-height: 1.05; color: #78350f; letter-spacing: -1px; }
+        .exec-poster-stats3 { width: 285px; display: flex; flex-direction: column; gap: 8px; flex: none; }
+        .exec-poster-stat {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 14px;
+            font-size: 16px; font-weight: 600; color: #334155;
+        }
+        .exec-poster-stat.gap { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+        .exec-poster-stat strong { font-size: 21px; font-weight: 800; color: #0f172a; }
+        .exec-poster-stat.gap strong { color: #9f1239; }
+        .exec-poster-gapnote { font-size: 15px; font-weight: 700; color: #9f1239; text-align: right; }
+
+        .exec-poster-track { position: relative; height: 22px; background: #e2e8f0; border-radius: 999px; }
+        .exec-poster-fill { height: 100%; border-radius: 999px; }
+        .exec-poster-tick { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; }
+        .exec-poster-tick.t90 { left: 90%; background: #d97706; }
+        .exec-poster-tick.t95 { left: 95%; background: #059669; }
+        .exec-poster-tlegend { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 700; color: #475569; margin-top: 6px; }
+
+        .exec-poster-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .exec-poster-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 15px 16px; }
+        .exec-poster-card h3 {
+            margin: 0 0 10px 0; font-size: 17.5px; font-weight: 800; color: #78350f;
+            border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+        }
+        .exec-poster-agrow {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 15.5px;
+        }
+        .exec-poster-agrow:last-child { border-bottom: none; padding-bottom: 0; }
+        .exec-poster-agpct { font-size: 20px; font-weight: 800; }
+
+        .exec-poster-rank {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 8px 11px; border-radius: 10px; margin-bottom: 7px; font-size: 16px; font-weight: 700;
+        }
+        .exec-poster-rank:last-child { margin-bottom: 0; }
+        .exec-poster-rank.good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; }
+        .exec-poster-rank.warn { background: #fff1f2; border: 1px solid #fecdd3; color: #881337; }
+        .exec-poster-rank small { display: block; font-size: 13.5px; font-weight: 500; color: #475569; margin-top: 1px; }
+
+        .exec-poster-action {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 18px;
+        }
+        .exec-poster-action h3 { margin: 0 0 8px 0; font-size: 17.5px; font-weight: 800; color: #78350f; }
+        .exec-poster-action ul { margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6; color: #1e293b; font-weight: 500; }
+        .exec-poster-action li + li { margin-top: 4px; }
+        .exec-poster-foot {
+            background: #ffffff; border-top: 1.5px solid #e2e8f0; padding: 12px 24px;
+            display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #475569;
+        }
+
+        /* 18-District Choropleth Map */
+        .map-container {
+            background: #ffffff; padding: 20px 24px; border-radius: 16px;
+            border: 1px solid var(--t-line); box-shadow: 0 10px 22px -14px var(--t-glow);
+            margin-bottom: 22px;
+        }
+        .map-head {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+        }
+        .map-head h3 { margin: 0; font-size: 16px; color: var(--t-ink); padding-left: 12px; border-left: 4px solid var(--t-dom); }
+        .map-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .map-toggle-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+            border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a;
+            color: #78350f; font-size: 12px; font-weight: 600; cursor: pointer; user-select: none;
+        }
+        .map-toggle-pill input { accent-color: #d97706; cursor: pointer; }
+        .map-reset-btn {
+            border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+            padding: 5px 12px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+        }
+        .map-reset-btn:hover { background: var(--t-dom); color: #ffffff; border-color: var(--t-dom); }
+        #fluMap {
+            width: 100%; height: 390px; border-radius: 14px; overflow: hidden;
+            border: 1.5px solid #e2e8f0; background: #f8fafc; z-index: 1; position: relative;
+        }
+        #fluMap .leaflet-tile-pane { filter: grayscale(0.8) brightness(1.06) contrast(0.92); opacity: 0.72; }
+        .map-legend {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+            margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+            background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; color: #334155;
+        }
+        .map-legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+        .map-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(15,23,42,0.2); display: inline-block; }
+        .map-dist-label-wrap { background: transparent !important; border: none !important; pointer-events: none !important; }
+        .map-dist-label {
+            display: inline-flex; align-items: center; gap: 3px;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.92); color: #0f172a;
+            border: 1px solid rgba(15, 23, 42, 0.24); border-radius: 6px;
+            padding: 1.5px 5.5px; font-family: 'Prompt', sans-serif;
+            font-size: 10.5px; font-weight: 700; line-height: 1.15; white-space: nowrap;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); pointer-events: none;
+        }
+        .map-dist-label.active {
+            background: #78350f; color: #ffffff; border-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(120, 53, 15, 0.45);
+        }
+        .map-dist-pct { font-size: 9.5px; font-weight: 600; opacity: 0.88; }
+
+        /* Modal แสดงตัวอย่างรูป JPG */
+        .jpg-preview-dialog { max-width: 680px; }
+        .jpg-tip-banner {
+            background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e3a8a;
+            border-radius: 12px; padding: 10px 13px; font-size: 12.5px; font-weight: 600;
+            line-height: 1.5; margin-bottom: 12px;
+        }
+        .jpg-preview-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .jpg-mode-pills { display: inline-flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 999px; border: 1px solid #cbd5e1; }
+        .jpg-mode-btn {
+            border: none; background: transparent; color: #475569; padding: 5px 11px; border-radius: 999px;
+            font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+        }
+        .jpg-mode-btn.active { background: #78350f; color: #ffffff; }
+        .jpg-action-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .jpg-btn-act {
+            border: none; padding: 8px 14px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+            font-size: 12.5px; font-weight: 600; cursor: pointer; color: #ffffff; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .jpg-btn-act.share { background: linear-gradient(135deg, #06c755 0%, #059669 100%); }
+        .jpg-btn-act.dl { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); }
+        .jpg-preview-frame {
+            background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px;
+            text-align: center; max-height: 60vh; overflow-y: auto;
+        }
+        .jpg-preview-frame img {
+            max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); -webkit-touch-callout: default; user-select: auto;
+        }
+        .jpg-preview-meta { margin-top: 8px; font-size: 11.5px; color: #64748b; text-align: center; font-weight: 500; }
+
+        .exec-verdict-box {
+            border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; border: 1.5px solid #cbd5e1;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .exec-verdict-box.pass95 { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
+        .exec-verdict-box.pass90 { background: linear-gradient(135deg, #f7fee7 0%, #ecfccb 100%); border-color: #bef264; }
+        .exec-verdict-box.watch { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border-color: #fdba74; }
+        .exec-verdict-box.urgent { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-color: #fca5a5; }
+        .exec-verdict-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #0f172a; }
+        .exec-verdict-text { font-size: 13px; color: #334155; line-height: 1.6; }
+
+        .exec-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .exec-kpi-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 10px; text-align: center; }
+        .exec-kpi-box.hi { background: #fffbeb; border-color: #fde68a; }
+        .exec-kpi-box.gap { background: #fff1f2; border-color: #fecdd3; }
+        .exec-kpi-lbl { font-size: 11px; font-weight: 600; color: #64748b; }
+        .exec-kpi-val { font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 2px; line-height: 1.15; }
+        .exec-kpi-sub { font-size: 11px; color: #475569; font-weight: 600; margin-top: 4px; }
+
+        .exec-thermo-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+        .exec-thermo-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 8px; flex-wrap: wrap; gap: 4px; }
+        .exec-thermo-track { position: relative; height: 18px; background: #e2e8f0; border-radius: 999px; overflow: visible; }
+        .exec-thermo-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+        .exec-thermo-tick { position: absolute; top: -4px; bottom: -4px; width: 2.5px; z-index: 2; border-radius: 2px; }
+        .exec-thermo-tick.t90 { left: 90%; background: #d97706; }
+        .exec-thermo-tick.t95 { left: 95%; background: #059669; }
+        .exec-thermo-labels { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; font-weight: 700; margin-top: 6px; color: #64748b; }
+        .exec-thermo-legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+        .exec-thermo-lbl90 { color: #b45309; white-space: nowrap; }
+        .exec-thermo-lbl95 { color: #047857; white-space: nowrap; }
+
+        .exec-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .exec-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); min-width: 0; }
+        .exec-panel h4 { margin: 0 0 9px 0; font-size: 13.5px; font-weight: 700; color: var(--t-ink); display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 6px; }
+        .exec-stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #f1f5f9; margin-bottom: 8px; }
+        .exec-stack-legend { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 11px; color: #334155; }
+        .exec-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+        .exec-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 0; }
+        .exec-mini-table th { background: #f1f5f9; color: #334155; padding: 6px 8px; text-align: left; font-weight: 700; font-size: 11px; position: static; }
+        .exec-mini-table th:not(:first-child), .exec-mini-table td:not(:first-child) { text-align: right; }
+        .exec-mini-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; white-space: normal; font-size: 11.5px; }
+
+        .exec-rank-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+        .exec-rank-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 10px; background: #f8fafc; font-size: 12px; }
+        .exec-rank-item.warn { background: #fff1f2; border: 1px solid #fecdd3; }
+        .exec-rank-item.good { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .exec-rank-name { font-weight: 600; color: #1e293b; min-width: 0; word-break: break-word; }
+        .exec-rank-meta { font-size: 11px; color: #64748b; display: block; font-weight: 500; }
+        .exec-rank-val { font-weight: 700; white-space: nowrap; text-align: right; font-size: 12px; }
+
+        .exec-pareto-banner { margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 11.5px; color: #1e3a8a; font-weight: 600; }
+        .exec-rec-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fcd34d; border-radius: 14px; padding: 13px 16px; }
+        .exec-rec-box h4 { margin: 0 0 8px 0; font-size: 13.5px; font-weight: 700; color: #78350f; }
+        .exec-rec-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #1e293b; line-height: 1.65; }
+        .exec-rec-list li + li { margin-top: 4px; }
+
+        .toast-notice {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+            background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 999px;
+            font-size: 13px; font-weight: 600; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+            z-index: 10005; opacity: 0; pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap; max-width: 90vw;
+        }
+        .toast-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .print-report-header { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 11mm; }
+            body {
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 0 !important; margin: 0 !important;
+                -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+            }
+            body::before, .header, .scope-bar, .grid-container, .btn-back-to-top,
+            .unit-modal-backdrop, .toast-notice, .unit-drill-hint { display: none !important; }
+            .dashboard-container { max-width: 100% !important; width: 100% !important; }
+            .print-report-header { display: block !important; border-bottom: 2px solid #d97706; padding-bottom: 8px; margin-bottom: 12px; }
+            .print-report-header h2 { margin: 0 0 3px 0; font-size: 17px; color: #78350f; }
+            .print-report-meta { font-size: 11px; color: #475569; font-weight: 600; }
+            body.printing-exec .dashboard-container,
+            body.printing-exec .print-report-header,
+            body.printing-exec #unitModal { display: none !important; }
+            body.printing-exec #execModal {
+                display: block !important; position: static !important; inset: auto !important;
+                background: transparent !important; padding: 0 !important; backdrop-filter: none !important;
+            }
+            body.printing-exec .exec-modal-dialog {
+                max-width: 100% !important; max-height: none !important; overflow: visible !important;
+                box-shadow: none !important; border: none !important; border-radius: 0 !important;
+            }
+            body.printing-exec .unit-modal-head { position: static !important; border-radius: 10px !important; padding: 12px 16px !important; margin-bottom: 10px !important; }
+            body.printing-exec .exec-modal-actions, body.printing-exec .unit-modal-close { display: none !important; }
+            body.printing-exec .unit-modal-body { padding: 4px 0 !important; }
+            body.printing-exec .exec-kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
+            body.printing-exec .exec-two-col { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -943,9 +1368,23 @@
         <div>
             <h1>💉 ผลงานฉีดวัคซีนไข้หวัดใหญ่ตามฤดูกาล กลุ่มเสี่ยง 7 กลุ่ม + พิเศษ ปี 2569</h1>
             <p>จังหวัดกาฬสินธุ์ · เขตสุขภาพที่ 7 &nbsp;|&nbsp; 🕒 <span id="flu-asof-head">กำลังโหลด...</span></p>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.0.0 · อัพเดท 14 ธ.ค. 2569</div>
         </div>
-        <button class="btn-download" onclick="exportCSV('district')">📥 ส่งออก Excel (CSV)</button>
+        <div class="header-actions">
+            <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
+                📋 คัดลอกสรุปส่ง LINE
+            </button>
+            <button type="button" class="btn-action btn-exec" id="btnExecSummary" onclick="openExecSummary()">
+                📑 สรุปข้อมูลผู้บริหาร
+            </button>
+            <button class="btn-download" onclick="exportCSV('district')">📥 ส่งออก Excel (CSV)</button>
+        </div>
     </header>
+
+    <div class="print-report-header" id="printReportHeader">
+        <h2>💉 รายงานผลงานฉีดวัคซีนไข้หวัดใหญ่ตามฤดูกาล จังหวัดกาฬสินธุ์</h2>
+        <div class="print-report-meta" id="printReportMeta"></div>
+    </div>
 
     <!-- แถบเมนูเลือกชนิดวัคซีน (Scope Bar) -->
     <div class="scope-bar">
@@ -1003,6 +1442,12 @@
             <div class="kpi-value" id="kpi-total-units">0</div>
             <div class="kpi-sub" id="kpi-sub-total-units" style="color: #7c2d12;">แม่ข่าย + ลูกข่าย</div>
         </div>
+        <div class="kpi-card bg-rose">
+            <div class="kpi-icon">🎯</div>
+            <div class="kpi-title">ยังไม่ได้ฉีด / ช่องว่างเป้าหมาย (คน)</div>
+            <div class="kpi-value" id="kpiUnvaccinated">0</div>
+            <div class="kpi-gap-pills" id="kpiCatchup"></div>
+        </div>
     </div>
 
     <!-- กล่องเลือกอำเภอ (District Grid) -->
@@ -1016,6 +1461,25 @@
         </div>
         <div class="district-grid" id="daDistrictGrid"></div>
         <div id="flu-target-note" class="nodata-banner" style="display:none; margin-top:16px;"></div>
+    </div>
+
+    <!-- แผนที่ 18 อำเภอ จ.กาฬสินธุ์ -->
+    <div class="map-container" id="mapSection">
+        <div class="map-head">
+            <h3>🗺️ แผนที่ความครอบคลุมวัคซีนไข้หวัดใหญ่ (18 อำเภอ จ.กาฬสินธุ์)</h3>
+            <div class="map-controls">
+                <label class="map-toggle-pill"><input type="checkbox" id="chkShowDistrictLabels" checked onchange="renderDistrictMap()"> 🏷️ ชื่ออำเภอ</label>
+                <button type="button" class="map-reset-btn" onclick="selectDistrictCard('ภาพรวมทั้งจังหวัด')">🔄 ดูทั้งจังหวัด</button>
+            </div>
+        </div>
+        <div id="fluMap"></div>
+        <div class="map-legend">
+            <span class="map-legend-item"><span class="map-swatch" style="background:#0284c7;"></span> ≥ 100%</span>
+            <span class="map-legend-item"><span class="map-swatch" style="background:#059669;"></span> 95–99.9%</span>
+            <span class="map-legend-item"><span class="map-swatch" style="background:#65a30d;"></span> 90–94.9% (ผ่าน 90%)</span>
+            <span class="map-legend-item"><span class="map-swatch" style="background:#ea580c;"></span> 85–89.9% (เฝ้าระวัง)</span>
+            <span class="map-legend-item"><span class="map-swatch" style="background:#dc2626;"></span> &lt; 85% (เร่งด่วน)</span>
+        </div>
     </div>
 
     <!-- ส่วนของกราฟภาพรวมระดับจังหวัด -->
@@ -1034,8 +1498,12 @@
             </div>
         </div>
         <div class="chart-card">
-            <h3>📈 อันดับร้อยละผลงานจำแนกรายอำเภอ</h3>
-            <div class="canvas-container" style="height:320px;">
+            <h3 style="margin-bottom:6px;">📈 อันดับร้อยละผลงานจำแนกรายอำเภอ</h3>
+            <div class="chart-ref-legend">
+                <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย 90%</span>
+                <span class="chart-ref-item"><span class="chart-ref-dash green"></span> เป้าหมาย 95%</span>
+            </div>
+            <div class="canvas-container" style="height:305px;">
                 <canvas id="pctChart"></canvas>
             </div>
         </div>
@@ -1084,11 +1552,78 @@
     <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">
         ▲
     </button>
+    <div class="version-footer" id="versionFooter">Flu Dashboard เวอร์ชัน v2.0.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
 
+</div>
+<div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+<!-- Modal สรุปข้อมูลสำหรับผู้บริหาร -->
+<div class="unit-modal-backdrop" id="execModal" role="dialog" aria-modal="true" aria-labelledby="execModalTitle" onclick="if(event.target===this) closeExecSummary()">
+    <div class="unit-modal-dialog exec-modal-dialog">
+        <div class="unit-modal-head">
+            <div>
+                <h2 class="unit-modal-title" id="execModalTitle">📑 สรุปข้อมูลสำหรับผู้บริหาร · วัคซีนไข้หวัดใหญ่</h2>
+                <div class="unit-modal-meta" id="execModalMeta"></div>
+                <div class="exec-modal-actions">
+                    <button type="button" class="exec-btn-mini line" id="btnCopyExecLine" onclick="copyExecBrief()">📋 คัดลอกสรุปผู้บริหาร (LINE)</button>
+                    <button type="button" class="exec-btn-mini jpg" id="btnExportExecJpg" onclick="exportExecJpg()">🖼️ ส่งออกรูปภาพ (JPG)</button>
+                    <button type="button" class="exec-btn-mini" onclick="printExecSummary()">🖨️ พิมพ์ / PDF รายงานผู้บริหาร</button>
+                </div>
+            </div>
+            <button type="button" class="unit-modal-close" onclick="closeExecSummary()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+        <div class="unit-modal-body" id="execModalBody"></div>
+    </div>
+</div>
+
+<!-- Modal แสดงตัวอย่างรูป JPG สำหรับบันทึก / แชร์ -->
+<div class="unit-modal-backdrop" id="jpgPreviewModal" role="dialog" aria-modal="true" aria-labelledby="jpgPreviewTitle" style="z-index:10002;" onclick="if(event.target===this) closeJpgPreview()">
+    <div class="unit-modal-dialog jpg-preview-dialog">
+        <div class="unit-modal-head">
+            <div>
+                <h2 class="unit-modal-title" id="jpgPreviewTitle">🖼️ ภาพสรุปผู้บริหารพร้อมบันทึก / แชร์</h2>
+                <div class="unit-modal-meta" id="jpgPreviewSub">ความคมชัดสูง อ่านง่ายบนมือถือ</div>
+            </div>
+            <button type="button" class="unit-modal-close" onclick="closeJpgPreview()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+        <div class="unit-modal-body">
+            <div class="jpg-tip-banner">📱 <strong>วิธีบันทึกบนมือถือ / LINE:</strong> กดปุ่ม <strong>แชร์ / ส่งเข้า LINE</strong> หรือ <strong>ดาวน์โหลด</strong> ด้านล่าง (หากเปิดในแอป LINE สามารถ<strong>กดค้างที่รูปภาพ</strong> แล้วเลือก <em>"บันทึกรูปภาพ"</em> ได้ทันที)</div>
+            <div class="jpg-preview-toolbar">
+                <div class="jpg-mode-pills" role="group" aria-label="เลือกรูปแบบภาพ">
+                    <button type="button" class="jpg-mode-btn active" id="jpgModePortrait" onclick="exportExecJpg('poster')">📱 การ์ดผู้บริหาร (อ่านชัด)</button>
+                    <button type="button" class="jpg-mode-btn" id="jpgModeWide" onclick="exportExecJpg('wide')">📄 แบบละเอียด (920px)</button>
+                </div>
+                <div class="jpg-action-group">
+                    <button type="button" class="jpg-btn-act share" id="btnShareJpg" onclick="shareExportedJpg()">📤 แชร์ / ส่ง LINE</button>
+                    <button type="button" class="jpg-btn-act dl" id="btnDownloadJpg" onclick="downloadExportedJpg()">⬇️ ดาวน์โหลด (.jpg)</button>
+                </div>
+            </div>
+            <div class="jpg-preview-frame">
+                <img id="jpgPreviewImg" alt="ภาพสรุปข้อมูลผู้บริหาร วัคซีนไข้หวัดใหญ่" />
+            </div>
+            <div class="jpg-preview-meta" id="jpgPreviewMeta"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal รายละเอียดหน่วยบริการ (V11 & V12) -->
+<div class="unit-modal-backdrop" id="unitModal" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle" onclick="if(event.target===this) closeUnitModal()">
+    <div class="unit-modal-dialog">
+        <div class="unit-modal-head">
+            <div>
+                <h2 class="unit-modal-title" id="unitModalTitle">รายละเอียดหน่วยบริการ</h2>
+                <div class="unit-modal-meta" id="unitModalMeta"></div>
+            </div>
+            <button type="button" class="unit-modal-close" onclick="closeUnitModal()" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+        <div class="unit-modal-body" id="unitModalBody"></div>
+    </div>
 </div>
 
 <script>
 try { Chart.register(ChartDataLabels); } catch(e) { console.warn('ChartDataLabels not loaded', e); }
+
+const KALASIN_BOUNDARY = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"ห้วยผึ้ง"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.947,16.663],[103.948,16.649],[103.963,16.636],[103.966,16.621],[103.962,16.614],[103.963,16.603],[103.949,16.588],[103.951,16.585],[103.946,16.583],[103.947,16.578],[103.943,16.579],[103.943,16.57],[103.93,16.564],[103.916,16.571],[103.903,16.573],[103.902,16.569],[103.884,16.565],[103.877,16.571],[103.868,16.565],[103.854,16.576],[103.851,16.589],[103.844,16.593],[103.845,16.598],[103.837,16.603],[103.828,16.611],[103.824,16.63],[103.801,16.647],[103.804,16.651],[103.794,16.665],[103.803,16.686],[103.797,16.706],[103.823,16.725],[103.824,16.735],[103.829,16.736],[103.831,16.742],[103.843,16.745],[103.846,16.755],[103.861,16.758],[103.871,16.774],[103.896,16.785],[103.905,16.803],[103.921,16.796],[103.924,16.788],[103.935,16.783],[103.938,16.773],[103.95,16.776],[103.95,16.76],[103.947,16.738],[103.958,16.727],[103.943,16.714],[103.944,16.705],[103.951,16.694],[103.947,16.663]]]]}},{"type":"Feature","properties":{"name":"สามชัย"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.59,16.849],[103.592,16.842],[103.588,16.839],[103.583,16.837],[103.581,16.827],[103.572,16.825],[103.573,16.816],[103.568,16.814],[103.567,16.803],[103.563,16.804],[103.567,16.798],[103.563,16.795],[103.564,16.784],[103.536,16.766],[103.524,16.767],[103.495,16.767],[103.479,16.761],[103.473,16.762],[103.467,16.774],[103.447,16.776],[103.439,16.793],[103.43,16.794],[103.421,16.802],[103.445,16.827],[103.449,16.837],[103.442,16.847],[103.452,16.852],[103.455,16.865],[103.461,16.871],[103.47,16.874],[103.471,16.882],[103.472,16.886],[103.475,16.883],[103.479,16.887],[103.484,16.903],[103.491,16.904],[103.488,16.911],[103.493,16.928],[103.487,16.933],[103.486,16.94],[103.496,16.964],[103.494,16.97],[103.5,16.969],[103.503,16.983],[103.52,16.999],[103.515,17.028],[103.518,17.034],[103.511,17.036],[103.513,17.044],[103.507,17.044],[103.512,17.051],[103.518,17.049],[103.519,17.059],[103.526,17.061],[103.53,17.063],[103.569,17.009],[103.579,17.001],[103.58,16.993],[103.568,16.99],[103.564,16.982],[103.57,16.974],[103.581,16.972],[103.592,16.961],[103.597,16.949],[103.587,16.924],[103.592,16.891],[103.588,16.887],[103.59,16.878],[103.586,16.872],[103.593,16.869],[103.595,16.862],[103.59,16.849]]]]}},{"type":"Feature","properties":{"name":"หนองกุงศรี"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.446,16.657],[103.454,16.65],[103.456,16.641],[103.449,16.619],[103.447,16.617],[103.427,16.624],[103.407,16.61],[103.374,16.618],[103.336,16.612],[103.325,16.609],[103.303,16.612],[103.296,16.617],[103.279,16.616],[103.264,16.626],[103.253,16.625],[103.235,16.634],[103.231,16.641],[103.212,16.648],[103.216,16.658],[103.208,16.669],[103.215,16.68],[103.212,16.697],[103.205,16.7],[103.201,16.729],[103.204,16.745],[103.191,16.749],[103.182,16.767],[103.177,16.762],[103.172,16.764],[103.18,16.786],[103.18,16.786],[103.203,16.789],[103.222,16.792],[103.225,16.807],[103.223,16.836],[103.231,16.839],[103.247,16.832],[103.247,16.825],[103.258,16.805],[103.276,16.811],[103.284,16.813],[103.287,16.818],[103.302,16.814],[103.311,16.823],[103.317,16.821],[103.324,16.83],[103.334,16.831],[103.337,16.839],[103.351,16.843],[103.37,16.83],[103.379,16.83],[103.4,16.853],[103.41,16.85],[103.417,16.828],[103.423,16.823],[103.41,16.809],[103.414,16.805],[103.421,16.802],[103.43,16.794],[103.439,16.793],[103.447,16.776],[103.467,16.774],[103.473,16.762],[103.479,16.761],[103.495,16.767],[103.524,16.767],[103.536,16.766],[103.542,16.761],[103.529,16.74],[103.529,16.725],[103.523,16.72],[103.512,16.712],[103.508,16.719],[103.475,16.718],[103.466,16.725],[103.456,16.693],[103.455,16.683],[103.46,16.677],[103.447,16.666],[103.446,16.657]]]]}},{"type":"Feature","properties":{"name":"สมเด็จ"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.728,16.679],[103.716,16.676],[103.719,16.648],[103.707,16.614],[103.692,16.597],[103.687,16.598],[103.666,16.606],[103.662,16.614],[103.665,16.622],[103.662,16.629],[103.652,16.654],[103.663,16.687],[103.668,16.698],[103.677,16.7],[103.679,16.706],[103.696,16.718],[103.686,16.725],[103.665,16.742],[103.639,16.75],[103.635,16.766],[103.644,16.762],[103.652,16.767],[103.657,16.765],[103.67,16.773],[103.672,16.774],[103.678,16.788],[103.676,16.797],[103.683,16.803],[103.679,16.813],[103.676,16.822],[103.682,16.831],[103.685,16.854],[103.704,16.854],[103.715,16.861],[103.714,16.871],[103.726,16.88],[103.732,16.915],[103.749,16.922],[103.755,16.933],[103.753,16.946],[103.763,16.965],[103.77,16.967],[103.783,16.958],[103.777,16.939],[103.783,16.908],[103.79,16.903],[103.792,16.894],[103.788,16.886],[103.808,16.885],[103.809,16.878],[103.819,16.876],[103.826,16.867],[103.835,16.868],[103.838,16.859],[103.836,16.85],[103.847,16.839],[103.87,16.832],[103.873,16.819],[103.888,16.816],[103.905,16.803],[103.896,16.785],[103.871,16.774],[103.861,16.758],[103.846,16.755],[103.843,16.745],[103.831,16.742],[103.829,16.736],[103.824,16.735],[103.823,16.725],[103.797,16.706],[103.803,16.686],[103.794,16.665],[103.804,16.651],[103.801,16.647],[103.787,16.653],[103.778,16.664],[103.772,16.675],[103.745,16.67],[103.728,16.679]]]]}},{"type":"Feature","properties":{"name":"คำม่วง"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.679,16.813],[103.683,16.803],[103.676,16.797],[103.678,16.788],[103.672,16.774],[103.657,16.779],[103.648,16.774],[103.631,16.774],[103.633,16.785],[103.646,16.797],[103.641,16.803],[103.631,16.805],[103.632,16.817],[103.626,16.831],[103.607,16.823],[103.588,16.839],[103.592,16.842],[103.59,16.849],[103.595,16.862],[103.593,16.869],[103.586,16.872],[103.59,16.878],[103.588,16.887],[103.592,16.891],[103.587,16.924],[103.597,16.949],[103.592,16.961],[103.581,16.972],[103.57,16.974],[103.564,16.982],[103.568,16.99],[103.58,16.993],[103.579,17.001],[103.569,17.009],[103.53,17.063],[103.537,17.066],[103.535,17.071],[103.54,17.075],[103.537,17.077],[103.547,17.08],[103.548,17.089],[103.557,17.086],[103.562,17.093],[103.574,17.092],[103.579,17.102],[103.592,17.094],[103.601,17.1],[103.603,17.095],[103.606,17.099],[103.62,17.092],[103.627,17.076],[103.638,17.071],[103.642,17.056],[103.652,17.049],[103.648,17.023],[103.661,17.021],[103.672,17.02],[103.679,17.032],[103.685,17.028],[103.694,17.035],[103.708,17.021],[103.722,17.016],[103.73,17.004],[103.723,16.993],[103.723,16.981],[103.735,16.99],[103.742,16.985],[103.746,16.978],[103.742,16.972],[103.752,16.974],[103.763,16.965],[103.753,16.946],[103.755,16.933],[103.749,16.922],[103.732,16.915],[103.726,16.88],[103.714,16.871],[103.715,16.861],[103.704,16.854],[103.685,16.854],[103.682,16.831],[103.676,16.822],[103.679,16.813]]]]}},{"type":"Feature","properties":{"name":"ท่าคันโท"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.185,16.948],[103.199,16.949],[103.205,16.96],[103.211,16.96],[103.219,16.968],[103.234,16.959],[103.24,16.962],[103.253,16.962],[103.258,16.952],[103.276,16.943],[103.28,16.935],[103.287,16.927],[103.303,16.923],[103.33,16.925],[103.351,16.921],[103.364,16.911],[103.372,16.903],[103.381,16.905],[103.395,16.895],[103.411,16.867],[103.411,16.861],[103.4,16.853],[103.379,16.83],[103.37,16.83],[103.351,16.843],[103.337,16.839],[103.334,16.831],[103.324,16.83],[103.317,16.821],[103.311,16.823],[103.302,16.814],[103.287,16.818],[103.284,16.813],[103.276,16.811],[103.258,16.805],[103.247,16.825],[103.247,16.832],[103.231,16.839],[103.223,16.836],[103.225,16.807],[103.222,16.792],[103.203,16.789],[103.18,16.786],[103.184,16.822],[103.177,16.832],[103.178,16.843],[103.171,16.849],[103.173,16.864],[103.136,16.87],[103.14,16.839],[103.138,16.831],[103.123,16.818],[103.114,16.818],[103.102,16.84],[103.107,16.844],[103.106,16.849],[103.114,16.854],[103.112,16.862],[103.12,16.871],[103.124,16.896],[103.115,16.907],[103.098,16.913],[103.099,16.93],[103.103,16.939],[103.111,16.941],[103.109,16.945],[103.118,16.962],[103.122,16.962],[103.128,16.956],[103.16,16.947],[103.168,16.952],[103.176,16.956],[103.181,16.952],[103.185,16.948]]]]}},{"type":"Feature","properties":{"name":"สหัสขันธ์"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.524,16.654],[103.494,16.658],[103.46,16.677],[103.455,16.683],[103.456,16.693],[103.466,16.725],[103.475,16.718],[103.508,16.719],[103.512,16.712],[103.523,16.72],[103.529,16.725],[103.529,16.74],[103.542,16.761],[103.536,16.766],[103.564,16.784],[103.563,16.795],[103.567,16.798],[103.563,16.804],[103.567,16.803],[103.568,16.814],[103.573,16.816],[103.572,16.825],[103.581,16.827],[103.583,16.837],[103.588,16.839],[103.607,16.823],[103.626,16.831],[103.632,16.817],[103.631,16.805],[103.641,16.803],[103.646,16.797],[103.633,16.785],[103.631,16.774],[103.648,16.774],[103.657,16.779],[103.672,16.774],[103.67,16.773],[103.657,16.765],[103.652,16.767],[103.644,16.762],[103.635,16.766],[103.639,16.75],[103.665,16.742],[103.686,16.725],[103.696,16.718],[103.679,16.706],[103.677,16.7],[103.668,16.698],[103.663,16.687],[103.652,16.654],[103.662,16.629],[103.643,16.633],[103.626,16.624],[103.608,16.63],[103.593,16.632],[103.58,16.654],[103.568,16.662],[103.556,16.661],[103.53,16.66],[103.524,16.654]]]]}},{"type":"Feature","properties":{"name":"ยางตลาด"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.422,16.313],[103.41,16.285],[103.395,16.298],[103.375,16.298],[103.354,16.306],[103.352,16.308],[103.343,16.36],[103.326,16.367],[103.305,16.367],[103.3,16.37],[103.292,16.393],[103.28,16.391],[103.263,16.378],[103.229,16.373],[103.176,16.363],[103.163,16.389],[103.167,16.406],[103.174,16.409],[103.174,16.42],[103.184,16.437],[103.183,16.449],[103.173,16.459],[103.165,16.468],[103.167,16.475],[103.179,16.486],[103.216,16.493],[103.222,16.51],[103.235,16.512],[103.244,16.504],[103.298,16.511],[103.308,16.512],[103.349,16.506],[103.326,16.537],[103.339,16.551],[103.343,16.571],[103.355,16.587],[103.362,16.586],[103.373,16.588],[103.374,16.618],[103.407,16.61],[103.419,16.605],[103.421,16.597],[103.43,16.586],[103.438,16.586],[103.443,16.564],[103.454,16.563],[103.458,16.556],[103.455,16.553],[103.458,16.549],[103.452,16.544],[103.457,16.534],[103.465,16.543],[103.473,16.54],[103.469,16.527],[103.473,16.511],[103.465,16.501],[103.453,16.491],[103.455,16.482],[103.449,16.473],[103.456,16.465],[103.451,16.452],[103.451,16.441],[103.456,16.439],[103.454,16.432],[103.46,16.424],[103.466,16.422],[103.468,16.411],[103.483,16.393],[103.48,16.388],[103.484,16.38],[103.5,16.372],[103.504,16.363],[103.495,16.357],[103.508,16.351],[103.512,16.34],[103.496,16.344],[103.492,16.339],[103.482,16.341],[103.476,16.334],[103.472,16.336],[103.462,16.324],[103.438,16.319],[103.422,16.313]]]]}},{"type":"Feature","properties":{"name":"ห้วยเม็ก"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.235,16.512],[103.222,16.51],[103.216,16.493],[103.179,16.486],[103.167,16.475],[103.159,16.491],[103.166,16.501],[103.17,16.519],[103.176,16.526],[103.185,16.543],[103.186,16.561],[103.172,16.594],[103.168,16.608],[103.195,16.631],[103.189,16.642],[103.152,16.644],[103.153,16.648],[103.151,16.66],[103.158,16.67],[103.157,16.677],[103.154,16.684],[103.149,16.687],[103.146,16.701],[103.159,16.733],[103.146,16.746],[103.152,16.762],[103.17,16.769],[103.18,16.786],[103.172,16.764],[103.177,16.762],[103.182,16.767],[103.191,16.749],[103.204,16.745],[103.201,16.729],[103.205,16.7],[103.212,16.697],[103.215,16.68],[103.208,16.669],[103.216,16.658],[103.212,16.648],[103.231,16.641],[103.235,16.634],[103.253,16.625],[103.264,16.626],[103.279,16.616],[103.296,16.617],[103.303,16.612],[103.325,16.609],[103.336,16.612],[103.374,16.618],[103.373,16.588],[103.362,16.586],[103.355,16.587],[103.343,16.571],[103.339,16.551],[103.326,16.537],[103.349,16.506],[103.308,16.512],[103.298,16.511],[103.244,16.504],[103.235,16.512]]]]}},{"type":"Feature","properties":{"name":"กุฉินารายณ์"},"geometry":{"type":"MultiPolygon","coordinates":[[[[104.097,16.419],[104.095,16.415],[104.087,16.415],[104.084,16.409],[104.068,16.408],[104.067,16.399],[104.05,16.395],[104.046,16.389],[104.046,16.388],[104.039,16.396],[104.041,16.401],[104.04,16.415],[104.035,16.416],[104.04,16.427],[104.038,16.437],[104.028,16.443],[103.994,16.445],[103.978,16.432],[103.956,16.438],[103.943,16.443],[103.93,16.435],[103.921,16.439],[103.914,16.439],[103.91,16.453],[103.903,16.447],[103.885,16.454],[103.866,16.471],[103.845,16.462],[103.823,16.47],[103.812,16.482],[103.831,16.489],[103.845,16.499],[103.866,16.5],[103.867,16.515],[103.878,16.524],[103.891,16.562],[103.884,16.565],[103.902,16.569],[103.903,16.573],[103.916,16.571],[103.93,16.564],[103.943,16.57],[103.943,16.579],[103.947,16.578],[103.946,16.583],[103.951,16.585],[103.949,16.588],[103.963,16.603],[103.962,16.614],[103.966,16.621],[103.965,16.634],[103.969,16.635],[103.972,16.66],[103.982,16.672],[103.991,16.674],[103.992,16.679],[104.012,16.676],[104.05,16.649],[104.093,16.62],[104.124,16.6],[104.133,16.602],[104.131,16.608],[104.139,16.597],[104.16,16.606],[104.179,16.597],[104.179,16.597],[104.186,16.597],[104.207,16.582],[104.206,16.565],[104.217,16.563],[104.226,16.551],[104.222,16.542],[104.223,16.531],[104.239,16.523],[104.238,16.492],[104.226,16.475],[104.229,16.464],[104.239,16.455],[104.238,16.428],[104.237,16.428],[104.222,16.437],[104.2,16.431],[104.188,16.431],[104.172,16.446],[104.147,16.438],[104.145,16.429],[104.136,16.424],[104.129,16.428],[104.101,16.421],[104.097,16.419]]]]}},{"type":"Feature","properties":{"name":"เขาวง"},"geometry":{"type":"MultiPolygon","coordinates":[[[[104.197,16.658],[104.197,16.65],[104.188,16.649],[104.183,16.638],[104.177,16.636],[104.18,16.621],[104.175,16.609],[104.179,16.597],[104.16,16.606],[104.139,16.597],[104.131,16.608],[104.133,16.602],[104.124,16.6],[104.093,16.62],[104.05,16.649],[104.012,16.676],[103.992,16.679],[104.005,16.687],[104.01,16.684],[104.022,16.695],[104.021,16.703],[104.03,16.705],[104.031,16.711],[104.038,16.722],[104.036,16.73],[104.05,16.737],[104.06,16.743],[104.066,16.741],[104.073,16.759],[104.088,16.779],[104.101,16.783],[104.118,16.759],[104.131,16.762],[104.137,16.757],[104.131,16.743],[104.134,16.733],[104.15,16.717],[104.153,16.7],[104.171,16.697],[104.162,16.684],[104.163,16.679],[104.199,16.66],[104.197,16.658]]]]}},{"type":"Feature","properties":{"name":"ฆ้องชัย"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.549,16.23],[103.548,16.214],[103.538,16.212],[103.536,16.215],[103.541,16.222],[103.533,16.22],[103.52,16.195],[103.514,16.2],[103.502,16.2],[103.504,16.209],[103.496,16.208],[103.492,16.202],[103.48,16.208],[103.472,16.192],[103.466,16.194],[103.452,16.182],[103.448,16.192],[103.456,16.192],[103.444,16.198],[103.45,16.205],[103.44,16.206],[103.448,16.213],[103.443,16.217],[103.448,16.218],[103.447,16.228],[103.443,16.229],[103.439,16.22],[103.429,16.236],[103.416,16.239],[103.415,16.239],[103.405,16.256],[103.41,16.263],[103.408,16.273],[103.413,16.28],[103.41,16.285],[103.422,16.313],[103.438,16.319],[103.462,16.324],[103.472,16.336],[103.476,16.334],[103.482,16.341],[103.492,16.339],[103.496,16.344],[103.512,16.34],[103.517,16.343],[103.524,16.318],[103.498,16.301],[103.463,16.312],[103.456,16.276],[103.475,16.285],[103.476,16.272],[103.499,16.279],[103.511,16.266],[103.529,16.272],[103.539,16.259],[103.541,16.237],[103.549,16.23]]]]}},{"type":"Feature","properties":{"name":"นาคู"},"geometry":{"type":"MultiPolygon","coordinates":[[[[104.005,16.687],[103.992,16.679],[103.991,16.674],[103.982,16.672],[103.972,16.66],[103.969,16.635],[103.965,16.634],[103.966,16.621],[103.963,16.636],[103.948,16.649],[103.947,16.663],[103.951,16.694],[103.944,16.705],[103.943,16.714],[103.958,16.727],[103.947,16.738],[103.95,16.76],[103.95,16.776],[103.953,16.78],[103.949,16.787],[103.956,16.821],[103.961,16.823],[103.969,16.811],[103.978,16.821],[103.981,16.836],[103.999,16.838],[104.024,16.858],[104.033,16.853],[104.033,16.845],[104.04,16.84],[104.042,16.845],[104.047,16.848],[104.05,16.842],[104.066,16.837],[104.071,16.822],[104.083,16.809],[104.091,16.811],[104.093,16.794],[104.101,16.783],[104.088,16.779],[104.073,16.759],[104.066,16.741],[104.06,16.743],[104.05,16.737],[104.036,16.73],[104.038,16.722],[104.031,16.711],[104.03,16.705],[104.021,16.703],[104.022,16.695],[104.01,16.684],[104.005,16.687]]]]}},{"type":"Feature","properties":{"name":"ดอนจาน"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.743,16.412],[103.728,16.407],[103.714,16.387],[103.705,16.386],[103.692,16.384],[103.672,16.398],[103.674,16.409],[103.664,16.412],[103.66,16.417],[103.662,16.433],[103.652,16.437],[103.654,16.443],[103.622,16.461],[103.6,16.464],[103.599,16.488],[103.604,16.495],[103.615,16.495],[103.623,16.494],[103.63,16.486],[103.656,16.498],[103.659,16.505],[103.665,16.514],[103.668,16.537],[103.685,16.543],[103.682,16.549],[103.691,16.544],[103.694,16.55],[103.689,16.553],[103.699,16.554],[103.702,16.559],[103.699,16.564],[103.705,16.564],[103.703,16.57],[103.712,16.565],[103.723,16.568],[103.757,16.533],[103.776,16.512],[103.793,16.503],[103.817,16.493],[103.831,16.489],[103.812,16.482],[103.823,16.47],[103.812,16.465],[103.807,16.453],[103.794,16.449],[103.782,16.436],[103.77,16.432],[103.769,16.425],[103.743,16.412]]]]}},{"type":"Feature","properties":{"name":"กมลาไสย"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.661,16.217],[103.663,16.209],[103.667,16.212],[103.668,16.206],[103.677,16.203],[103.669,16.198],[103.666,16.2],[103.663,16.193],[103.656,16.194],[103.653,16.204],[103.65,16.188],[103.645,16.193],[103.638,16.187],[103.634,16.188],[103.628,16.205],[103.616,16.218],[103.6,16.215],[103.613,16.215],[103.613,16.209],[103.62,16.205],[103.613,16.199],[103.607,16.201],[103.606,16.194],[103.598,16.193],[103.597,16.202],[103.588,16.194],[103.562,16.203],[103.551,16.204],[103.549,16.208],[103.555,16.21],[103.56,16.219],[103.548,16.214],[103.549,16.23],[103.541,16.237],[103.539,16.259],[103.529,16.272],[103.511,16.266],[103.499,16.279],[103.476,16.272],[103.475,16.285],[103.456,16.276],[103.463,16.312],[103.498,16.301],[103.524,16.318],[103.517,16.343],[103.522,16.348],[103.524,16.341],[103.539,16.341],[103.542,16.332],[103.558,16.333],[103.562,16.338],[103.555,16.347],[103.558,16.356],[103.578,16.372],[103.587,16.372],[103.629,16.371],[103.631,16.371],[103.666,16.388],[103.692,16.384],[103.705,16.386],[103.699,16.374],[103.689,16.33],[103.682,16.308],[103.688,16.301],[103.688,16.287],[103.688,16.285],[103.686,16.273],[103.692,16.273],[103.688,16.264],[103.692,16.261],[103.684,16.251],[103.685,16.24],[103.69,16.242],[103.691,16.234],[103.702,16.228],[103.705,16.222],[103.69,16.225],[103.697,16.217],[103.69,16.217],[103.686,16.211],[103.685,16.218],[103.674,16.212],[103.669,16.215],[103.67,16.221],[103.665,16.221],[103.661,16.217]]]]}},{"type":"Feature","properties":{"name":"ร่องคำ"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.733,16.236],[103.734,16.223],[103.722,16.221],[103.708,16.22],[103.705,16.222],[103.702,16.228],[103.691,16.234],[103.69,16.242],[103.685,16.24],[103.684,16.251],[103.692,16.261],[103.688,16.264],[103.692,16.273],[103.686,16.273],[103.688,16.285],[103.688,16.287],[103.688,16.301],[103.682,16.308],[103.689,16.33],[103.699,16.374],[103.723,16.349],[103.728,16.342],[103.723,16.329],[103.754,16.305],[103.755,16.294],[103.751,16.287],[103.754,16.276],[103.752,16.263],[103.734,16.248],[103.733,16.236]]]]}},{"type":"Feature","properties":{"name":"เมืองกาฬสินธุ์"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.6,16.464],[103.622,16.461],[103.654,16.443],[103.652,16.437],[103.662,16.433],[103.66,16.417],[103.664,16.412],[103.674,16.409],[103.672,16.398],[103.692,16.384],[103.666,16.388],[103.631,16.371],[103.629,16.371],[103.587,16.372],[103.578,16.372],[103.558,16.356],[103.555,16.347],[103.562,16.338],[103.558,16.333],[103.542,16.332],[103.539,16.341],[103.524,16.341],[103.522,16.348],[103.517,16.343],[103.512,16.34],[103.508,16.351],[103.495,16.357],[103.504,16.363],[103.5,16.372],[103.484,16.38],[103.48,16.388],[103.483,16.393],[103.468,16.411],[103.466,16.422],[103.46,16.424],[103.454,16.432],[103.456,16.439],[103.451,16.441],[103.451,16.452],[103.456,16.465],[103.449,16.473],[103.455,16.482],[103.453,16.491],[103.465,16.501],[103.473,16.511],[103.469,16.527],[103.473,16.54],[103.465,16.543],[103.457,16.534],[103.452,16.544],[103.458,16.549],[103.455,16.553],[103.458,16.556],[103.454,16.563],[103.443,16.564],[103.438,16.586],[103.43,16.586],[103.421,16.597],[103.419,16.605],[103.407,16.61],[103.427,16.624],[103.447,16.617],[103.449,16.619],[103.456,16.641],[103.454,16.65],[103.446,16.657],[103.447,16.666],[103.46,16.677],[103.494,16.658],[103.524,16.654],[103.53,16.66],[103.556,16.661],[103.568,16.662],[103.58,16.654],[103.593,16.632],[103.608,16.63],[103.626,16.624],[103.643,16.633],[103.662,16.629],[103.665,16.622],[103.662,16.614],[103.666,16.606],[103.687,16.598],[103.692,16.597],[103.707,16.593],[103.704,16.583],[103.709,16.572],[103.7,16.575],[103.703,16.57],[103.705,16.564],[103.699,16.564],[103.702,16.559],[103.699,16.554],[103.689,16.553],[103.694,16.55],[103.691,16.544],[103.682,16.549],[103.685,16.543],[103.668,16.537],[103.665,16.514],[103.659,16.505],[103.656,16.498],[103.63,16.486],[103.623,16.494],[103.615,16.495],[103.604,16.495],[103.599,16.488],[103.6,16.464]]]]}},{"type":"Feature","properties":{"name":"นามน"},"geometry":{"type":"MultiPolygon","coordinates":[[[[103.868,16.565],[103.877,16.571],[103.884,16.565],[103.891,16.562],[103.878,16.524],[103.867,16.515],[103.866,16.5],[103.845,16.499],[103.831,16.489],[103.817,16.493],[103.793,16.503],[103.776,16.512],[103.757,16.533],[103.723,16.568],[103.712,16.565],[103.703,16.57],[103.7,16.575],[103.709,16.572],[103.704,16.583],[103.707,16.593],[103.692,16.597],[103.707,16.614],[103.719,16.648],[103.716,16.676],[103.728,16.679],[103.745,16.67],[103.772,16.675],[103.778,16.664],[103.787,16.653],[103.801,16.647],[103.824,16.63],[103.828,16.611],[103.837,16.603],[103.845,16.598],[103.844,16.593],[103.851,16.589],[103.854,16.576],[103.868,16.565]]]]}}]};
 
 const FLU_DATA = {
   datecom: "3 ธันวาคม 2569 เวลา 06:21 น.",
@@ -1127,6 +1662,75 @@ const V12V = fluOrder.map(i => ND[i].v12v);
 const sortedIdx = [...fluOrder].sort((a, b) => ND[b].pct - ND[a].pct);
 const SL = sortedIdx.map(i => ND[i].district);
 const SP = sortedIdx.map(i => ND[i].pct);
+
+// ตั้งค่าเวอร์ชันและเกณฑ์ผลงานร่วมกันทั้งระบบ
+const APP_VERSION = 'v2.0.0';
+let fluMapInst = null;
+let fluBoundaryLayer = null;
+let fluLabelLayer = null;
+let unitDetailChartInst = null;
+
+function getPerfLevel(pct) {
+  if (pct === null || pct === undefined || Number.isNaN(pct)) {
+    return { key: 'nodata', label: 'ไม่มีเป้าหมาย', pctClass: 'pct-good', badgeClass: 'nodata', color: '#94a3b8' };
+  }
+  if (pct >= 100) return { key: '100', label: '≥ 100%', pctClass: 'pct-excellent', badgeClass: 'excellent', color: '#0284c7' };
+  if (pct >= 95.00) return { key: '95-99', label: '≥ 95%', pctClass: 'pct-good', badgeClass: 'good', color: '#059669' };
+  if (pct >= 90.00) return { key: '90-94', label: '90–94%', pctClass: 'pct-average', badgeClass: 'average', color: '#65a30d' };
+  if (pct >= 85.00) return { key: '85-89', label: '85–89%', pctClass: 'pct-warning', badgeClass: 'warning', color: '#ea580c' };
+  return { key: '<85', label: '< 85%', pctClass: 'pct-bad', badgeClass: 'bad', color: '#dc2626' };
+}
+
+function calcGapToTarget(target, count, pctThreshold) {
+  if (!target || target <= 0) return 0;
+  return Math.max(0, Math.ceil((pctThreshold / 100) * target - 1e-9) - Math.round(count));
+}
+
+const barTargetLinesPlugin = {
+  id: 'barTargetLines',
+  afterDatasetsDraw(chart) {
+    const isHoriz = chart.options && chart.options.indexAxis === 'y';
+    const scale = chart.scales && (isHoriz ? chart.scales.x : chart.scales.y);
+    const area = chart.chartArea;
+    if (!scale || !area) return;
+    const ctx = chart.ctx;
+    const targets = [
+      { val: 90, color: '#d97706', label: '90%' },
+      { val: 95, color: '#059669', label: '95%' }
+    ];
+    ctx.save();
+    targets.forEach(t => {
+      if (t.val < scale.min || t.val > scale.max) return;
+      const pos = scale.getPixelForValue(t.val);
+      ctx.beginPath();
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = t.color;
+      if (isHoriz) {
+        ctx.moveTo(pos, area.top);
+        ctx.lineTo(pos, area.bottom);
+      } else {
+        ctx.moveTo(area.left, pos);
+        ctx.lineTo(area.right, pos);
+      }
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.font = "700 10px 'Prompt', sans-serif";
+      ctx.fillStyle = t.color;
+      if (isHoriz) {
+        ctx.textAlign = t.val === 95 ? 'left' : 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(t.label, t.val === 95 ? pos + 3 : pos - 3, area.top + 2);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.textBaseline = t.val === 95 ? 'bottom' : 'top';
+        ctx.fillText(t.label, area.right - 2, t.val === 95 ? pos - 2 : pos + 2);
+      }
+    });
+    ctx.restore();
+  }
+};
 
 // ตั้งค่าหัวข้ออัพเดท
 (function initAsOf() {
@@ -1168,24 +1772,38 @@ function updateKPIs(tt, tv, pct, v11t, v12t, v11v, v12v, num1, num2, lbl1, lbl2,
   document.getElementById('kpi-lbl-total-units').textContent = lbl3;
   animateValue(document.getElementById('kpi-total-units'), num2, '');
   document.getElementById('kpi-sub-total-units').textContent = lbl4;
+
+  const unvac = Math.max(0, Math.round(tt) - Math.round(tv));
+  const gap90 = calcGapToTarget(tt, tv, 90);
+  const gap95 = calcGapToTarget(tt, tv, 95);
+  const unvacEl = document.getElementById('kpiUnvaccinated');
+  const catchupEl = document.getElementById('kpiCatchup');
+  if (unvacEl) animateValue(unvacEl, unvac, '');
+  if (catchupEl) {
+    const p90 = gap90 > 0
+      ? `<span class="kpi-gap-pill">ถึง 90%: ขาด ${gap90.toLocaleString()} คน</span>`
+      : `<span class="kpi-gap-pill pass">✓ ผ่าน 90%</span>`;
+    const p95 = gap95 > 0
+      ? `<span class="kpi-gap-pill">ถึง 95%: ขาด ${gap95.toLocaleString()} คน</span>`
+      : `<span class="kpi-gap-pill pass">✓ ผ่าน 95%</span>`;
+    catchupEl.innerHTML = p90 + p95;
+  }
+
+  const printMeta = document.getElementById('printReportMeta');
+  if (printMeta) {
+    const areaTxt = (!selectedDistrict || selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด')
+      ? 'ทั้งจังหวัดกาฬสินธุ์' : ('อำเภอ' + selectedDistrict);
+    printMeta.textContent = `พื้นที่: ${areaTxt} | ข้อมูล ณ ${FLU_DATA.datecom || FLU_DATA.asof}`;
+  }
 }
 
 // คลาสสี Badge ตาม %
 function getBadgeClass(pct) {
-  if (pct >= 100) return 'pct-excellent';
-  if (pct >= 95) return 'pct-good';
-  if (pct >= 90) return 'pct-average';
-  if (pct >= 85) return 'pct-warning';
-  return 'pct-bad';
+  return getPerfLevel(pct).pctClass;
 }
 
 function pb(pct) {
-  let badgeType = 'bad';
-  if (pct >= 100) badgeType = 'excellent';
-  else if (pct >= 95) badgeType = 'good';
-  else if (pct >= 90) badgeType = 'average';
-  else if (pct >= 85) badgeType = 'warning';
-  return `<span class="badge ${badgeType}">${pct.toFixed(2)}%</span>`;
+  return `<span class="badge ${getPerfLevel(pct).badgeClass}">${pct.toFixed(2)}%</span>`;
 }
 
 // สร้าง Bar Chart 18 อำเภอ
@@ -1235,9 +1853,10 @@ function swChart(m) {
 
 // สร้าง Pct Chart (เรียงลำดับ)
 const pctCtx = document.getElementById('pctChart').getContext('2d');
-const pctColors = SP.map(p => p >= 100 ? '#0284c7' : p >= 95 ? '#059669' : p >= 90 ? '#65a30d' : p >= 85 ? '#ea580c' : '#dc2626');
+const pctColors = SP.map(p => getPerfLevel(p).color);
 let pctChart = new Chart(pctCtx, {
   type: 'bar',
+  plugins: [barTargetLinesPlugin],
   data: {
     labels: SL,
     datasets: [{ label: '% ผลงาน', data: SP, backgroundColor: pctColors, borderRadius: 4 }]
@@ -1290,6 +1909,18 @@ function buildTargetNote() {
   el.textContent = 'หมายเหตุ: เป้าหมายระดับเครือข่าย/อำเภอใช้ยอด "เป้าหมาย(ทั้งหมด)" จาก สปสช. ส่วนรายหน่วยใช้ "เป้าหมาย(รายหน่วย)" ผลรวมรายหน่วยจึงอาจน้อยกว่าเป้าหมายเครือข่ายได้ (' + gaps.map(x => x.d + ' ' + Math.round(x.g).toLocaleString() + ' คน').join(' · ') + ') ขณะที่ยอดฉีดแล้วตรงกันทุกเครือข่าย';
 }
 
+function fluGapCellHtml(tt, tv) {
+  const target = Math.round(tt || 0);
+  const count = Math.round(tv || 0);
+  if (target <= 0) return '<span style="color:#94a3b8;">-</span>';
+  const unvac = Math.max(0, target - count);
+  const gap95 = calcGapToTarget(target, count, 95);
+  if (gap95 === 0) {
+    return `<span class="gap-cell"><span class="gap-unvac">${unvac.toLocaleString()} คน</span><span class="gap-pill-95 ok">✓ ผ่าน 95%</span></span>`;
+  }
+  return `<span class="gap-cell"><span class="gap-unvac">${unvac.toLocaleString()} คน</span><span class="gap-pill-95">ขาด 95%: ${gap95.toLocaleString()}</span></span>`;
+}
+
 // สร้างตารางข้อมูล
 function buildTbl() {
   const tb = document.getElementById('tbody');
@@ -1299,16 +1930,18 @@ function buildTbl() {
     tr.classList.add('mu');
     tr.dataset.district = n.district;
     tr.dataset.name = n.mn;
-    tr.innerHTML = `<td><button class="eb" onclick="tog('n${i}', this)">+</button></td><td>${n.district}</td><td>${n.mn}</td><td>${n.sc} แห่ง</td><td>${Math.round(n.tt).toLocaleString()}</td><td>${Math.round(n.tv).toLocaleString()}</td><td>${pb(n.pct)}</td>`;
+    tr.innerHTML = `<td><button class="eb" onclick="tog('n${i}', this)">+</button></td><td>${n.district}</td><td>${n.mn}</td><td>${n.sc} แห่ง</td><td>${Math.round(n.tt).toLocaleString()}</td><td>${Math.round(n.tv).toLocaleString()}</td><td>${pb(n.pct)}</td><td class="cell-gap-followup">${fluGapCellHtml(n.tt, n.tv)}</td>`;
     tb.appendChild(tr);
 
     n.units.forEach(u => {
       const sr = document.createElement('tr');
-      sr.classList.add('sr', 'n' + i);
+      sr.classList.add('sr', 'n' + i, 'unit-row');
       sr.dataset.district = n.district;
       sr.dataset.name = u.name;
       const icon = u.type === 'แม่ข่าย' ? '🏥 แม่ข่าย' : '🏠 ลูกข่าย';
-      sr.innerHTML = `<td></td><td>${icon}: ${u.name} <span style="color:#64748b; font-size:12px;">(${u.code})</span></td><td>${u.type}</td><td>-</td><td>${Math.round(u.tt).toLocaleString()}</td><td>${Math.round(u.tv).toLocaleString()}</td><td>${pb(u.pct)}</td>`;
+      sr.title = 'คลิกเพื่อดูรายละเอียด V11 / V12';
+      sr.innerHTML = `<td></td><td>${icon}: ${u.name} <span style="color:#64748b; font-size:12px;">(${u.code})</span> <span class="unit-drill-hint">📊 V11/V12</span></td><td>${u.type}</td><td>-</td><td>${Math.round(u.tt).toLocaleString()}</td><td>${Math.round(u.tv).toLocaleString()}</td><td>${pb(u.pct)}</td><td class="cell-gap-followup">${fluGapCellHtml(u.tt, u.tv)}</td>`;
+      sr.addEventListener('click', () => openUnitModal(u, n));
       tb.appendChild(sr);
     });
   });
@@ -1393,8 +2026,9 @@ function selectDistrictCard(name, scroll = true) {
     const tblHead = document.querySelector('#dtbl thead');
     const titleEl = document.getElementById('table-section-title');
     if (titleEl) titleEl.innerHTML = '📋 สรุปรายเครือข่าย (คลิก + ขยายดูรายหน่วยบริการ)';
-    if (tblHead) tblHead.innerHTML = '<tr><th style="width:40px;"></th><th onclick="srt(1)" class="sortable">อำเภอ <span class="sort-icon">↕</span></th><th onclick="srt(2)" class="sortable">เครือข่าย <span class="sort-icon">↕</span></th><th onclick="srt(3)" class="sortable">ลูกข่าย <span class="sort-icon">↕</span></th><th onclick="srt(4)" class="sortable">เป้าหมาย <span class="sort-icon">↕</span></th><th onclick="srt(5)" class="sortable">ฉีดแล้ว <span class="sort-icon">↕</span></th><th onclick="srt(6)" class="sortable">% ผลงาน <span class="sort-icon">↕</span></th></tr>';
+    if (tblHead) tblHead.innerHTML = '<tr><th style="width:40px;"></th><th onclick="srt(1)" class="sortable">อำเภอ <span class="sort-icon">↕</span></th><th onclick="srt(2)" class="sortable">เครือข่าย <span class="sort-icon">↕</span></th><th onclick="srt(3)" class="sortable">ลูกข่าย <span class="sort-icon">↕</span></th><th onclick="srt(4)" class="sortable">เป้าหมาย <span class="sort-icon">↕</span></th><th onclick="srt(5)" class="sortable">ฉีดแล้ว <span class="sort-icon">↕</span></th><th onclick="srt(6)" class="sortable">% ผลงาน <span class="sort-icon">↕</span></th><th>ยังไม่ฉีด / ขาด 95%</th></tr>';
     buildTbl();
+    renderDistrictMap();
   } else {
     const el = document.getElementById('dg-' + name);
     if (el) el.classList.add('active');
@@ -1482,20 +2116,24 @@ function selectDistrictCard(name, scroll = true) {
     const titleEl = document.getElementById('table-section-title');
     const tblHead = document.querySelector('#dtbl thead');
     if (titleEl) titleEl.innerHTML = '📋 รายละเอียดหน่วยบริการในพื้นที่ อำเภอ' + name;
-    if (tblHead) tblHead.innerHTML = '<tr><th style="width:40px;">ลำดับ</th><th>ประเภท</th><th>รหัส</th><th style="text-align:left;">ชื่อหน่วยบริการ</th><th>เป้าหมาย</th><th>ฉีดแล้ว</th><th>% ผลงาน</th></tr>';
+    if (tblHead) tblHead.innerHTML = '<tr><th style="width:40px;">ลำดับ</th><th>ประเภท</th><th>รหัส</th><th style="text-align:left;">ชื่อหน่วยบริการ</th><th>เป้าหมาย</th><th>ฉีดแล้ว</th><th>% ผลงาน</th><th>ยังไม่ฉีด / ขาด 95%</th></tr>';
     tb.innerHTML = '';
     let idx = 1;
     nets.forEach(n => {
       n.units.forEach(u => {
         const tr = document.createElement('tr');
         if (u.type === 'แม่ข่าย') tr.classList.add('mu');
+        tr.classList.add('unit-row');
         const icon = u.type === 'แม่ข่าย' ? '🏥 แม่ข่าย' : '🏠 ลูกข่าย';
         tr.dataset.district = name;
         tr.dataset.name = u.name;
-        tr.innerHTML = `<td>${idx++}</td><td>${icon}</td><td>${u.code}</td><td style="text-align:left;">${u.name}</td><td>${Math.round(u.tt).toLocaleString()}</td><td>${Math.round(u.tv).toLocaleString()}</td><td>${pb(u.pct)}</td>`;
+        tr.title = 'คลิกเพื่อดูรายละเอียด V11 / V12';
+        tr.innerHTML = `<td>${idx++}</td><td>${icon}</td><td>${u.code}</td><td style="text-align:left;">${u.name} <span class="unit-drill-hint">📊 V11/V12</span></td><td>${Math.round(u.tt).toLocaleString()}</td><td>${Math.round(u.tv).toLocaleString()}</td><td>${pb(u.pct)}</td><td class="cell-gap-followup">${fluGapCellHtml(u.tt, u.tv)}</td>`;
+        tr.addEventListener('click', () => openUnitModal(u, n));
         tb.appendChild(tr);
       });
     });
+    renderDistrictMap();
   }
 
   if (scroll) {
@@ -1507,16 +2145,20 @@ function selectDistrictCard(name, scroll = true) {
 function exportCSV(type) {
   let csv = [];
   if (selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด') {
-    csv.push('\uFEFF' + 'อำเภอ,เครือข่าย,รหัสเครือข่าย,เป้าหมาย V11,ฉีด V11,เป้าหมาย V12,ฉีด V12,เป้าหมายรวม,ฉีดรวม,% ผลงาน');
+    csv.push('\uFEFF' + 'อำเภอ,เครือข่าย,รหัสเครือข่าย,เป้าหมาย V11,ฉีด V11,เป้าหมาย V12,ฉีด V12,เป้าหมายรวม,ฉีดรวม,% ผลงาน,ยังไม่ฉีด,ขาดถึง 95%');
     ND.forEach(n => {
-      csv.push(`"${n.district}","${n.mn}","${n.nc}",${n.v11t},${n.v11v},${n.v12t},${n.v12v},${n.tt},${n.tv},${n.pct}`);
+      const unvac = Math.max(0, Math.round(n.tt) - Math.round(n.tv));
+      const g95 = calcGapToTarget(n.tt, n.tv, 95);
+      csv.push(`"${n.district}","${n.mn}","${n.nc}",${n.v11t},${n.v11v},${n.v12t},${n.v12v},${n.tt},${n.tv},${n.pct},${unvac},${g95}`);
     });
   } else {
-    csv.push('\uFEFF' + 'อำเภอ,รหัสหน่วยบริการ,ชื่อหน่วยบริการ,ประเภท,เป้าหมาย V11,ฉีด V11,เป้าหมาย V12,ฉีด V12,เป้าหมายรวม,ฉีดรวม,% ผลงาน');
+    csv.push('\uFEFF' + 'อำเภอ,รหัสหน่วยบริการ,ชื่อหน่วยบริการ,ประเภท,เป้าหมาย V11,ฉีด V11,เป้าหมาย V12,ฉีด V12,เป้าหมายรวม,ฉีดรวม,% ผลงาน,ยังไม่ฉีด,ขาดถึง 95%');
     const nets = ND.filter(n => n.district === selectedDistrict);
     nets.forEach(n => {
       n.units.forEach(u => {
-        csv.push(`"${n.district}","${u.code}","${u.name}","${u.type}",${u.v11t},${u.v11v},${u.v12t},${u.v12v},${u.tt},${u.tv},${u.pct}`);
+        const unvac = Math.max(0, Math.round(u.tt) - Math.round(u.tv));
+        const g95 = calcGapToTarget(u.tt, u.tv, 95);
+        csv.push(`"${n.district}","${u.code}","${u.name}","${u.type}",${u.v11t},${u.v11v},${u.v12t},${u.v12v},${u.tt},${u.tv},${u.pct},${unvac},${g95}`);
       });
     });
   }
@@ -1526,6 +2168,783 @@ function exportCSV(type) {
   link.download = `Flu_Vaccine_${selectedDistrict}_${new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
 }
+
+function openUnitModal(u, net) {
+  const modal = document.getElementById('unitModal');
+  if (!modal || !u) return;
+
+  const tt = Math.round(u.tt || 0);
+  const tv = Math.round(u.tv || 0);
+  const unvac = Math.max(0, tt - tv);
+  const gap90 = calcGapToTarget(tt, tv, 90);
+  const gap95 = calcGapToTarget(tt, tv, 95);
+  const lv = getPerfLevel(u.pct);
+
+  const provTT = ND.reduce((s, n) => s + n.tt, 0);
+  const provTV = ND.reduce((s, n) => s + n.tv, 0);
+  const provPct = provTT > 0 ? (provTV / provTT) * 100 : 0;
+
+  document.getElementById('unitModalTitle').textContent = u.name;
+  document.getElementById('unitModalMeta').innerHTML =
+    `<span>📍 อำเภอ${net.district}</span>` +
+    `<span>🏥 เครือข่าย ${net.mn} (${u.type})</span>` +
+    `<span>🆔 รหัส ${u.code}</span>`;
+
+  const v11Pct = u.v11t > 0 ? (u.v11v / u.v11t) * 100 : null;
+  const v12Pct = u.v12t > 0 ? (u.v12v / u.v12t) * 100 : null;
+
+  document.getElementById('unitModalBody').innerHTML = `
+    <div class="unit-modal-stats">
+      <div class="unit-stat-box">
+        <div class="unit-stat-lbl">เป้าหมายรวม</div>
+        <div class="unit-stat-val">${tt.toLocaleString()}</div>
+        <div class="unit-stat-sub">คน (V11+V12)</div>
+      </div>
+      <div class="unit-stat-box">
+        <div class="unit-stat-lbl">ฉีดแล้วทั้งหมด</div>
+        <div class="unit-stat-val">${tv.toLocaleString()}</div>
+        <div class="unit-stat-sub">คน</div>
+      </div>
+      <div class="unit-stat-box">
+        <div class="unit-stat-lbl">ความครอบคลุม</div>
+        <div class="unit-stat-val" style="color:${lv.color}">${u.pct.toFixed(2)}%</div>
+        <div class="unit-stat-sub">${lv.label}</div>
+      </div>
+      <div class="unit-stat-box accent">
+        <div class="unit-stat-lbl">ยังไม่ฉีด / ขาด 95%</div>
+        <div class="unit-stat-val">${unvac.toLocaleString()}</div>
+        <div class="unit-stat-sub">ขาด 90%: ${gap90.toLocaleString()} | ขาด 95%: ${gap95.toLocaleString()}</div>
+      </div>
+    </div>
+    <div class="unit-benchmark-bar">
+      <span>📌 เทียบเกณฑ์:</span>
+      <span class="unit-bench-chip">อำเภอ${net.district}: ${net.pct.toFixed(2)}%</span>
+      <span class="unit-bench-chip">ทั้งจังหวัด: ${provPct.toFixed(2)}%</span>
+      <span class="unit-bench-chip">เกณฑ์ 90% / 95%</span>
+    </div>
+    <div class="unit-modal-sec-title">📊 สัดส่วนผลงานเทียบเป้าหมาย</div>
+    <div class="unit-modal-chart-wrap"><canvas id="unitDetailChart"></canvas></div>
+    <div class="unit-modal-sec-title">💉 จำแนกกลุ่มเป้าหมาย V11 (7 กลุ่มเสี่ยง) และ V12 (กลุ่มพิเศษ)</div>
+    <table class="unit-modal-qtable">
+      <thead><tr><th>กลุ่มเป้าหมาย</th><th>เป้าหมาย</th><th>ฉีดแล้ว</th><th>ยังไม่ฉีด</th><th>ร้อยละ</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>V11 · กลุ่มเสี่ยง 7 กลุ่ม</td>
+          <td>${Math.round(u.v11t).toLocaleString()}</td>
+          <td>${Math.round(u.v11v).toLocaleString()}</td>
+          <td>${Math.max(0, Math.round(u.v11t) - Math.round(u.v11v)).toLocaleString()}</td>
+          <td>${v11Pct !== null ? `<span class="badge ${getPerfLevel(v11Pct).badgeClass}">${v11Pct.toFixed(2)}%</span>` : '-'}</td>
+        </tr>
+        <tr>
+          <td>V12 · กลุ่มพิเศษ</td>
+          <td>${Math.round(u.v12t).toLocaleString()}</td>
+          <td>${Math.round(u.v12v).toLocaleString()}</td>
+          <td>${Math.max(0, Math.round(u.v12t) - Math.round(u.v12v)).toLocaleString()}</td>
+          <td>${v12Pct !== null ? `<span class="badge ${getPerfLevel(v12Pct).badgeClass}">${v12Pct.toFixed(2)}%</span>` : '-'}</td>
+        </tr>
+        <tr class="total-row">
+          <td>รวมทั้งหมด (V11 + V12)</td>
+          <td>${tt.toLocaleString()}</td>
+          <td>${tv.toLocaleString()}</td>
+          <td>${unvac.toLocaleString()}</td>
+          <td><span class="badge ${lv.badgeClass}">${u.pct.toFixed(2)}%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  modal.classList.add('open');
+  const dialogEl = modal.querySelector('.unit-modal-dialog');
+  if (dialogEl) dialogEl.scrollTop = 0;
+
+  const canvas = document.getElementById('unitDetailChart');
+  if (canvas && typeof Chart !== 'undefined') {
+    if (unitDetailChartInst) unitDetailChartInst.destroy();
+    unitDetailChartInst = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['ฉีดแล้ว (V11)', 'ฉีดแล้ว (V12)', 'ยังไม่ฉีด'],
+        datasets: [{
+          data: [Math.round(u.v11v), Math.round(u.v12v), unvac],
+          backgroundColor: ['#059669', '#0284c7', '#e2e8f0'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { family: "'Prompt'", size: 12 } } },
+          datalabels: {
+            color: '#0f172a',
+            font: { family: "'Prompt'", size: 12, weight: 700 },
+            formatter: v => v > 0 ? v.toLocaleString() : ''
+          }
+        }
+      }
+    });
+  }
+}
+
+window.closeUnitModal = function() {
+  const modal = document.getElementById('unitModal');
+  if (modal) modal.classList.remove('open');
+};
+
+function renderDistrictMap() {
+  const el = document.getElementById('fluMap');
+  if (!el || typeof L === 'undefined') {
+    if (el) el.innerHTML = '<div style="padding:24px;text-align:center;color:#64748b;">ไม่สามารถโหลดแผนที่ Leaflet ได้ในขณะนี้</div>';
+    return;
+  }
+
+  if (!fluMapInst) {
+    fluMapInst = L.map('fluMap', { scrollWheelZoom: false, preferCanvas: true }).setView([16.58, 103.64], 9);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 17
+    }).addTo(fluMapInst);
+    if (typeof KALASIN_BOUNDARY !== 'undefined' && KALASIN_BOUNDARY.features && KALASIN_BOUNDARY.features.length) {
+      fluBoundaryLayer = L.geoJSON(KALASIN_BOUNDARY, {
+        onEachFeature: (feature, layer) => {
+          const name = feature && feature.properties && feature.properties.name;
+          if (!name) return;
+          layer.on('click', () => {
+            selectDistrictCard(selectedDistrict === name ? 'ภาพรวมทั้งจังหวัด' : name, false);
+          });
+        }
+      }).addTo(fluMapInst);
+      try { fluMapInst.fitBounds(fluBoundaryLayer.getBounds(), { padding: [14, 14] }); } catch (e) {}
+    }
+    fluLabelLayer = L.layerGroup().addTo(fluMapInst);
+  } else {
+    fluMapInst.closePopup();
+    if (fluLabelLayer) fluLabelLayer.clearLayers();
+  }
+
+  const distStats = {};
+  ND.forEach(n => {
+    distStats[n.district] = {
+      target: Math.round(n.tt),
+      count: Math.round(n.tv),
+      v11t: Math.round(n.v11t),
+      v11v: Math.round(n.v11v),
+      v12t: Math.round(n.v12t),
+      v12v: Math.round(n.v12v),
+      pct: n.pct,
+      unvac: Math.max(0, Math.round(n.tt) - Math.round(n.tv)),
+      gap95: calcGapToTarget(n.tt, n.tv, 95),
+      units: n.units.length
+    };
+  });
+
+  const showLabels = !!(document.getElementById('chkShowDistrictLabels') && document.getElementById('chkShowDistrictLabels').checked);
+  const isProv = !selectedDistrict || selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด';
+
+  if (fluBoundaryLayer) {
+    fluBoundaryLayer.setStyle(feature => {
+      const name = feature && feature.properties && feature.properties.name;
+      const st = distStats[name];
+      const fillColor = st ? getPerfLevel(st.pct).color : '#94a3b8';
+      const isSel = !isProv && name === selectedDistrict;
+      const dimOthers = !isProv && !isSel;
+      return {
+        color: isSel ? '#78350f' : '#ffffff',
+        weight: isSel ? 3.2 : 1.4,
+        opacity: 1,
+        fillColor: fillColor,
+        fillOpacity: isSel ? 0.85 : (dimOthers ? 0.35 : 0.72)
+      };
+    });
+
+    fluBoundaryLayer.eachLayer(layer => {
+      const name = layer.feature && layer.feature.properties && layer.feature.properties.name;
+      if (!name) return;
+      const st = distStats[name] || { target: 0, count: 0, pct: 0, unvac: 0, gap95: 0, units: 0 };
+
+      layer.bindTooltip(
+        `<strong>อ.${name}</strong>: ${st.pct.toFixed(1)}% (${st.count.toLocaleString()}/${st.target.toLocaleString()})`,
+        { sticky: true, direction: 'top' }
+      );
+      layer.bindPopup(
+        `<div style="font-family:'Prompt',sans-serif;font-size:12.5px;line-height:1.55;min-width:195px;">` +
+        `<strong style="font-size:14px;color:#78350f;">อ.${name}</strong> <span style="color:#64748b;font-size:11px;">(${st.units} หน่วย)</span><br>` +
+        `ความครอบคลุม: <strong style="color:${getPerfLevel(st.pct).color}">${st.pct.toFixed(2)}%</strong><br>` +
+        `ฉีดแล้ว: <b>${st.count.toLocaleString()}</b> / ${st.target.toLocaleString()} คน<br>` +
+        `ยังไม่ฉีด: <b>${st.unvac.toLocaleString()}</b> คน (ขาด 95%: <b>${st.gap95.toLocaleString()}</b>)` +
+        `</div>`,
+        { autoPan: false }
+      );
+      if (!isProv && name === selectedDistrict) {
+        layer.openPopup();
+      }
+
+      const center = layer.getBounds().getCenter();
+      const LABEL_NUDGE = {
+        'ฆ้องชัย': [-0.032, -0.052],
+        'กมลาไสย': [0.002, 0.016],
+        'ร่องคำ': [0.024, 0.040],
+        'เมืองกาฬสินธุ์': [-0.016, -0.020],
+        'ดอนจาน': [-0.014, 0.028],
+        'สามชัย': [0.018, -0.024],
+        'คำม่วง': [0.026, 0.022],
+        'หนองกุงศรี': [0.010, -0.028],
+        'สหัสขันธ์': [-0.014, 0.018]
+      };
+
+      if (showLabels && fluLabelLayer) {
+        const nudge = LABEL_NUDGE[name] || [0, 0];
+        const labelLat = center.lat + nudge[0];
+        const labelLng = center.lng + nudge[1];
+        const shortDist = (name === 'เมืองกาฬสินธุ์' && window.innerWidth <= 768) ? 'เมืองฯ' : name;
+        const pctBadgeStr = `<span class="map-dist-pct">${st.pct.toFixed(0)}%</span>`;
+        const isSel = !isProv && name === selectedDistrict;
+        const icon = L.divIcon({
+          className: 'map-dist-label-wrap',
+          html: `<span class="map-dist-label${isSel ? ' active' : ''}">${shortDist}${pctBadgeStr}</span>`,
+          iconSize: [0, 0]
+        });
+        L.marker([labelLat, labelLng], { icon, interactive: false }).addTo(fluLabelLayer);
+      }
+    });
+  }
+}
+
+function buildExecutiveSummaryModel() {
+  const isSingleDist = selectedDistrict && selectedDistrict !== 'ภาพรวมทั้งจังหวัด' && selectedDistrict !== 'ภาพรวมจังหวัด';
+  const nets = isSingleDist ? ND.filter(n => n.district === selectedDistrict) : ND;
+
+  let v11t = 0, v11v = 0, v12t = 0, v12v = 0;
+  const allUnits = [];
+  nets.forEach(n => {
+    v11t += n.v11t; v11v += n.v11v;
+    v12t += n.v12t; v12v += n.v12v;
+    n.units.forEach(u => allUnits.push({ ...u, district: n.district, mn: n.mn }));
+  });
+  const sumTarget = Math.round(v11t + v12t);
+  const sumCount = Math.round(v11v + v12v);
+  const pct = sumTarget > 0 ? (sumCount / sumTarget) * 100 : 0;
+  const unvac = Math.max(0, sumTarget - sumCount);
+  const gap90 = calcGapToTarget(sumTarget, sumCount, 90);
+  const gap95 = calcGapToTarget(sumTarget, sumCount, 95);
+
+  const itemsForTier = isSingleDist ? allUnits.filter(u => u.tt > 0) : nets;
+  const tiers = { '100': 0, '95-99': 0, '90-94': 0, '85-89': 0, '<85': 0 };
+  itemsForTier.forEach(it => {
+    const k = getPerfLevel(it.pct).key;
+    if (tiers[k] !== undefined) tiers[k]++;
+  });
+  const pass95Count = tiers['100'] + tiers['95-99'];
+  const pass90Count = pass95Count + tiers['90-94'];
+
+  const areas = (isSingleDist ? allUnits.filter(u => u.tt > 0) : nets).map(it => {
+    const tt = Math.round(it.tt);
+    const tv = Math.round(it.tv);
+    const topUnit = !isSingleDist
+      ? it.units.slice().sort((a, b) => calcGapToTarget(b.tt, b.tv, 95) - calcGapToTarget(a.tt, a.tv, 95))[0]
+      : null;
+    return {
+      name: isSingleDist ? it.name : it.district,
+      target: tt,
+      count: tv,
+      pct: it.pct,
+      unvac: Math.max(0, tt - tv),
+      gap95: calcGapToTarget(tt, tv, 95),
+      topUnit
+    };
+  });
+
+  const topAreas = [...areas].sort((a, b) => b.pct - a.pct || b.count - a.count).slice(0, 5);
+  const focusAreas = areas.filter(a => a.gap95 > 0 || a.pct < 95).sort((a, b) => b.gap95 - a.gap95 || a.pct - b.pct);
+  const topFocus5 = focusAreas.slice(0, 5);
+  const pass95Areas = areas.filter(a => a.pct >= 95).sort((a, b) => b.pct - a.pct);
+  const under95Areas = areas.filter(a => a.pct < 95).sort((a, b) => a.pct - b.pct || b.gap95 - a.gap95);
+
+  const top10Unvac = allUnits.filter(u => u.tt > u.tv).map(u => ({
+    ...u,
+    unvac: Math.max(0, Math.round(u.tt) - Math.round(u.tv)),
+    gap95: calcGapToTarget(u.tt, u.tv, 95)
+  })).sort((a, b) => b.unvac - a.unvac);
+  const top10UnvacSum = top10Unvac.slice(0, 10).reduce((s, u) => s + u.unvac, 0);
+  const top10Share = unvac > 0 ? (top10UnvacSum / unvac) * 100 : 0;
+
+  let verdictClass = 'urgent';
+  let verdictBadge = '🔴 ต่ำกว่าเกณฑ์ (< 85%) · ต้องเร่งรัดดำเนินการเชิงรุก';
+  if (pct >= 95) { verdictClass = 'pass95'; verdictBadge = '🟢 ผ่านเกณฑ์เป้าหมาย ≥ 95% (ความครอบคลุมระดับสูง)'; }
+  else if (pct >= 90) { verdictClass = 'pass90'; verdictBadge = '🟡 ผ่านเกณฑ์ ≥ 90% · เร่งเก็บตกสู่ 95%'; }
+  else if (pct >= 85) { verdictClass = 'watch'; verdictBadge = '🟠 เฝ้าระวัง (85–89.9%) · ใกล้ถึงเกณฑ์ 90%'; }
+
+  const recs = [];
+  if (focusAreas.length) {
+    const topNames = focusAreas.slice(0, 3).map(a => `${isSingleDist ? '' : 'อ.'}${a.name} (ขาด 95%: ${a.gap95.toLocaleString()} คน)`).join(', ');
+    recs.push(`<strong>เร่งรัดพื้นที่เป้าหมายหลัก:</strong> ${topNames} โดยติดตามกลุ่มเสี่ยง 7 กลุ่มในพื้นที่ให้มารับวัคซีนตามเป้าหมาย`);
+  }
+  if (top10Unvac.length && top10Share >= 15) {
+    recs.push(`<strong>บริหารทรัพยากรแบบมุ่งเป้า (Focus Top 10):</strong> หน่วยบริการที่มียอดคงเหลือสูงสุด 10 แห่งแรก รวม ${top10UnvacSum.toLocaleString()} คน (${top10Share.toFixed(1)}% ของทั้งหมด)`);
+  }
+  if (v12t > 0) {
+    const p12 = (v12v / v12t) * 100;
+    recs.push(`<strong>กลุ่มพิเศษ (V12):</strong> ฉีดแล้ว ${Math.round(v12v).toLocaleString()} / ${Math.round(v12t).toLocaleString()} คน (${p12.toFixed(2)}%)`);
+  }
+  if (!recs.length) {
+    recs.push(`<strong>คงมาตรฐานความครอบคลุม:</strong> รักษาความต่อเนื่องการให้บริการวัคซีนไข้หวัดใหญ่ตามฤดูกาลในทุกเครือข่าย`);
+  }
+
+  return {
+    isSingleDist, areaLabel: isSingleDist ? ('อำเภอ' + selectedDistrict) : 'ทั้งจังหวัดกาฬสินธุ์',
+    sumTarget, sumCount, pct, unvac, gap90, gap95,
+    v11t: Math.round(v11t), v11v: Math.round(v11v), v12t: Math.round(v12t), v12v: Math.round(v12v),
+    totalUnits: allUnits.length, totalTierItems: itemsForTier.length, tiers, pass95Count, pass90Count,
+    areas, topAreas, focusAreas, topFocus5, pass95Areas, under95Areas,
+    top10Unvac, top10UnvacSum, top10Share, verdictClass, verdictBadge, recs
+  };
+}
+
+window.openExecSummary = function() {
+  const modal = document.getElementById('execModal');
+  if (!modal) return;
+  const m = buildExecutiveSummaryModel();
+
+  document.getElementById('execModalTitle').textContent = '📑 สรุปข้อมูลสำหรับผู้บริหาร · วัคซีนไข้หวัดใหญ่';
+  document.getElementById('execModalMeta').innerHTML =
+    `<span>📍 ${m.areaLabel}</span><span>🏥 ${m.totalUnits.toLocaleString()} หน่วยบริการ</span><span>🕒 ข้อมูล ณ ${FLU_DATA.datecom || FLU_DATA.asof}</span>`;
+
+  const thermoWidth = Math.min(100, Math.max(0, m.pct));
+  const thermoColor = getPerfLevel(m.pct).color;
+
+  const stackSegs = [
+    { k: '100', label: '≥100%', color: '#0284c7' },
+    { k: '95-99', label: '95–99%', color: '#059669' },
+    { k: '90-94', label: '90–94%', color: '#65a30d' },
+    { k: '85-89', label: '85–89%', color: '#ea580c' },
+    { k: '<85', label: '<85%', color: '#dc2626' }
+  ];
+  const stackBarHtml = stackSegs.map(s => {
+    const cnt = m.tiers[s.k] || 0;
+    const w = m.totalTierItems > 0 ? (cnt / m.totalTierItems) * 100 : 0;
+    return w > 0 ? `<div style="width:${w.toFixed(2)}%;background:${s.color};" title="${s.label}: ${cnt}"></div>` : '';
+  }).join('');
+  const stackLegendHtml = stackSegs.map(s => {
+    const cnt = m.tiers[s.k] || 0;
+    const p = m.totalTierItems > 0 ? ((cnt / m.totalTierItems) * 100).toFixed(0) : 0;
+    return `<span><span class="exec-dot" style="background:${s.color}"></span>${s.label}: <b>${cnt}</b> (${p}%)</span>`;
+  }).join('');
+
+  const v11Pct = m.v11t > 0 ? (m.v11v / m.v11t) * 100 : 0;
+  const v12Pct = m.v12t > 0 ? (m.v12v / m.v12t) * 100 : 0;
+
+  const topAreasHtml = m.topAreas.map((a, idx) => `<li class="exec-rank-item good">
+    <span class="exec-rank-name">${idx + 1}. ${m.isSingleDist ? '' : 'อ.'}${a.name}<span class="exec-rank-meta">ฉีดได้ ${a.count.toLocaleString()} / ${a.target.toLocaleString()} คน</span></span>
+    <span class="exec-rank-val" style="color:#065f46;">${a.pct.toFixed(2)}%</span>
+  </li>`).join('');
+
+  const focusAreasHtml = m.topFocus5.length
+    ? m.topFocus5.map((a, idx) => `<li class="exec-rank-item warn">
+        <span class="exec-rank-name">${idx + 1}. ${m.isSingleDist ? '' : 'อ.'}${a.name}<span class="exec-rank-meta">ครอบคลุม ${a.pct.toFixed(2)}% (${a.count.toLocaleString()}/${a.target.toLocaleString()})${!m.isSingleDist && a.topUnit ? ` · จุดเน้น: ${a.topUnit.name}` : ''}</span></span>
+        <span class="exec-rank-val" style="color:#9f1239;">ขาด 95%: ${a.gap95.toLocaleString()}</span>
+      </li>`).join('')
+    : '<li class="exec-rank-item good"><span class="exec-rank-name">✓ ทุกพื้นที่ผ่านเกณฑ์ 95% แล้ว</span></li>';
+
+  document.getElementById('execModalBody').innerHTML = `
+    <div class="exec-verdict-box ${m.verdictClass}">
+      <div class="exec-verdict-badge">${m.verdictBadge}</div>
+      <div class="exec-verdict-text">
+        ความครอบคลุมวัคซีนไข้หวัดใหญ่รวม <b>${m.pct.toFixed(2)}%</b> (${m.sumCount.toLocaleString()} / ${m.sumTarget.toLocaleString()} คน)
+        ${m.gap95 > 0 ? ` · คงเหลือยังไม่ฉีด <b>${m.unvac.toLocaleString()} คน</b> (ขาด ${m.gap90.toLocaleString()} ถึง 90% / ${m.gap95.toLocaleString()} ถึง 95%)` : ' · บรรลุเป้าหมาย ≥ 95% แล้ว'}
+      </div>
+    </div>
+
+    <div class="exec-kpi-grid">
+      <div class="exec-kpi-box">
+        <div class="exec-kpi-lbl">เป้าหมายรวม (V11+V12)</div>
+        <div class="exec-kpi-val">${m.sumTarget.toLocaleString()}</div>
+        <div class="exec-kpi-sub">${m.totalUnits.toLocaleString()} หน่วยบริการ</div>
+      </div>
+      <div class="exec-kpi-box">
+        <div class="exec-kpi-lbl">ฉีดแล้วทั้งหมด</div>
+        <div class="exec-kpi-val">${m.sumCount.toLocaleString()}</div>
+        <div class="exec-kpi-sub">V11: ${m.v11v.toLocaleString()} | V12: ${m.v12v.toLocaleString()}</div>
+      </div>
+      <div class="exec-kpi-box hi">
+        <div class="exec-kpi-lbl">ความครอบคลุมรวม</div>
+        <div class="exec-kpi-val" style="color:${thermoColor}">${m.pct.toFixed(2)}%</div>
+        <div class="exec-kpi-sub">V11: ${v11Pct.toFixed(1)}% · V12: ${m.v12t > 0 ? v12Pct.toFixed(1) + '%' : '-'}</div>
+      </div>
+      <div class="exec-kpi-box gap">
+        <div class="exec-kpi-lbl">ยังไม่ได้ฉีด</div>
+        <div class="exec-kpi-val" style="color:#9f1239">${m.unvac.toLocaleString()}</div>
+        <div class="exec-kpi-sub">ขาด 90%: ${m.gap90.toLocaleString()} · ขาด 95%: ${m.gap95.toLocaleString()}</div>
+      </div>
+    </div>
+
+    <div class="exec-thermo-card">
+      <div class="exec-thermo-head">
+        <span>📏 ความก้าวหน้าเทียบเป้าหมายนโยบาย (วัคซีนไข้หวัดใหญ่)</span>
+        <span>ปัจจุบัน ${m.pct.toFixed(2)}% (90% / 95%)</span>
+      </div>
+      <div class="exec-thermo-track">
+        <div class="exec-thermo-fill" style="width:${thermoWidth.toFixed(2)}%;background:${thermoColor};"></div>
+        <div class="exec-thermo-tick t90"></div>
+        <div class="exec-thermo-tick t95"></div>
+      </div>
+      <div class="exec-thermo-labels">
+        <span>0%</span>
+        <span class="exec-thermo-legend">
+          <span class="exec-thermo-lbl90">▮ 90%</span>
+          <span class="exec-thermo-lbl95">▮ 95%</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="exec-two-col">
+      <div class="exec-panel">
+        <h4>📊 การกระจายระดับผลงาน (${m.totalTierItems} ${m.isSingleDist ? 'หน่วย' : 'อำเภอ'})</h4>
+        <div class="exec-stack-bar">${stackBarHtml}</div>
+        <div class="exec-stack-legend">${stackLegendHtml}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:#475569;">
+          • ผ่าน ≥95%: <b>${m.pass95Count}</b> (${m.totalTierItems ? ((m.pass95Count / m.totalTierItems) * 100).toFixed(1) : 0}%) · ผ่าน ≥90%: <b>${m.pass90Count}</b> (${m.totalTierItems ? ((m.pass90Count / m.totalTierItems) * 100).toFixed(1) : 0}%)
+        </div>
+      </div>
+      <div class="exec-panel">
+        <h4>💉 จำแนกตามกลุ่มเป้าหมาย (V11 / V12)</h4>
+        <table class="exec-mini-table">
+          <thead><tr><th>กลุ่ม</th><th>ฉีด / เป้า</th><th>คงเหลือ</th><th>ร้อยละ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>V11 (7 กลุ่มเสี่ยง)</strong></td>
+              <td>${m.v11v.toLocaleString()} / ${m.v11t.toLocaleString()}</td>
+              <td>${Math.max(0, m.v11t - m.v11v).toLocaleString()}</td>
+              <td><span class="badge ${getPerfLevel(v11Pct).badgeClass}">${v11Pct.toFixed(2)}%</span></td>
+            </tr>
+            <tr>
+              <td><strong>V12 (กลุ่มพิเศษ)</strong></td>
+              <td>${m.v12v.toLocaleString()} / ${m.v12t.toLocaleString()}</td>
+              <td>${Math.max(0, m.v12t - m.v12v).toLocaleString()}</td>
+              <td>${m.v12t > 0 ? `<span class="badge ${getPerfLevel(v12Pct).badgeClass}">${v12Pct.toFixed(2)}%</span>` : '-'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="exec-two-col">
+      <div class="exec-panel">
+        <h4>🏆 ${m.isSingleDist ? 'หน่วยบริการผลงานเด่น (Top 5)' : 'อำเภอผลงานเด่น (Top 5)'}</h4>
+        <ul class="exec-rank-list">${topAreasHtml}</ul>
+      </div>
+      <div class="exec-panel">
+        <h4>🚨 ${m.isSingleDist ? 'หน่วยบริการที่ต้องเร่งติดตาม' : 'อำเภอที่ต้องเร่งติดตาม (เรียงตามขาด 95%)'}</h4>
+        <ul class="exec-rank-list">${focusAreasHtml}</ul>
+        ${m.top10Unvac.length ? `<div class="exec-pareto-banner">📌 Top 10 หน่วยบริการที่มียอดคงเหลือสูงสุด รวม ${m.top10UnvacSum.toLocaleString()} คน (${m.top10Share.toFixed(1)}% ของทั้งหมด)</div>` : ''}
+      </div>
+    </div>
+
+    <div class="exec-rec-box">
+      <h4>💡 ข้อเสนอแนะและแนวทางสั่งการเชิงรุก</h4>
+      <ul class="exec-rec-list">${m.recs.map(r => `<li>${r}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  modal.classList.add('open');
+  const dialogEl = modal.querySelector('.exec-modal-dialog');
+  if (dialogEl) dialogEl.scrollTop = 0;
+};
+
+window.closeExecSummary = function() {
+  const modal = document.getElementById('execModal');
+  if (modal) modal.classList.remove('open');
+};
+
+let lastExportedJpg = { blob: null, dataUrl: '', filename: '' };
+
+function buildExecPosterElement() {
+  const m = buildExecutiveSummaryModel();
+  const thermoColor = getPerfLevel(m.pct).color;
+  const thermoWidth = Math.min(100, Math.max(0, m.pct));
+  const v11Pct = m.v11t > 0 ? (m.v11v / m.v11t) * 100 : 0;
+  const v12Pct = m.v12t > 0 ? (m.v12v / m.v12t) * 100 : 0;
+
+  const top3Html = m.topAreas.slice(0, 3).map((a, i) =>
+    `<div class="exec-poster-rank good">
+      <span>${i + 1}. ${m.isSingleDist ? '' : 'อ.'}${a.name}<small>ฉีดได้ ${a.count.toLocaleString()} / ${a.target.toLocaleString()} คน</small></span>
+      <span style="color:#065f46;font-size:18px;">${a.pct.toFixed(2)}%</span>
+    </div>`
+  ).join('');
+
+  const focus3Html = (m.topFocus5.slice(0, 3).length ? m.topFocus5.slice(0, 3).map((a, i) =>
+    `<div class="exec-poster-rank warn">
+      <span>${i + 1}. ${m.isSingleDist ? '' : 'อ.'}${a.name}<small>ครอบคลุม ${a.pct.toFixed(2)}% (${a.count.toLocaleString()}/${a.target.toLocaleString()})</small></span>
+      <span style="color:#9f1239;font-size:16px;">ขาด ${a.gap95.toLocaleString()}</span>
+    </div>`
+  ).join('') : '<div class="exec-poster-rank good"><span>✓ ทุกพื้นที่ผ่านเกณฑ์ 95% แล้ว</span></div>');
+
+  const recsHtml = m.recs.slice(0, 3).map(r => `<li>${r}</li>`).join('');
+  const nowStr = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+
+  const el = document.createElement('div');
+  el.className = 'exec-poster';
+  el.innerHTML = `
+    <div class="exec-poster-head">
+      <div class="exec-poster-kicker">📑 EXECUTIVE BRIEF · วัคซีนไข้หวัดใหญ่</div>
+      <h2 class="exec-poster-title">สรุปผลงานวัคซีนไข้หวัดใหญ่ตามฤดูกาล</h2>
+      <div class="exec-poster-meta">📍 ${m.areaLabel} · ${m.totalUnits.toLocaleString()} หน่วยบริการ<br>🕒 ข้อมูล ณ ${FLU_DATA.datecom || FLU_DATA.asof}</div>
+    </div>
+    <div class="exec-poster-body">
+      <div class="exec-poster-hero ${m.verdictClass}">
+        <div class="exec-poster-hero-top">
+          <div class="exec-poster-pct-block">
+            <div class="exec-poster-verdict">${m.verdictBadge}</div>
+            <div class="exec-poster-bigpct" style="color:${thermoColor}">${m.pct.toFixed(2)}%</div>
+            <div style="font-size:14.5px;font-weight:700;color:#334155;margin-top:4px;">V11: ${v11Pct.toFixed(1)}% · V12: ${m.v12t > 0 ? v12Pct.toFixed(1) + '%' : '-'}</div>
+          </div>
+          <div class="exec-poster-stats3">
+            <div class="exec-poster-stat"><span>🎯 เป้าหมาย</span><strong>${m.sumTarget.toLocaleString()}</strong></div>
+            <div class="exec-poster-stat"><span>💉 ฉีดแล้ว</span><strong>${m.sumCount.toLocaleString()}</strong></div>
+            <div class="exec-poster-stat gap"><span>⚠️ ยังไม่ฉีด</span><strong>${m.unvac.toLocaleString()}</strong></div>
+            <div class="exec-poster-gapnote">ขาด 90%: ${m.gap90.toLocaleString()} · ขาด 95%: ${m.gap95.toLocaleString()} คน</div>
+          </div>
+        </div>
+        <div>
+          <div class="exec-poster-track">
+            <div class="exec-poster-fill" style="width:${thermoWidth.toFixed(2)}%;background:${thermoColor};"></div>
+            <div class="exec-poster-tick t90"></div>
+            <div class="exec-poster-tick t95"></div>
+          </div>
+          <div class="exec-poster-tlegend">
+            <span>ผ่าน ≥95%: ${m.pass95Count}/${m.totalTierItems} ${m.isSingleDist ? 'หน่วย' : 'อำเภอ'}</span>
+            <span><span style="color:#b45309">▮ 90%</span> &nbsp; <span style="color:#047857">▮ 95%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exec-poster-grid2">
+        <div class="exec-poster-card">
+          <h3>🏆 ${m.isSingleDist ? 'หน่วยบริการเด่น (Top 3)' : 'อำเภอผลงานเด่น (Top 3)'}</h3>
+          ${top3Html}
+        </div>
+        <div class="exec-poster-card">
+          <h3>🚨 ${m.isSingleDist ? 'หน่วยเร่งติดตาม (Top 3)' : 'อำเภอเร่งติดตาม (Top 3)'}</h3>
+          ${focus3Html}
+        </div>
+      </div>
+
+      <div class="exec-poster-card">
+        <h3>💉 สรุปกลุ่มเป้าหมาย (V11 / V12)</h3>
+        <div class="exec-poster-agrow">
+          <div><strong>V11 · กลุ่มเสี่ยง 7 กลุ่ม</strong><div style="font-size:13.5px;color:#64748b;">${m.v11v.toLocaleString()} / ${m.v11t.toLocaleString()} คน</div></div>
+          <div class="exec-poster-agpct" style="color:${getPerfLevel(v11Pct).color}">${v11Pct.toFixed(2)}%</div>
+        </div>
+        <div class="exec-poster-agrow">
+          <div><strong>V12 · กลุ่มพิเศษ</strong><div style="font-size:13.5px;color:#64748b;">${m.v12v.toLocaleString()} / ${m.v12t.toLocaleString()} คน</div></div>
+          <div class="exec-poster-agpct" style="color:${m.v12t > 0 ? getPerfLevel(v12Pct).color : '#64748b'}">${m.v12t > 0 ? v12Pct.toFixed(2) + '%' : '-'}</div>
+        </div>
+      </div>
+
+      <div class="exec-poster-action">
+        <h3>💡 ข้อเสนอแนะเชิงรุก</h3>
+        <ul>${recsHtml}</ul>
+      </div>
+    </div>
+    <div class="exec-poster-foot">
+      <span>Flu Dashboard ${APP_VERSION} · สสจ.กาฬสินธุ์</span>
+      <span>ส่งออกเมื่อ ${nowStr}</span>
+    </div>
+  `;
+  return el;
+}
+
+window.exportExecJpg = async function(mode = 'poster') {
+  const modal = document.getElementById('execModal');
+  const btn = document.getElementById('btnExportExecJpg');
+  if (!modal) return;
+  if (typeof html2canvas === 'undefined') {
+    showToast('กำลังโหลดเครื่องมือสร้างภาพ กรุณาลองอีกครั้งในสักครู่', true);
+    return;
+  }
+  const usePoster = (mode !== 'wide');
+  const btnP = document.getElementById('jpgModePortrait');
+  const btnW = document.getElementById('jpgModeWide');
+  if (btnP) btnP.classList.toggle('active', usePoster);
+  if (btnW) btnW.classList.toggle('active', !usePoster);
+
+  const origText = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '⏳ กำลังสร้างภาพ...'; }
+
+  let stage = null;
+  try {
+    const captureW = usePoster ? 720 : 920;
+    stage = document.createElement('div');
+    stage.style.cssText = `position:fixed;left:-10000px;top:0;width:${captureW}px;z-index:-1;background:#ffffff;pointer-events:none;`;
+    let captureEl;
+    if (usePoster) {
+      captureEl = buildExecPosterElement();
+    } else {
+      const dialog = modal.querySelector('.exec-modal-dialog');
+      if (!dialog) throw new Error('no exec dialog');
+      captureEl = dialog.cloneNode(true);
+      captureEl.classList.add('exec-export-capture');
+      const foot = document.createElement('div');
+      foot.className = 'exec-export-footer';
+      foot.innerHTML = `<span>Flu Dashboard ${APP_VERSION} · สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์</span><span>ส่งออกเมื่อ ${new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}</span>`;
+      captureEl.appendChild(foot);
+    }
+    stage.appendChild(captureEl);
+    document.body.appendChild(stage);
+
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 120));
+
+    const canvas = await html2canvas(captureEl, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+      width: captureW,
+      windowWidth: captureW
+    });
+
+    const distSlug = (!selectedDistrict || selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด') ? 'Kalasin' : selectedDistrict;
+    const filename = `Flu_ExecSummary_${distSlug}${usePoster ? '_Poster' : '_Wide'}.jpg`;
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.94));
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+
+    lastExportedJpg = { blob, dataUrl, filename };
+
+    const prevModal = document.getElementById('jpgPreviewModal');
+    const prevImg = document.getElementById('jpgPreviewImg');
+    const prevMeta = document.getElementById('jpgPreviewMeta');
+    const btnShare = document.getElementById('btnShareJpg');
+    if (prevImg) prevImg.src = dataUrl;
+    if (prevMeta) prevMeta.textContent = `${filename} · ความละเอียด ${canvas.width} × ${canvas.height} px (${usePoster ? 'การ์ดผู้บริหารอ่านชัด' : 'แบบละเอียด 920px'})`;
+    if (btnShare) {
+      const canShareFile = !!(navigator.share && navigator.canShare && blob && navigator.canShare({ files: [new File([blob], filename, { type: 'image/jpeg' })] }));
+      btnShare.style.display = canShareFile ? 'inline-flex' : 'none';
+    }
+    if (prevModal) {
+      prevModal.classList.add('open');
+      const pDialog = prevModal.querySelector('.jpg-preview-dialog');
+      if (pDialog) pDialog.scrollTop = 0;
+    }
+  } catch (err) {
+    showToast('สร้างรูปภาพไม่สำเร็จ: ' + (err && err.message ? err.message : 'ไม่ทราบสาเหตุ'), true);
+  } finally {
+    if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+    if (btn) { btn.disabled = false; btn.innerHTML = origText; }
+  }
+};
+
+window.closeJpgPreview = function() {
+  const prevModal = document.getElementById('jpgPreviewModal');
+  if (prevModal) prevModal.classList.remove('open');
+};
+
+window.shareExportedJpg = async function() {
+  if (!lastExportedJpg.blob) return;
+  try {
+    const file = new File([lastExportedJpg.blob], lastExportedJpg.filename, { type: 'image/jpeg' });
+    await navigator.share({ files: [file], title: 'สรุปข้อมูลผู้บริหาร วัคซีนไข้หวัดใหญ่' });
+  } catch (err) {
+    if (!err || err.name !== 'AbortError') {
+      downloadExportedJpg();
+    }
+  }
+};
+
+window.downloadExportedJpg = function() {
+  if (!lastExportedJpg.dataUrl) return;
+  const a = document.createElement('a');
+  a.href = lastExportedJpg.dataUrl;
+  a.download = lastExportedJpg.filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('กำลังบันทึกภาพ ' + lastExportedJpg.filename);
+};
+
+function showToast(msg, isError = false) {
+  const el = document.getElementById('toastNotice');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.background = isError ? '#991b1b' : '#0f172a';
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function buildCompactLineText(isExec) {
+  const m = buildExecutiveSummaryModel();
+  const statusShort = m.pct >= 95 ? '🟢 ผ่าน ≥95%' : (m.pct >= 90 ? '🟡 ผ่าน ≥90%' : (m.pct >= 85 ? '🟠 เฝ้าระวัง' : '🔴 เร่งรัด (<85%)'));
+  const v11Pct = m.v11t > 0 ? (m.v11v / m.v11t) * 100 : 0;
+  const v12Pct = m.v12t > 0 ? (m.v12v / m.v12t) * 100 : 0;
+  const areaType = m.isSingleDist ? 'หน่วยบริการ' : 'อำเภอ';
+  const areaPrefix = m.isSingleDist ? '' : 'อ.';
+
+  const lines = [
+    `${isExec ? '📑' : '💉'} สรุปวัคซีนไข้หวัดใหญ่ · ${m.areaLabel}`,
+    `📊 ${m.pct.toFixed(2)}% (${m.sumCount.toLocaleString()}/${m.sumTarget.toLocaleString()}) · ${statusShort}`,
+    `👥 V11: ${v11Pct.toFixed(1)}% (${m.v11v.toLocaleString()}/${m.v11t.toLocaleString()})${m.v12t > 0 ? ` · V12: ${v12Pct.toFixed(1)}% (${m.v12v.toLocaleString()}/${m.v12t.toLocaleString()})` : ''}`,
+    `🎯 คงเหลือ ${m.unvac.toLocaleString()} (ขาด90%: ${m.gap90.toLocaleString()} | ขาด95%: ${m.gap95.toLocaleString()})`,
+    `✅ ผ่าน95%: ${m.pass95Count}/${m.totalTierItems} ${areaType}`
+  ];
+
+  if (m.pass95Areas.length) {
+    lines.push(`🏆 ${areaType} ≥95% (${m.pass95Areas.length}): ` +
+      m.pass95Areas.map(a => `${areaPrefix}${a.name} ${a.pct.toFixed(1)}%`).join(' · '));
+  }
+  if (m.under95Areas.length) {
+    lines.push(`🚨 ${areaType} <95% (${m.under95Areas.length}): ` +
+      m.under95Areas.map(a => `${areaPrefix}${a.name} ${a.pct.toFixed(1)}%(ขาด${a.gap95})`).join(' · '));
+  }
+  lines.push(`🕒 ข้อมูล ณ ${FLU_DATA.datecom || FLU_DATA.asof}`);
+  return lines.join('\n');
+}
+
+async function copyTextWithFallback(text, successMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+      return;
+    }
+  } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg);
+  } catch (e) {
+    showToast('ไม่สามารถคัดลอกอัตโนมัติได้', true);
+  }
+  document.body.removeChild(ta);
+}
+
+window.copyLineSummary = function() {
+  return copyTextWithFallback(buildCompactLineText(false), 'คัดลอกสรุปส่ง LINE แล้ว ✓');
+};
+
+window.copyExecBrief = function() {
+  return copyTextWithFallback(buildCompactLineText(true), 'คัดลอกสรุปผู้บริหาร (LINE) แล้ว ✓');
+};
+
+window.printExecSummary = function() {
+  document.body.classList.add('printing-exec');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-exec'), 600);
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeJpgPreview();
+    closeExecSummary();
+    closeUnitModal();
+  }
+});
 
 // เริ่มต้นระบบ
 buildTbl();
