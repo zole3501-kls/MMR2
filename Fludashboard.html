@@ -3082,10 +3082,10 @@ function copyFollowupLine() {
     .catch(() => showToast('ไม่สามารถคัดลอกลงคลิปบอร์ดได้'));
 }
 
-const _origUpdateKPI = typeof updateKPI === 'function' ? updateKPI : null;
-if (_origUpdateKPI) {
-  updateKPI = function(...args) {
-    _origUpdateKPI.apply(this, args);
+const _origUpdateKPIs = typeof updateKPIs === 'function' ? updateKPIs : null;
+if (_origUpdateKPIs) {
+  updateKPIs = function(...args) {
+    _origUpdateKPIs.apply(this, args);
     renderEquityStatsFlu();
     renderRiskMatrixFlu();
   };
