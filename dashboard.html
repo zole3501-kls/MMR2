@@ -1946,27 +1946,307 @@
             vertical-align: middle;
         }
 
+        /* ===== v2.8.0: Kalasin Pastel Illustrated Dashboard Redesign ===== */
+        body {
+            background: linear-gradient(180deg, #dff3ff 0%, #f1f9ff 48%, #e8f8ee 100%) !important;
+        }
+
+        .header {
+            position: relative !important;
+            background: linear-gradient(110deg, #1d4ed8 0%, #2563eb 48%, #38bdf8 100%) !important;
+            border-radius: 26px !important;
+            padding: 20px 26px !important;
+            box-shadow: 0 14px 32px rgba(29, 78, 216, 0.24) !important;
+            border: 2px solid rgba(255, 255, 255, 0.45) !important;
+            overflow: hidden !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 16px !important;
+            flex-wrap: wrap !important;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .header-mark { display: none !important; }
+        .header-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-moph-seal {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            color: #ffffff !important;
+            font-size: clamp(20px, 2.3vw, 28px) !important;
+            font-weight: 800 !important;
+            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+        }
+        .header h1 .mmr2-gold { color: #fde047; }
+        .header p#subtitle {
+            color: rgba(255, 255, 255, 0.94) !important;
+            font-weight: 500 !important;
+        }
+        .header-chip {
+            background: rgba(15, 23, 42, 0.24) !important;
+            border: 1px solid rgba(255, 255, 255, 0.32) !important;
+            color: #ffffff !important;
+            backdrop-filter: blur(6px);
+        }
+        .header-right-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-hero-art {
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            margin-top: -10px;
+            margin-bottom: -14px;
+            filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.2));
+            pointer-events: none;
+            user-select: none;
+        }
+        .header-actions {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+            justify-content: flex-end !important;
+        }
+        .header-actions .btn-line {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+            border-radius: 999px !important;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35) !important;
+        }
+        .header-actions .btn-exec {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+            border-radius: 999px !important;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35) !important;
+        }
+        .header-actions .btn-download {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%) !important;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+            border-radius: 999px !important;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.35) !important;
+        }
+
+        /* Floating White Control Panel */
+        .scope-bar {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border: 1.5px solid #dbeafe !important;
+            border-radius: 22px !important;
+            box-shadow: 0 10px 26px rgba(14, 74, 134, 0.08) !important;
+            padding: 16px 20px !important;
+        }
+        .scope-btn {
+            border-radius: 999px !important;
+        }
+        .scope-btn.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+            color: #ffffff !important;
+            border-color: #4f46e5 !important;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+        }
+        .scope-ytd-note {
+            background: #eff6ff !important;
+            border: 1.5px solid #bfdbfe !important;
+            border-radius: 14px !important;
+            color: #1e3a8a !important;
+        }
+
+        /* 4 Pastel-Wave KPI Cards (Matches Mockup) */
+        .kpi-container {
+            gap: 16px !important;
+        }
+        .kpi-card {
+            position: relative !important;
+            border-radius: 22px !important;
+            padding: 18px 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            overflow: hidden !important;
+            box-shadow: 0 10px 24px rgba(14, 74, 134, 0.08) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .kpi-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 16px 32px rgba(14, 74, 134, 0.14) !important;
+        }
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            left: -10%;
+            right: -10%;
+            bottom: -22px;
+            height: 46px;
+            border-radius: 50%;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .kpi-card.bg-blue {
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+            border: 2px solid #7dd3fc !important;
+            color: #0f172a !important;
+        }
+        .kpi-card.bg-blue::after { background: #38bdf8; }
+        .kpi-card.bg-green {
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
+            border: 2px solid #86efac !important;
+            color: #0f172a !important;
+        }
+        .kpi-card.bg-green::after { background: #4ade80; }
+        .kpi-card.bg-yellow {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+            border: 2px solid #fcd34d !important;
+            color: #0f172a !important;
+        }
+        .kpi-card.bg-yellow::after { background: #fbbf24; }
+        .kpi-card.bg-rose {
+            background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%) !important;
+            border: 2px solid #fda4af !important;
+            color: #0f172a !important;
+        }
+        .kpi-card.bg-rose::after { background: #fb7185; }
+
+        .kpi-card .kpi-icon {
+            position: static !important;
+            opacity: 1 !important;
+            font-size: 0 !important;
+            margin-bottom: 6px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 2;
+        }
+        .kpi-card .kpi-title {
+            color: #1e293b !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            opacity: 1 !important;
+            z-index: 2;
+        }
+        .kpi-card .kpi-value {
+            color: #0f172a !important;
+            font-size: clamp(28px, 3vw, 38px) !important;
+            font-weight: 800 !important;
+            line-height: 1.15 !important;
+            margin: 4px 0 !important;
+            z-index: 2;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-card.bg-rose .kpi-value { color: #be123c !important; }
+        .kpi-card .kpi-sub, .kpi-card .kpi-gap-pills { z-index: 2; position: relative; }
+        .kpi-card .kpi-gap-pill {
+            background: rgba(255, 255, 255, 0.82) !important;
+            color: #9f1239 !important;
+            border: 1px solid #fecdd3 !important;
+            font-weight: 700 !important;
+        }
+        .kpi-card .kpi-gap-pill.pass {
+            background: #dcfce7 !important;
+            color: #15803d !important;
+            border-color: #86efac !important;
+        }
+
+        /* VPD Alert Banner (Soft Rose Mockup Style) */
+        .vpd-alert-banner {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+            border: 2px solid #fda4af !important;
+            border-radius: 18px !important;
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.08) !important;
+        }
+
+        /* Slogan Ribbon Footer */
+        .kls-slogan-ribbon {
+            max-width: 680px;
+            margin: 22px auto 10px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 50%, #eff6ff 100%);
+            border: 2px solid #fbcfe8;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.12);
+            text-align: center;
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 16px 16px !important; }
+            .header-moph-seal { width: 48px; height: 48px; }
+            .header-moph-seal svg { width: 34px; height: 34px; }
+            .header-hero-art { display: none; }
+            .header-right-stack { align-items: stretch; width: 100%; }
+            .header-actions { justify-content: flex-start !important; }
+        }
+
     </style></head>
 <body>
 
 <div class="dashboard-container">
     <div class="header">
         <span class="header-mark" aria-hidden="true">MMR2</span>
-        <div>
-            <h1><span class="header-icon" aria-hidden="true">🛡️</span>แดชบอร์ดความครอบคลุมวัคซีน MMR2</h1>
-            <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.7.0 · อัพเดท 14 ธ.ค. 2569</div>
+        <div class="header-brand-wrap">
+            <div class="header-moph-seal" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="29" fill="#ecfdf5" stroke="#047857" stroke-width="3"/>
+                    <circle cx="32" cy="32" r="22" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <path d="M32 14V50" stroke="#047857" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M21 24C21 20 26 18 32 22C38 18 43 20 43 24C43 28 38 30 32 32C26 34 21 36 21 40C21 44 26 46 32 43C38 46 43 44 43 40" stroke="#059669" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <path d="M22 18L32 24L42 18" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="32" cy="14" r="3" fill="#f59e0b"/>
+                </svg>
+            </div>
+            <div>
+                <h1>แดชบอร์ดความครอบคลุมวัคซีน <span class="mmr2-gold">MMR2</span></h1>
+                <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
+                <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.8.0 · อัพเดท 14 ธ.ค. 2569</div>
+            </div>
         </div>
-        <div class="header-actions">
-            <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
-                📋 คัดลอกสรุปส่ง LINE
-            </button>
-            <button type="button" class="btn-action btn-exec" id="btnExecSummary" onclick="openExecSummary()">
-                📑 สรุปข้อมูลผู้บริหาร
-            </button>
-            <button class="btn-download" onclick="exportTableToCSV()">
-                📥 ดาวน์โหลดตาราง (CSV)
-            </button>
+        <div class="header-right-stack">
+            <img class="header-hero-art" src="assets/mmr2-hero-art.png" alt="พยาบาลและเด็กน้อยวัคซีน MMR2">
+            <div class="header-actions">
+                <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
+                    📋 ส่งออกเพื่อ LINE
+                </button>
+                <button type="button" class="btn-action btn-exec" id="btnExecSummary" onclick="openExecSummary()">
+                    📑 สรุปข้อมูลผู้บริหาร
+                </button>
+                <button class="btn-download" onclick="exportTableToCSV()">
+                    📥 ดาวน์โหลดรายงาน (CSV)
+                </button>
+            </div>
         </div>
     </div>
 
@@ -2006,23 +2286,48 @@
 
     <div class="kpi-container">
         <div class="kpi-card bg-blue">
-            <div class="kpi-icon">🎯</div>
+            <div class="kpi-icon" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 5L40 11.5V23.5C40 33.4 33.1 40.8 24 44C14.9 40.8 8 33.4 8 23.5V11.5L24 5Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="24" cy="21" r="5" fill="#ffffff"/>
+                    <path d="M16 32C16.8 28.5 20 27 24 27C28 27 31.2 28.5 32 32" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
             <div class="kpi-title">เป้าหมายทั้งหมด (คน)</div>
             <div class="kpi-value" id="kpiTarget">0</div>
         </div>
         <div class="kpi-card bg-green">
-            <div class="kpi-icon">💉</div>
+            <div class="kpi-icon" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" fill="#dcfce7" stroke="#22c55e" stroke-width="2.2"/>
+                    <path d="M31 11L37 17M34 14L30 18M15 33L11 37M18 30L30 18L24 12L12 24L18 30Z" fill="#ffffff" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 20L21 25M20 16L24 20" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
             <div class="kpi-title">ได้รับวัคซีน MMR2 (คน)</div>
             <div class="kpi-value" id="kpiMmr2">0</div>
         </div>
         <div class="kpi-card bg-yellow">
-            <div class="kpi-icon">📈</div>
+            <div class="kpi-icon" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                    <rect x="11" y="9" width="26" height="32" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                    <rect x="17" y="5" width="14" height="7" rx="2.5" fill="#f59e0b"/>
+                    <path d="M17 20L19.5 22.5L23.5 18M27 20.5H32M17 28L19.5 30.5L23.5 26M27 28.5H32" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
             <div class="kpi-title">ร้อยละความครอบคลุม (%)</div>
             <div class="kpi-value" id="kpiPercent">0.00%</div>
             <div class="kpi-sub"><span class="kpi-yoy flat" id="kpiYoYDelta">กำลังเทียบปีก่อน...</span></div>
         </div>
         <div class="kpi-card bg-rose">
-            <div class="kpi-icon">⏳</div>
+            <div class="kpi-icon" aria-hidden="true">
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                    <rect x="13" y="7" width="22" height="4" rx="2" fill="#be123c"/>
+                    <rect x="13" y="37" width="22" height="4" rx="2" fill="#be123c"/>
+                    <path d="M16 11V17C16 21 24 24 24 24C24 24 32 21 32 17V11H16Z" fill="#fde68a" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M16 37V31C16 27 24 24 24 24C24 24 32 27 32 31V37H16Z" fill="#fecdd3" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+            </div>
             <div class="kpi-title">ยังไม่ได้รับวัคซีน (คน)</div>
             <div class="kpi-value" id="kpiUnvaccinated">0</div>
             <div class="kpi-gap-pills" id="kpiCatchup"></div>
@@ -2203,7 +2508,8 @@
         <div class="pagination-container" id="paginationControls">
             </div>
     </div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.7.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
+    <div class="kls-slogan-ribbon">💗 สร้างภูมิคุ้มกัน เพื่อสุขภาพที่ดีกว่า ของคนกาฬสินธุ์ 💗</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.8.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2847,7 +3153,7 @@
     let isPrintingAllRows = false;
     let prevYearForYoY = null;
     let riskMatrixChartInst = null;
-    const APP_VERSION = 'v2.7.0';
+    const APP_VERSION = 'v2.8.0';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';

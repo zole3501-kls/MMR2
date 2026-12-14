@@ -9,10 +9,10 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v2.3.2` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v2.4.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
   - `index.html` → `v2.3.2` (`APP_VERSION = 'v2.3.2'`, `#portalVer`)
-  - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
+  - `dashboard.html` → `v2.8.0` (`APP_VERSION = 'v2.8.0'`, `#versionBadge`, `#versionFooter`)
   - `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `Fludashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
@@ -79,6 +79,15 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v2.4.0 | MMR2 v2.8.0]` — 2026-12-14 (MMR2 Pastel Illustrated UI Redesign)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  - ปรับโฉม [dashboard.html](dashboard.html) (`v2.8.0`) ให้สอดคล้องกับหน้า Portal และภาพต้นแบบ:
+    - แบนเนอร์หัวเว็บสีน้ำเงิน-ฟ้าไล่เฉดพร้อมตราสัญลักษณ์ สธ., ข้อความ `MMR2` สีทอง, ภาพประกอบพยาบาลถือโล่และเด็กน้อย (`assets/mmr2-hero-art.png`) และปุ่มดำเนินการ 3 สีแบบ Pill (LINE เขียว, ผู้บริหาร ส้ม, CSV ม่วง)
+    - แผงควบคุมสีขาวโค้งมนพร้อมปุ่ม Active สีน้ำเงิน-ม่วง และแถบแจ้งเตือนสีฟ้าอ่อน
+    - การ์ด KPI 4 สีพาสเทลพร้อมคลื่นสีด้านล่างและไอคอน SVG ใหม่ (โล่เป้าหมาย, เข็มฉีดยา, บอร์ดเช็กลิสต์, นาฬิกาทราย)
+    - ปรับแถบเตือน VPD เป็นโทนชมพูพาสเทล และเพิ่มแถบริบบิ้นสโลแกน `💗 สร้างภูมิคุ้มกัน เพื่อสุขภาพที่ดีกว่า ของคนกาฬสินธุ์ 💗` ด้านล่าง
+- **ไฟล์ที่สร้าง/แก้ไข:** `dashboard.html`, `assets/mmr2-hero-art.png`, `DEVELOPMENT.md`
 
 ### `[Project v2.3.2 | Portal v2.3.2]` — 2026-12-14 (Fix Mobile Card Overlap)
 - **สิ่งที่แก้ไข / เพิ่ม:** จำกัด `height: 100dvh; overflow: hidden` ไว้เฉพาะหน้าจอ PC (`min-width: 1081px`) และปลดล็อก flow บนมือถือ/แท็บเล็ต (`flex: none; overflow-y: auto`) พร้อมจัดกริดการ์ด 5 เมนู (MMR2 + 2×2) และ Auto-Sync 2 คอลัมน์ให้ไม่ซ้อนทับกันและอ่านชัดบนมือถือ
