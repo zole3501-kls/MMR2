@@ -51,8 +51,6 @@
         body {
             font-family: 'Prompt', 'Sarabun', sans-serif;
             min-height: 100dvh;
-            height: 100dvh;
-            overflow: hidden;
             background: linear-gradient(180deg, var(--page-bg-top) 0%, var(--page-bg-mid) 58%, var(--page-bg-bot) 100%);
             color: var(--text-main);
             display: flex;
@@ -60,6 +58,13 @@
             justify-content: space-between;
             position: relative;
             transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        @media (min-width: 1081px) and (min-height: 680px) {
+            body {
+                height: 100dvh;
+                overflow: hidden;
+            }
         }
 
         /* ===== TOP WAVE HERO BANNER ===== */
@@ -943,34 +948,37 @@
             color: #ffffff;
         }
 
-        /* ===== RESPONSIVE: 1-SCREEN FIT ON TABLET & MOBILE ===== */
-        @media (max-height: 620px) {
-            body { height: auto; overflow-y: auto; }
-        }
-
+        /* ===== RESPONSIVE: CLEAN ZERO-OVERLAP ON TABLET & MOBILE ===== */
         @media (max-width: 1080px) {
-            .stage-shell { grid-template-columns: 1fr; }
+            body { height: auto; overflow-y: auto; justify-content: flex-start; }
+            .portal-wrap { flex: none; justify-content: flex-start; gap: 12px; padding: 10px 14px 16px; }
+            .stage-shell { display: block; flex: none; }
             .mascot-col { display: none; }
             .bottom-nurse-img, .speech-bubble, .bottom-vial-img { display: none; }
-            .bottom-showcase { grid-template-columns: 1fr; }
-            .trust-pillars-card { width: 100%; margin-bottom: 6px; }
+            .bottom-showcase { grid-template-columns: 1fr; padding: 4px 14px 0; }
+            .trust-pillars-card { width: 100%; margin-bottom: 10px; }
         }
 
         @media (max-width: 720px) {
-            .hero-banner { padding: 8px 12px 14px; }
+            .hero-banner { padding: 12px 14px 20px; }
+            .hero-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .hero-right { align-items: flex-start; width: 100%; }
             .hero-slogan { display: none; }
-            .moph-seal { width: 36px; height: 36px; }
-            .moph-seal svg { width: 26px; height: 26px; }
-            .hero-titles h1 { font-size: 14px; }
-            .hero-titles p { font-size: 10.5px; }
-            .portal-wrap { padding: 2px 10px 4px; gap: 6px; }
-            .toolbar-row { gap: 6px; }
-            .filter-btn { padding: 4px 9px; font-size: 11px; }
-            .search-box { flex: 1 1 100%; min-width: 0; }
-            .search-box input { padding: 5px 12px 5px 30px; font-size: 11.5px; }
+            .moph-seal { width: 40px; height: 40px; border-width: 2px; }
+            .moph-seal svg { width: 28px; height: 28px; }
+            .hero-titles h1 { font-size: 15.5px; }
+            .hero-titles p { font-size: 11px; }
+            .clock-pill { font-size: 11px; padding: 3px 10px; }
 
-            /* 2-col compact Bento on mobile: MMR2 full width + 2x2 grid */
-            .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+            .portal-wrap { padding: 8px 12px 14px; gap: 10px; }
+            .toolbar-row { flex-direction: column; align-items: stretch; gap: 8px; }
+            .filter-pills { justify-content: space-between; gap: 5px; }
+            .filter-btn { flex: 1; justify-content: center; padding: 6px 6px; font-size: 11.5px; white-space: nowrap; }
+            .search-box { flex: none; width: 100%; min-width: 0; }
+            .search-box input { padding: 7px 12px 7px 32px; font-size: 12.5px; }
+
+            /* Clean 2-col Bento on mobile: MMR2 full-width + 2x2 cards (zero overlap) */
+            .bento-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .bento-grid.five-layout .card-mmr2 { grid-column: span 2; }
             .bento-grid.five-layout .card-pcv,
             .bento-grid.five-layout .card-epi,
@@ -978,46 +986,45 @@
             .bento-grid.five-layout .card-vpd { grid-column: span 1; }
             .bento-grid:not(.five-layout) .menu-card { grid-column: span 2; }
 
-            .menu-card { padding: 8px 10px; border-radius: 14px; }
-            .card-top { margin-bottom: 4px; }
-            .status-pill { padding: 1px 6px; font-size: 9.5px; }
-            .time-pill { padding: 1px 6px; font-size: 9.5px; }
-            .card-main-row { gap: 8px; }
-            .card-flu .card-main-row, .card-vpd .card-main-row { flex-direction: column; text-align: center; gap: 3px; }
-            .card-mmr2 .icon-badge-wrap svg { width: 42px; height: 42px; }
+            .menu-card { padding: 11px 11px; border-radius: 16px; min-height: 0; }
+            .card-top { margin-bottom: 6px; flex-wrap: nowrap; }
+            .status-pill { padding: 2px 7px; font-size: 10px; white-space: nowrap; }
+            .time-pill { padding: 2px 6px; font-size: 10px; white-space: nowrap; }
+            .card-main-row { gap: 10px; }
+            .card-flu .card-main-row, .card-vpd .card-main-row { flex-direction: column; text-align: center; gap: 5px; }
+            .card-mmr2 .icon-badge-wrap svg { width: 48px; height: 48px; }
             .card-pcv .icon-badge-wrap svg, .card-epi .icon-badge-wrap svg,
-            .card-flu .icon-badge-wrap svg, .card-vpd .icon-badge-wrap svg { width: 34px; height: 34px; }
-            .card-title { font-size: 13px !important; }
-            .card-mmr2 .card-title { font-size: 15.5px !important; }
+            .card-flu .icon-badge-wrap svg, .card-vpd .icon-badge-wrap svg { width: 40px; height: 40px; }
+            .card-title { font-size: 14px !important; }
+            .card-mmr2 .card-title { font-size: 17px !important; }
             .card-desc { display: none; }
-            .card-mmr2 .card-desc { display: -webkit-box; -webkit-line-clamp: 1; font-size: 10.5px; }
-            .card-footer { margin-top: 5px; padding-top: 4px; }
+            .card-mmr2 .card-desc { display: -webkit-box; -webkit-line-clamp: 2; font-size: 11px; }
+            .card-footer { margin-top: 8px; padding-top: 6px; }
             .card-source { display: none; }
-            .card-cta { width: 100%; justify-content: center; padding: 3px 8px; font-size: 10.5px; }
+            .card-cta { width: 100%; justify-content: center; padding: 5px 8px; font-size: 11.5px; }
 
-            /* Ultra-compact 5-col schedule strip on mobile */
-            .schedule-card { padding: 7px 10px 8px; border-radius: 14px; }
-            .schedule-head { margin-bottom: 5px; gap: 4px; }
-            .bolt-badge { width: 22px; height: 22px; }
-            .bolt-badge svg { width: 12px; height: 12px; }
-            .schedule-head h2 { font-size: 11.5px; }
-            .schedule-head-line, .schedule-note { display: none; }
-            .pipeline-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-            .pipe-step { padding: 5px 4px; border-radius: 10px; gap: 3px; align-items: center; text-align: center; }
-            .pipe-step::before { width: 14px; height: 12px; border-width: 2.5px; border-top-left-radius: 10px; }
-            .pipe-top { flex-direction: column; align-items: center; gap: 2px; }
-            .pipe-time-txt { font-size: 10px; }
-            .pipe-name { display: none; }
-            .pipe-ico { width: 20px; height: 20px; }
-            .pipe-status-pill { padding: 2px 4px; font-size: 0; gap: 0; }
-            .pipe-chk { width: 13px; height: 13px; font-size: 8.5px; }
+            /* Clean 2-col/wrap Auto-Sync Schedule on mobile */
+            .schedule-card { padding: 12px 12px; border-radius: 16px; }
+            .schedule-head { margin-bottom: 8px; gap: 6px; }
+            .bolt-badge { width: 26px; height: 26px; }
+            .bolt-badge svg { width: 14px; height: 14px; }
+            .schedule-head h2 { font-size: 13px; }
+            .schedule-head-line { display: none; }
+            .schedule-note { font-size: 10.5px; padding: 3px 9px 3px 5px; }
+            .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .pipeline-grid .pipe-step:last-child { grid-column: span 2; }
+            .pipe-step { padding: 9px 10px; border-radius: 12px; gap: 6px; }
+            .pipe-time-txt { font-size: 13px; }
+            .pipe-name { display: block; font-size: 11px; }
+            .pipe-ico { width: 24px; height: 24px; }
+            .pipe-status-pill { padding: 4px 8px; font-size: 10.5px; gap: 4px; }
 
-            .trust-pillars-card { padding: 5px 8px; border-radius: 12px; margin-bottom: 4px; }
-            .trust-pillar { flex-direction: column; gap: 2px; text-align: center; padding: 2px 4px; }
-            .trust-pillar svg { width: 20px; height: 20px; }
-            .trust-txt { font-size: 9.5px; }
+            .trust-pillars-card { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 6px; border-radius: 14px; margin-bottom: 10px; }
+            .trust-pillar { flex-direction: column; gap: 4px; text-align: center; padding: 2px 4px; }
+            .trust-pillar svg { width: 24px; height: 24px; }
+            .trust-txt { font-size: 10.5px; }
             .trust-txt span { display: none; }
-            .ocean-wave-footer { padding: 8px 10px 6px; font-size: 9.5px; }
+            .ocean-wave-footer { padding: 14px 12px 10px; font-size: 10.5px; line-height: 1.5; }
         }
     </style>
 </head>
@@ -1372,12 +1379,12 @@
         </div>
 
         <footer class="ocean-wave-footer">
-            🏥 งานควบคุมโรคติดต่อ / สร้างเสริมภูมิคุ้มกันโรค สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์ · กด <kbd>1</kbd>–<kbd>5</kbd> เปิดเมนูเร็ว · Portal <strong id="portalVer">v2.3.1</strong>
+            🏥 งานควบคุมโรคติดต่อ / สร้างเสริมภูมิคุ้มกันโรค สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์ · กด <kbd>1</kbd>–<kbd>5</kbd> เปิดเมนูเร็ว · Portal <strong id="portalVer">v2.3.2</strong>
         </footer>
     </div>
 
     <script>
-        const APP_VERSION = 'v2.3.1';
+        const APP_VERSION = 'v2.3.2';
 
         // 1. Live Bangkok Clock & Auto-Sync Evaluator
         function getBangkokNow() {
