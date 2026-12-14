@@ -36,7 +36,7 @@ jobs:
 
       - name: Connect to Thailand VPN
         run: |
-          python vpn_connect.py
+          uv run vpn_connect.py
 
       - name: Run EPI Sync Script
         env:

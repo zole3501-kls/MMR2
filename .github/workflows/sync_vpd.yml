@@ -1,8 +1,8 @@
-name: 5. Sync VPD Kalasin (10:15 น.)
+name: 5. Sync VPD Kalasin (08:45 น.)
 
 on:
   schedule:
-    - cron: '15 3 * * *' # 10:15 AM Thailand Time (UTC 03:15)
+    - cron: '45 1 * * *' # 08:45 AM Thailand Time (UTC 01:45) — runs before MMR2 (09:00) so MMR2_VPD_REF gets today's data
   workflow_dispatch:
 
 concurrency:

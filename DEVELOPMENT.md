@@ -9,11 +9,12 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v1.3.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v1.5.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
-  - `dashboard.html` → `v2.5.4` (`APP_VERSION = 'v2.5.4'`, `#versionBadge`, `#versionFooter`)
-  - `PCVdashboard.html` → `v1.3.0` (`APP_VERSION = 'v1.3.0'`, `#versionBadge`, `#versionFooter`)
-  - หน้าอื่นๆ (`index.html`, `EPIdashboard.html`, `Fludashboard.html`, `VPDdashboard.html`) ยังไม่มี `APP_VERSION` ฝังในหน้า (สามารถเพิ่มให้เป็นมาตรฐานเดียวกันในรอบพัฒนาถัดไปได้)
+  - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
+  - `PCVdashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`, `#versionBadge`, `#versionFooter`)
+  - `EPIdashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`)
+  - `Fludashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`)
 
 ---
 
@@ -59,7 +60,7 @@
 | `sync_pcv.yml` | 09:15 น. | `15 2 * * *` | `uv run sync_hdc_pcv.py` | ใช่ |
 | `sync_epi.yml` | 09:30 น. | `30 2 * * *` | `uv run sync_hdc_epi.py` | ใช่ |
 | `sync_flu.yml` | 10:00 น. | `0 3 * * *` | `uv run sync_nhso_flu.py` | ไม่ |
-| `sync_vpd.yml` | 10:15 น. | `15 3 * * *` | `uv run sync_vpd_ddc.py` | ไม่ |
+| `sync_vpd.yml` | 08:45 น. | `45 1 * * *` | `uv run sync_vpd_ddc.py` | ไม่ |
 
 ---
 
@@ -77,6 +78,30 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v1.5.0 | MMR2 v2.7.0]` — 2026-12-14 (MMR2 Actionable Features: Risk Matrix, Pace Tracker & LINE Follow-up)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **Risk Matrix (`#riskMatrixChart`):** กราฟ Scatter 4 ช่องเทียบความครอบคลุม MMR2 (%) กับจำนวนผู้ป่วยหัด/หัดเยอรมัน/คางทูมจาก `MMR2_VPD_REF` (18 อำเภอ) พร้อมโซนสีพื้นที่เสี่ยงสูง (`<95%` + พบผู้ป่วย) และคลิกจุดบนกราฟเพื่อกรองอำเภอได้ทันที
+  2. **Quarterly Pace Tracker (`#paceTrackerBar`):** แถบติดตามความก้าวหน้ารายไตรมาส Q1–Q4 เทียบเกณฑ์ 90%/95% ตามขอบเขตที่กรอง พร้อมคลิกสลับไปดูรายไตรมาสได้ทันที
+  3. **ปุ่มคัดลอกรายชื่อหน่วยบริการ <95% ส่ง LINE (`copyFollowupLine()`):** เรียงตามจำนวนเด็กที่ขาดเป้า 95% มากสุดก่อน พร้อมยอดรวมและลิงก์แดชบอร์ด สำหรับส่งเข้ากลุ่ม LINE ระดับอำเภอ/จังหวัด
+  4. **อัปเดตเวอร์ชันในโค้ด:** `APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`
+- **ไฟล์ที่แก้ไข:**
+  - `dashboard.html`, `DEVELOPMENT.md`
+
+### `[Project v1.4.0 | MMR2 v2.6.0]` — 2026-12-14 (MMR2 High-Impact Statistics & Cross-Repo Fixes)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **สถิติเชิงลึกใน `dashboard.html` (`v2.6.0`):**
+     - **แถบสถิติความเหลื่อมล้ำ (`#equityStatsBar`):** แสดงสัดส่วนหน่วยบริการผ่านเกณฑ์ ≥95%, จำนวนอำเภอผ่าน ≥95%, ค่ามัธยฐาน (Median) และช่วงต่ำสุด–สูงสุด (Min–Max) ตามขอบเขตที่กรอง
+     - **ตัวเลขเทียบปีก่อนหน้า (`Δ ปีก่อน` / `yoyDelta`):** คำนวณเทียบปีงบประมาณก่อนหน้าใน `buildScopedData()` และแสดงผลทั้งบนการ์ด 18 อำเภอ, คอลัมน์ใหม่แบบเรียงลำดับได้ในตารางหลัก (`data-col="yoyDelta"`), และในไฟล์ส่งออก CSV (`เทียบปีก่อน(%)`)
+     - **Priority Catch-up (ขาดเป้า 95%):** ปรับคอลัมน์ตารางให้เรียงตาม `gap95` ได้โดยตรง (`data-col="gap95"`) พร้อมปุ่มลัด `🎯 เรียงตามขาดเป้า 95% มากสุด` (`sortByGap95()`) และปรับตรรกะเรียงค่า `null` ให้ไปอยู่ท้ายสุดเสมอ
+  2. **แก้ไขข้อผิดพลาดย่อยทั้งระบบ:**
+     - แก้ Tooltip เมนู `ไข้หวัดใหญ่` ใน `dashboard.html`, `PCVdashboard.html`, `EPIdashboard.html` เป็น `(อัปเดตอัตโนมัติทุกวัน 10:00 น.)`
+     - ล็อกเวอร์ชัน CDN (`chart.js@4.6.1`, `chartjs-plugin-datalabels@2.2.0`) ใน `Fludashboard.html` และ `VPDdashboard.html`
+     - ปรับ Cron ของ `sync_vpd.yml` เป็น `08:45 น.` (`45 1 * * *`) ให้รันก่อน `sync_mmr2.yml` (`09:00 น.`) เพื่อให้ `MMR2_VPD_REF` ได้ข้อมูลวันปัจจุบัน
+     - ปรับ `sync_mmr2.yml`, `sync_pcv.yml`, `sync_epi.yml` ให้ใช้ `uv run vpn_connect.py` และเพิ่มการแตกไฟล์ `deflate` (`zlib`) ใน `hdc_http.py`
+- **ไฟล์ที่แก้ไข:**
+  - `dashboard.html`, `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `VPDdashboard.html`
+  - `hdc_http.py`, `.github/workflows/sync_*.yml`, `DEVELOPMENT.md`
 
 ### `[Project v1.3.0 | PCV v1.3.0]` — 2026-12-14 (PCV Drop-off Rate 2→4m & HDC FY2569 Verification)
 - **สิ่งที่แก้ไข / เพิ่ม:**

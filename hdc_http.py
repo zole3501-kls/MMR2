@@ -11,6 +11,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+import zlib
 
 DEFAULT_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -41,8 +42,16 @@ def fetch_json_with_retry(url, headers=None, max_retries=3, timeout=25, label=""
                 if 'gzip' in encoding or raw_bytes[:2] == b'\x1f\x8b':
                     try:
                         raw_bytes = gzip.decompress(raw_bytes)
-                    except Exception as gz_err:
+                    except Exception:
                         pass
+                elif 'deflate' in encoding:
+                    try:
+                        raw_bytes = zlib.decompress(raw_bytes)
+                    except zlib.error:
+                        try:
+                            raw_bytes = zlib.decompress(raw_bytes, -zlib.MAX_WBITS)
+                        except Exception:
+                            pass
                 text = raw_bytes.decode('utf-8', errors='replace')
                 return json.loads(text), None
         except Exception as e:
