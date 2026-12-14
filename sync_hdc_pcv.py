@@ -255,10 +255,43 @@ def load_mmr2_metadata():
     return metadata_map
 
 
+KNOWN_DISTRICTS = (
+    'เมืองกาฬสินธุ์', 'กมลาไสย', 'กุฉินารายณ์', 'คำม่วง', 'ฆ้องชัย', 'ดอนจาน',
+    'ท่าคันโท', 'นาคู', 'นามน', 'ยางตลาด', 'ร่องคำ', 'สมเด็จ',
+    'สหัสขันธ์', 'สามชัย', 'หนองกุงศรี', 'ห้วยผึ้ง', 'ห้วยเม็ก', 'เขาวง'
+)
+
+
+def infer_district_from_item(item, unit_name):
+    """พยายามระบุชื่ออำเภอจากฟิลด์ใน API หรือชื่อหน่วยบริการ"""
+    for key in ('district_name', 'amphur_name', 'amp_name', 'district', 'amphur'):
+        val = (item.get(key) or '').strip()
+        if val:
+            clean = re.sub(r'^(อำเภอ|อ\.)\s*', '', val).strip()
+            for d in KNOWN_DISTRICTS:
+                if d in clean or clean in d:
+                    return d
+    for d in KNOWN_DISTRICTS:
+        if d in unit_name:
+            return d
+    return ''
+
+
+def infer_agency_from_item(item):
+    """ระบุสังกัดหน่วยบริการใหม่ (สสจ. หรือ อบจ.)"""
+    for key in ('department_name', 'organization_type_name', 'ministry_name', 'agency', 'a_name'):
+        val = (item.get(key) or '').strip()
+        if 'อบจ' in val or 'องค์การบริหารส่วนจังหวัด' in val:
+            return 'องค์การบริหารส่วนจังหวัด'
+    return 'สำนักงานสาธารณสุขจังหวัด'
+
+
 def generate_year_rows(inner_data, metadata_map):
     """สร้างแถวข้อมูล 16 คอลัมน์:
     idx,district,code:name,agency,t1,pcv1q1,pcv2q1,t2,pcv1q2,pcv2q2,t3,...,t4,pcv1q4,pcv2q4"""
     rows_data = []
+    max_idx = max((v[0] for v in metadata_map.values() if isinstance(v[0], int) and v[0] < 999), default=0)
+    unresolved_units = []
 
     for item in inner_data:
         a_code = (item.get('a_code') or '').strip()
@@ -274,16 +307,26 @@ def generate_year_rows(inner_data, metadata_map):
         if a_code in metadata_map:
             idx, district, unit_full, agency = metadata_map[a_code]
         else:
-            idx = 999
-            district = ""
+            max_idx += 1
+            idx = max_idx
             a_name = (item.get('a_name') or '').strip()
             unit_name_clean = a_name.split(':')[1].strip() if ':' in a_name else a_name
             unit_full = f"{a_code}:{unit_name_clean}"
-            agency = "สำนักงานสาธารณสุขจังหวัด"
+            district = infer_district_from_item(item, unit_name_clean)
+            agency = infer_agency_from_item(item)
+            if not district:
+                district = "ไม่ระบุอำเภอ"
+                unresolved_units.append(unit_full)
+            else:
+                print(f"ℹ️  พบหน่วยบริการใหม่ {unit_full} -> ระบุอำเภออัตโนมัติ: {district} ({agency})")
             metadata_map[a_code] = (idx, district, unit_full, agency)
 
         cells = [str(idx), district, unit_full, agency] + [fmt_num(v) for v in values]
         rows_data.append((idx, ','.join(cells)))
+
+    if unresolved_units:
+        print(f"⚠️  พบหน่วยบริการใหม่ {len(unresolved_units)} แห่งที่ยังไม่ทราบอำเภอ (ตั้งค่าเป็น 'ไม่ระบุอำเภอ'): "
+              + ', '.join(unresolved_units))
 
     rows_data.sort(key=lambda x: x[0])
     return '\n'.join(line for _, line in rows_data)
