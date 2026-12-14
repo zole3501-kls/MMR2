@@ -9,12 +9,12 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v1.5.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v1.6.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
   - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
-  - `PCVdashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`, `#versionBadge`, `#versionFooter`)
-  - `EPIdashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`)
-  - `Fludashboard.html` → `v2.0.0` (`APP_VERSION = 'v2.0.0'`)
+  - `PCVdashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
+  - `EPIdashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
+  - `Fludashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
 
 ---
 
@@ -78,6 +78,18 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v1.6.0 | PCV/EPI/Flu v2.1.0]` — 2026-12-14 (Feature Parity with MMR2 v2.7.0)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **`PCVdashboard.html` (`v2.1.0`) & `EPIdashboard.html` (`v2.1.0`):**
+     - เพิ่มแถบสถิติความเหลื่อมล้ำ (`#equityStatsBar`: % หน่วยผ่าน 95%, % อำเภอผ่าน 95%, Median, Min–Max)
+     - เพิ่มแถบติดตามความก้าวหน้ารายไตรมาส (`#paceTrackerBar`: Q1–Q4 คลิกกรองได้ทันที)
+     - เพิ่ม `Δ ปีก่อน` (`yoyDelta`) บนการ์ด 18 อำเภอ, คอลัมน์ในตารางหลัก และไฟล์ส่งออก CSV
+     - เพิ่มปุ่ม `🎯 เรียงตามขาดเป้า 95% มากสุด` และปุ่ม `📲 คัดลอกหน่วย <95% ส่ง LINE` (แสดงครบทุกหน่วย ไม่จำกัด 30 แห่ง)
+  2. **`Fludashboard.html` (`v2.1.0`):**
+     - เพิ่มแถบสถิติความเหลื่อมล้ำ (`#equityStatsBar`) และปุ่ม `📲 คัดลอกหน่วย <95% ส่ง LINE` (แสดงครบทุกหน่วย)
+- **ไฟล์ที่แก้ไข:**
+  - `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `DEVELOPMENT.md`
 
 ### `[Project v1.5.0 | MMR2 v2.7.0]` — 2026-12-14 (MMR2 Actionable Features: Risk Matrix, Pace Tracker & LINE Follow-up)
 - **สิ่งที่แก้ไข / เพิ่ม:**

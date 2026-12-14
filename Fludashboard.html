@@ -1371,6 +1371,27 @@
             body.printing-exec .exec-two-col { grid-template-columns: repeat(2, 1fr) !important; }
         }
 
+        /* v2.1.0: Equity Bar, Priority Gap 95% & LINE Follow-up */
+        .equity-stats-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 18px; padding: 12px 16px;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); align-items: center;
+        }
+        .equity-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+            background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; color: #475569; font-variant-numeric: tabular-nums;
+        }
+        .equity-chip strong { color: #0f172a; font-weight: 600; }
+        .equity-chip.good { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .equity-chip.good strong { color: #047857; }
+        .equity-chip.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .equity-chip.warn strong { color: #b45309; }
+        .btn-line-followup {
+            padding: 8px 14px; border-radius: 10px; border: 1.5px solid #86efac; background: #f0fdf4; color: #166534;
+            font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+        }
+        .btn-line-followup:hover { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+
     </style>
 </head>
 <body>
@@ -1381,7 +1402,7 @@
         <div>
             <h1>💉 ผลงานฉีดวัคซีนไข้หวัดใหญ่ตามฤดูกาล กลุ่มเสี่ยง 7 กลุ่ม + พิเศษ ปี 2569</h1>
             <p>จังหวัดกาฬสินธุ์ · เขตสุขภาพที่ 7 &nbsp;|&nbsp; 🕒 <span id="flu-asof-head">กำลังโหลด...</span></p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.0.0 · อัพเดท 14 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.0 · อัพเดท 14 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1463,6 +1484,8 @@
         </div>
     </div>
 
+    <div class="equity-stats-bar" id="equityStatsBar" aria-label="สถิติความครอบคลุมและความเหลื่อมล้ำ"></div>
+
     <!-- กล่องเลือกอำเภอ (District Grid) -->
     <div class="grid-container" id="district-selector">
         <div class="grid-title"><span>🔍</span> เลือกพื้นที่ที่ต้องการดูข้อมูล (คลิกที่การ์ดเพื่อกรองข้อมูลเฉพาะอำเภอ)</div>
@@ -1542,7 +1565,10 @@
     <div class="table-container" id="table-section">
         <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <h3 id="table-section-title" style="margin:0; font-size:16px; color:#1e293b; font-weight:600;">📋 สรุปรายเครือข่าย (คลิก + ขยายดูรายหน่วยบริการ)</h3>
-            <input type="text" id="flu-search" placeholder="🔍 ค้นหาอำเภอ หรือหน่วยบริการ..." oninput="filterTbl(this.value)" style="padding:8px 16px; border-radius:8px; border:1.5px solid #cbd5e1; font-family:'Prompt',sans-serif; font-size:13.5px; outline:none; width:100%; max-width:280px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-line-followup" id="btnCopyFollowupLine" onclick="copyFollowupLine()" title="คัดลอกรายชื่อหน่วยบริการที่ได้น้อยกว่า 95% พร้อมจำนวนกลุ่มเป้าหมายที่ต้องตามฉีด ส่งเข้ากลุ่ม LINE">📲 คัดลอกหน่วย &lt;95% ส่ง LINE</button>
+                <input type="text" id="flu-search" placeholder="🔍 ค้นหาอำเภอ หรือหน่วยบริการ..." oninput="filterTbl(this.value)" style="padding:8px 16px; border-radius:8px; border:1.5px solid #cbd5e1; font-family:'Prompt',sans-serif; font-size:13.5px; outline:none; width:100%; max-width:260px;">
+            </div>
         </div>
         <div class="table-wrapper">
             <table id="dtbl">
@@ -1565,7 +1591,7 @@
     <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">
         ▲
     </button>
-    <div class="version-footer" id="versionFooter">Flu Dashboard เวอร์ชัน v2.0.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">Flu Dashboard เวอร์ชัน v2.1.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
 
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
@@ -1677,7 +1703,7 @@ const SL = sortedIdx.map(i => ND[i].district);
 const SP = sortedIdx.map(i => ND[i].pct);
 
 // ตั้งค่าเวอร์ชันและเกณฑ์ผลงานร่วมกันทั้งระบบ
-const APP_VERSION = 'v2.0.0';
+const APP_VERSION = 'v2.1.0';
 let fluMapInst = null;
 let fluBoundaryLayer = null;
 let fluLabelLayer = null;
@@ -2959,6 +2985,88 @@ document.addEventListener('keydown', (e) => {
     closeUnitModal();
   }
 });
+
+// เริ่มต้น
+function renderEquityStatsFlu() {
+  const bar = document.getElementById('equityStatsBar');
+  if (!bar) return;
+  const isProv = (selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด');
+  const nets = isProv ? ND : ND.filter(n => n.district === selectedDistrict);
+  const allUnits = [];
+  nets.forEach(n => { (n.units || []).forEach(u => { if (u.tt > 0) allUnits.push(u); }); });
+  if (!allUnits.length) {
+    bar.innerHTML = '<span class="equity-chip">ไม่มีข้อมูลหน่วยบริการที่มีเป้าหมายในขอบเขตที่เลือก</span>';
+    return;
+  }
+  const pass95Units = allUnits.filter(u => u.pct >= 95).length;
+  const pass95Pct = (pass95Units / allUnits.length) * 100;
+  const netPcts = nets.filter(n => n.tt > 0).map(n => n.pct).sort((a, b) => a - b);
+  const pass95Nets = netPcts.filter(p => p >= 95).length;
+  const calcMedian = arr => {
+    if (!arr.length) return 0;
+    const mid = Math.floor(arr.length / 2);
+    return arr.length % 2 !== 0 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+  };
+  const unitPcts = allUnits.map(u => u.pct).sort((a, b) => a - b);
+  const refArr = netPcts.length > 1 ? netPcts : unitPcts;
+  const refLabel = netPcts.length > 1 ? 'เครือข่าย' : 'หน่วยบริการ';
+  const med = calcMedian(refArr);
+  const minV = refArr[0];
+  const maxV = refArr[refArr.length - 1];
+  const unitCls = pass95Pct >= 75 ? 'good' : (pass95Pct >= 50 ? 'warn' : '');
+  const netChip = netPcts.length > 1
+    ? `<span class="equity-chip ${pass95Nets === netPcts.length ? 'good' : ''}">📍 เครือข่ายผ่าน 95%: <strong>${pass95Nets}/${netPcts.length}</strong> (${((pass95Nets / netPcts.length) * 100).toFixed(1)}%)</span>`
+    : '';
+  bar.innerHTML = `
+    <span class="equity-chip ${unitCls}">🏥 หน่วยบริการผ่าน 95%: <strong>${pass95Units}/${allUnits.length} แห่ง</strong> (${pass95Pct.toFixed(1)}%)</span>
+    ${netChip}
+    <span class="equity-chip">📊 มัธยฐาน (${refLabel}): <strong>${med.toFixed(2)}%</strong></span>
+    <span class="equity-chip">↔️ ช่วงต่ำสุด–สูงสุด (${refLabel}): <strong>${minV.toFixed(1)}% – ${maxV.toFixed(1)}%</strong></span>
+  `;
+}
+
+function copyFollowupLine() {
+  const isProv = (selectedDistrict === 'ภาพรวมทั้งจังหวัด' || selectedDistrict === 'ภาพรวมจังหวัด');
+  const nets = isProv ? ND : ND.filter(n => n.district === selectedDistrict);
+  const list = [];
+  nets.forEach(n => {
+    (n.units || []).forEach(u => {
+      if (u.tt > 0 && u.pct < 95) {
+        list.push({ district: n.district, name: u.name, pct: u.pct, gap95: calcGapToTarget(u.tt, u.tv, 95) });
+      }
+    });
+  });
+  list.sort((a, b) => b.gap95 - a.gap95 || a.pct - b.pct);
+  const scopeDist = isProv ? 'ทั้งจังหวัดกาฬสินธุ์' : 'อ.' + selectedDistrict;
+  if (!list.length) {
+    const msg = `✅ แจ้งติดตามวัคซีนไข้หวัดใหญ่ (${scopeDist})\nทุกหน่วยบริการในขอบเขตนี้ผ่านเกณฑ์ 95% ครบแล้ว!`;
+    navigator.clipboard.writeText(msg).then(() => showToast('คัดลอกข้อความแจ้งผ่านเกณฑ์ 95% แล้ว')).catch(() => showToast('ไม่สามารถคัดลอกได้'));
+    return;
+  }
+  const totalGap95 = list.reduce((s, d) => s + d.gap95, 0);
+  const lines = [
+    `🚨 รายชื่อหน่วยบริการเร่งติดตามวัคซีนไข้หวัดใหญ่ (< 95%)`,
+    `📍 ${scopeDist}`,
+    `📊 รวม ${list.length} แห่ง | ต้องตามฉีดอีกอย่างน้อย ${totalGap95.toLocaleString()} คน (ถึง 95%)`,
+    `────────────────────`
+  ];
+  list.forEach((d, idx) => {
+    const distTag = isProv ? ` [อ.${d.district}]` : '';
+    lines.push(`${idx + 1}. ${d.name}${distTag} — ${d.pct.toFixed(1)}% (ขาด 95%: ${d.gap95.toLocaleString()} คน)`);
+  });
+  lines.push(`🔗 https://zole3501-kls.github.io/MMR2/Fludashboard.html`);
+  navigator.clipboard.writeText(lines.join('\n'))
+    .then(() => showToast(`คัดลอกรายชื่อหน่วย <95% (${list.length} แห่ง) พร้อมส่ง LINE แล้ว`))
+    .catch(() => showToast('ไม่สามารถคัดลอกลงคลิปบอร์ดได้'));
+}
+
+const _origUpdateKPI = typeof updateKPI === 'function' ? updateKPI : null;
+if (_origUpdateKPI) {
+  updateKPI = function(...args) {
+    _origUpdateKPI.apply(this, args);
+    renderEquityStatsFlu();
+  };
+}
 
 // เริ่มต้นระบบ
 buildTbl();

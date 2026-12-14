@@ -1630,6 +1630,53 @@
             body.printing-exec .exec-rec-box { break-inside: avoid; }
         }
 
+        /* v2.1.0: Equity Bar, Pace Tracker, YoY Delta, Priority Gap 95% & LINE Follow-up */
+        .equity-stats-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; margin: -6px 0 14px; padding: 12px 16px;
+            background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); align-items: center;
+        }
+        .equity-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+            background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; color: #475569; font-variant-numeric: tabular-nums;
+        }
+        .equity-chip strong { color: #0f172a; font-weight: 600; }
+        .equity-chip.good { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .equity-chip.good strong { color: #047857; }
+        .equity-chip.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+        .equity-chip.warn strong { color: #b45309; }
+        .pace-tracker-bar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; padding: 10px 16px;
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; font-size: 12.5px; color: #475569;
+        }
+        .pace-title { font-weight: 600; color: #334155; margin-right: 4px; }
+        .pace-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+            background: #ffffff; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; cursor: pointer; transition: all 0.15s ease;
+        }
+        .pace-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+        .pace-pill.pass95 { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+        .pace-pill.pass90 { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+        .pace-pill.below90 { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+        .pace-pill.nodata { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; cursor: default; }
+        .pace-pill strong { font-weight: 700; }
+        .dc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+        .dc-yoy { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+        .yoy-cell { display: inline-block; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 7px; border-radius: 999px; }
+        .yoy-up { color: #047857; background: #ecfdf5; }
+        .yoy-down { color: #be123c; background: #fff1f2; }
+        .yoy-flat { color: #64748b; background: #f1f5f9; }
+        .dc-yoy.yoy-up, .dc-yoy.yoy-down, .dc-yoy.yoy-flat { background: transparent; padding: 0; }
+        .btn-sort-gap {
+            padding: 8px 14px; border-radius: 10px; border: 1.5px solid #fecdd3; background: #fff1f2; color: #9f1239;
+            font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+        }
+        .btn-sort-gap:hover, .btn-sort-gap.active { background: #be123c; border-color: #be123c; color: #ffffff; }
+        .btn-line-followup {
+            padding: 8px 14px; border-radius: 10px; border: 1.5px solid #86efac; background: #f0fdf4; color: #166534;
+            font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+        }
+        .btn-line-followup:hover { background: #16a34a; border-color: #16a34a; color: #ffffff; }
     </style></head>
 <body>
 
@@ -1639,7 +1686,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🌊</span>แดชบอร์ดความครอบคลุมวัคซีน PCV เข็ม 2 และ 4 เดือน</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.0.0 · อัพเดท 14 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.0 · อัพเดท 14 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1725,6 +1772,9 @@
             <div class="kpi-gap-pills" id="kpiCatchup"></div>
         </div>
     </div>
+
+    <div class="equity-stats-bar" id="equityStatsBar" aria-label="สถิติความครอบคลุมและความเหลื่อมล้ำ"></div>
+    <div class="pace-tracker-bar" id="paceTrackerBar" aria-label="ความก้าวหน้ารายไตรมาส Q1-Q4"></div>
 
     <div class="grid-container">
         <div class="grid-title">🏢 กรองตามสังกัดหน่วยบริการ</div>
@@ -1846,6 +1896,8 @@
                 <input type="text" id="tableSearchInput" placeholder="ค้นหา รพ.สต. / หน่วยบริการ..." oninput="onSearchInput(this.value)" autocomplete="off">
                 <button id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()" style="display:none;" title="ล้างคำค้นหา" type="button">✕</button>
             </div>
+            <button type="button" class="btn-sort-gap" id="btnSortGap95" onclick="sortByGap95()" title="เรียงลำดับหน่วยบริการที่ขาดเป้าหมาย 95% มากที่สุดก่อน">🎯 เรียงตามขาดเป้า 95% มากสุด</button>
+            <button type="button" class="btn-line-followup" id="btnCopyFollowupLine" onclick="copyFollowupLine()" title="คัดลอกรายชื่อหน่วยบริการที่ได้น้อยกว่า 95% พร้อมจำนวนเด็กที่ต้องตามฉีด ส่งเข้ากลุ่ม LINE">📲 คัดลอกหน่วย &lt;95% ส่ง LINE</button>
             <div id="searchResultCount" class="search-result-count"></div>
         </div>
 
@@ -1868,7 +1920,7 @@
         </div>
         <div class="pagination-container" id="paginationControls"></div>
     </div>
-    <div class="version-footer" id="versionFooter">PCV Dashboard เวอร์ชัน v2.0.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">PCV Dashboard เวอร์ชัน v2.1.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2143,7 +2195,8 @@
     let currentPage = 1;
     const rowsPerPage = 50;
 
-    const APP_VERSION = 'v2.0.0';
+    const APP_VERSION = 'v2.1.0';
+    let prevYearForYoY = null;
     let districtChartInst = null;
     let agencyChartInst = null;
     let trendChartInst = null;
@@ -2304,6 +2357,25 @@ function isInspMode() {
         } else {
             useQs = [Number(selectedQuarter)];
         }
+        const prevYr = String(Number(selectedYear) - 1);
+        prevYearForYoY = (PCV_DATA[prevYr] && PCV_DATA[prevYr].rows) ? prevYr : null;
+        const prevUnitMap = {};
+        if (prevYearForYoY) {
+            const ckPrev = ind().countKey;
+            parseYearRows(prevYearForYoY).forEach(pr => {
+                let pt = 0, p1 = 0, p2 = 0;
+                useQs.forEach(q => {
+                    const c = pr.quarters[q - 1];
+                    if (c && c.target !== null) pt += c.target;
+                    if (c && c.pcv1 !== null) p1 += c.pcv1;
+                    if (c && c.pcv2 !== null) p2 += c.pcv2;
+                });
+                const pc = ckPrev === 'pcv_sum' ? (p1 + p2) : (ckPrev === 'pcv1' ? p1 : p2);
+                const pPct = pt > 0 ? (pc / pt) * 100 : null;
+                if (pr.code) prevUnitMap[pr.code] = pPct;
+                prevUnitMap[pr.district + '|' + pr.unit] = pPct;
+            });
+        }
         data = parseYearRows(selectedYear).map(r => {
             let target = 0, pcv1 = 0, pcv2 = 0;
             useQs.forEach(q => {
@@ -2314,6 +2386,11 @@ function isInspMode() {
             });
             const pcv_sum = pcv1 + pcv2;
             const activeCount = isInspMode() ? pcv_sum : (selectedIndicator === 0 ? pcv1 : pcv2);
+            const activePct = target > 0 ? (activeCount / target) * 100 : null;
+            const prevPct = prevYearForYoY
+                ? (r.code && prevUnitMap[r.code] !== undefined ? prevUnitMap[r.code] : prevUnitMap[r.district + '|' + r.unit])
+                : null;
+            const yoyDelta = (activePct !== null && prevPct !== null && prevPct !== undefined) ? (activePct - prevPct) : null;
             return {
                 district: r.district,
                 code: r.code,
@@ -2329,6 +2406,7 @@ function isInspMode() {
                 percent1: target > 0 ? (pcv1 / target) * 100 : null,
                 percent2: target > 0 ? (pcv2 / target) * 100 : null,
                 percent_sum: target > 0 ? (pcv_sum / target) * 100 : null,
+                yoyDelta: yoyDelta,
                 rank: null
             };
         });
@@ -2595,12 +2673,37 @@ function isInspMode() {
             provBadge.className = 'dc-pct ' + getPctClass(provPct);
         }
 
+        const prevDistPctMap = {};
+        if (prevYearForYoY) {
+            const qs = availableQuarters(selectedYear);
+            const useQs = selectedQuarter === 'all' ? qs : (selectedQuarter === 'insp1' ? [1,2].filter(q=>qs.includes(q)) : (selectedQuarter === 'insp2' ? [1,2,3].filter(q=>qs.includes(q)) : [Number(selectedQuarter)]));
+            const acc = {};
+            parseYearRows(prevYearForYoY).forEach(pr => {
+                if (selectedAgency !== 'ทั้งหมด' && pr.agency !== selectedAgency) return;
+                if (!acc[pr.district]) acc[pr.district] = { t: 0, p1: 0, p2: 0 };
+                useQs.forEach(q => {
+                    const c = pr.quarters[q - 1];
+                    if (c && c.target !== null) acc[pr.district].t += c.target;
+                    if (c && c.pcv1 !== null) acc[pr.district].p1 += c.pcv1;
+                    if (c && c.pcv2 !== null) acc[pr.district].p2 += c.pcv2;
+                });
+            });
+            Object.keys(acc).forEach(dk => {
+                const a = acc[dk];
+                const cnt = ck === 'pcv_sum' ? (a.p1 + a.p2) : (ck === 'pcv1' ? a.p1 : a.p2);
+                if (a.t > 0) prevDistPctMap[dk] = (cnt / a.t) * 100;
+            });
+        }
+
         const uniqueDistricts = [...new Set(data.map(item => item.district))];
         let districtList = uniqueDistricts.map(d => {
             const rows = agencyRows.filter(item => item.district === d);
             const dTarget = sumBy(rows, 'target');
             const dCount = sumBy(rows, ck);
-            return { name: d, pct: dTarget > 0 ? (dCount / dTarget) * 100 : 0, target: dTarget };
+            const dPct = dTarget > 0 ? (dCount / dTarget) * 100 : 0;
+            const prevPct = prevDistPctMap[d];
+            const dYoy = (dTarget > 0 && prevPct !== undefined) ? (dPct - prevPct) : null;
+            return { name: d, pct: dPct, target: dTarget, yoy: dYoy };
         });
 
         districtList.sort((a, b) => {
@@ -2612,6 +2715,12 @@ function isInspMode() {
         districtList.forEach(dInfo => {
             const pctClass = dInfo.target > 0 ? getPctClass(dInfo.pct) : 'pct-bad';
             const pctText = dInfo.target > 0 ? dInfo.pct.toFixed(1) + '%' : 'ไม่มีเป้าหมาย';
+            let yoyHtml = '';
+            if (dInfo.yoy !== null) {
+                const cls = dInfo.yoy > 0.05 ? 'yoy-up' : (dInfo.yoy < -0.05 ? 'yoy-down' : 'yoy-flat');
+                const arrow = dInfo.yoy > 0.05 ? '▲+' : (dInfo.yoy < -0.05 ? '▼' : '• ');
+                yoyHtml = `<div class="dc-yoy ${cls}" title="เทียบปีงบฯ ${prevYearForYoY}">${arrow}${dInfo.yoy.toFixed(1)}%</div>`;
+            }
             const tierClass = pctClass.replace('pct-', 'tier-');
             const card = document.createElement('div');
             card.className = 'district-card ' + tierClass + (dInfo.name === selectedDistrict ? ' active' : '');
@@ -2619,7 +2728,10 @@ function isInspMode() {
             card.setAttribute('onclick', `selectDistrict('${dInfo.name}')`);
             card.innerHTML = `
                 <div class="dc-name">${dInfo.name}</div>
-                <div class="dc-pct ${pctClass}">${pctText}</div>
+                <div class="dc-right">
+                    <div class="dc-pct ${pctClass}">${pctText}</div>
+                    ${yoyHtml}
+                </div>
             `;
             districtGrid.appendChild(card);
         });
@@ -3271,6 +3383,8 @@ function isInspMode() {
             catchupEl.innerHTML = pill90 + pill95;
         }
         renderYoYBadge(computeYoYComparison(filteredData));
+        renderEquityStats(filteredData);
+        renderPaceTracker();
 
         const printMetaEl = document.getElementById('printReportMeta');
         if (printMetaEl && yearHasData(selectedYear)) {
@@ -3289,6 +3403,9 @@ function isInspMode() {
         renderTrendChart();
         renderDistrictMap();
 
+        const btnSortGap = document.getElementById('btnSortGap95');
+        if (btnSortGap) btnSortGap.classList.toggle('active', currentSortCol === 'gap95' && currentSortDir === 'desc');
+
         if (currentSortCol) {
             filteredData.sort((a, b) => {
                 let valA = a[currentSortCol]; let valB = b[currentSortCol];
@@ -3296,7 +3413,9 @@ function isInspMode() {
                     valA = valA == null ? '' : valA; valB = valB == null ? '' : valB;
                     return currentSortDir === 'asc' ? String(valA).localeCompare(String(valB), 'th') : String(valB).localeCompare(String(valA), 'th');
                 }
-                valA = valA == null ? -1 : valA; valB = valB == null ? -1 : valB;
+                if (valA == null && valB == null) return 0;
+                if (valA == null) return 1;
+                if (valB == null) return -1;
                 return currentSortDir === 'asc' ? valA - valB : valB - valA;
             });
         }
@@ -3319,21 +3438,23 @@ function isInspMode() {
                     <th width="8%" class="sortable" data-col="percent2">ร้อยละ 4 ด. <span class="sort-icon">⇅</span></th>
                     <th width="6%" class="sortable" data-col="pcv_sum" style="background:#0f766e;color:#fff;">รวม 2ด.+4ด. <span class="sort-icon">⇅</span></th>
                     <th width="8%" class="sortable" data-col="percent_sum" style="background:#0f766e;color:#fff;">ร้อยละรวม <span class="sort-icon">▼</span></th>
-                    <th width="11%" class="sortable" data-col="unvaccinated">ยังไม่ฉีด / ขาด 95% <span class="sort-icon">⇅</span></th>
+                    <th width="10%" class="sortable" data-col="gap95">ยังไม่ฉีด / ขาด 95% <span class="sort-icon">⇅</span></th>
+                    <th width="7%" class="sortable" data-col="yoyDelta">Δ ปีก่อน <span class="sort-icon">⇅</span></th>
                 </tr>
             `;
         } else {
             theadEl.innerHTML = `
                 <tr>
-                    <th width="11%" class="sortable" data-col="district">อำเภอ <span class="sort-icon">⇅</span></th>
-                    <th width="21%" class="sortable" data-col="unit">หน่วยบริการ <span class="sort-icon">⇅</span></th>
-                    <th width="16%" class="sortable" data-col="agency">สังกัด <span class="sort-icon">⇅</span></th>
+                    <th width="10%" class="sortable" data-col="district">อำเภอ <span class="sort-icon">⇅</span></th>
+                    <th width="19%" class="sortable" data-col="unit">หน่วยบริการ <span class="sort-icon">⇅</span></th>
+                    <th width="15%" class="sortable" data-col="agency">สังกัด <span class="sort-icon">⇅</span></th>
                     <th width="7%" class="sortable" data-col="target">เป้าหมาย <span class="sort-icon">⇅</span></th>
                     <th width="7%" class="sortable" data-col="pcv1">PCV 2 ด. <span class="sort-icon">⇅</span></th>
-                    <th width="10%" class="sortable active" data-col="percent1">ร้อยละ 2 ด. <span class="sort-icon">▼</span></th>
+                    <th width="9%" class="sortable active" data-col="percent1">ร้อยละ 2 ด. <span class="sort-icon">▼</span></th>
                     <th width="7%" class="sortable" data-col="pcv2">PCV 4 ด. <span class="sort-icon">⇅</span></th>
-                    <th width="10%" class="sortable" data-col="percent2">ร้อยละ 4 ด. <span class="sort-icon">⇅</span></th>
-                    <th width="11%" class="sortable" data-col="unvaccinated">ยังไม่ฉีด / ขาด 95% <span class="sort-icon">⇅</span></th>
+                    <th width="9%" class="sortable" data-col="percent2">ร้อยละ 4 ด. <span class="sort-icon">⇅</span></th>
+                    <th width="10%" class="sortable" data-col="gap95">ยังไม่ฉีด / ขาด 95% <span class="sort-icon">⇅</span></th>
+                    <th width="7%" class="sortable" data-col="yoyDelta">Δ ปีก่อน <span class="sort-icon">⇅</span></th>
                 </tr>
             `;
         }
@@ -3380,6 +3501,12 @@ function isInspMode() {
                     gapHtml = `<span class="gap-cell"><span class="gap-unvac">${item.unvaccinated.toLocaleString()} คน</span><span class="gap-pill-95">ขาด 95%: ${item.gap95.toLocaleString()}</span></span>`;
                 }
             }
+            let yoyCellHtml = '<span class="yoy-cell yoy-flat">—</span>';
+            if (item.yoyDelta !== null && item.yoyDelta !== undefined) {
+                const yCls = item.yoyDelta > 0.05 ? 'yoy-up' : (item.yoyDelta < -0.05 ? 'yoy-down' : 'yoy-flat');
+                const ySign = item.yoyDelta > 0 ? '+' : '';
+                yoyCellHtml = `<span class="yoy-cell ${yCls}" title="เทียบปีงบฯ ${prevYearForYoY || ''}">${ySign}${item.yoyDelta.toFixed(1)}%</span>`;
+            }
             if (insp) {
                 tr.innerHTML = `
                     <td><strong>${item.district}</strong></td>
@@ -3393,6 +3520,7 @@ function isInspMode() {
                     <td><strong style="color:#0f766e;">${item.pcv_sum}</strong></td>
                     <td>${pctBadge(item.percent_sum)}</td>
                     <td class="cell-gap-followup">${gapHtml}</td>
+                    <td>${yoyCellHtml}</td>
                 `;
             } else {
                 tr.innerHTML = `
@@ -3405,6 +3533,7 @@ function isInspMode() {
                     <td>${item.pcv2}</td>
                     <td>${pctBadge(item.percent2)}</td>
                     <td class="cell-gap-followup">${gapHtml}</td>
+                    <td>${yoyCellHtml}</td>
                 `;
             }
             tr.addEventListener('click', () => openUnitModal(item));
@@ -4426,19 +4555,21 @@ function isInspMode() {
         let csv = [];
         const insp = isInspMode();
         if (insp) {
-            csv.push('\uFEFF' + 'ปีงบประมาณ,ไตรมาส,อำเภอ,หน่วยบริการ,สังกัด,เป้าหมาย,PCV 2 เดือน,ร้อยละ PCV 2 เดือน,PCV 4 เดือน,ร้อยละ PCV 4 เดือน,ผลงานรวม 2ด.+4ด.,ร้อยละรวม 2ด.+4ด.,ยังไม่ได้ฉีด,ขาดถึง 95%');
+            csv.push('\uFEFF' + 'ปีงบประมาณ,ไตรมาส,อำเภอ,หน่วยบริการ,สังกัด,เป้าหมาย,PCV 2 เดือน,ร้อยละ PCV 2 เดือน,PCV 4 เดือน,ร้อยละ PCV 4 เดือน,ผลงานรวม 2ด.+4ด.,ร้อยละรวม 2ด.+4ด.,ยังไม่ได้ฉีด,ขาดถึง 95%,เทียบปีก่อน(%)');
             getFilteredData().forEach(item => {
                 const p1 = item.percent1 === null ? 'ไม่มีเป้าหมาย' : item.percent1.toFixed(2);
                 const p2 = item.percent2 === null ? 'ไม่มีเป้าหมาย' : item.percent2.toFixed(2);
                 const ps = item.percent_sum === null ? 'ไม่มีเป้าหมาย' : item.percent_sum.toFixed(2);
-                csv.push(`"${selectedYear}","${qLabel}","${item.district}","${item.unit}","${item.agency}","${item.target}","${item.pcv1}","${p1}","${item.pcv2}","${p2}","${item.pcv_sum}","${ps}","${item.unvaccinated}","${item.gap95}"`);
+                const yoy = (item.yoyDelta === null || item.yoyDelta === undefined) ? '' : (item.yoyDelta > 0 ? '+' : '') + item.yoyDelta.toFixed(2);
+                csv.push(`"${selectedYear}","${qLabel}","${item.district}","${item.unit}","${item.agency}","${item.target}","${item.pcv1}","${p1}","${item.pcv2}","${p2}","${item.pcv_sum}","${ps}","${item.unvaccinated}","${item.gap95}","${yoy}"`);
             });
         } else {
-            csv.push('\uFEFF' + 'ปีงบประมาณ,ไตรมาส,อำเภอ,หน่วยบริการ,สังกัด,เป้าหมาย,PCV 2 เดือน,ร้อยละ PCV 2 เดือน,PCV 4 เดือน,ร้อยละ PCV 4 เดือน,ยังไม่ได้ฉีด,ขาดถึง 95%');
+            csv.push('\uFEFF' + 'ปีงบประมาณ,ไตรมาส,อำเภอ,หน่วยบริการ,สังกัด,เป้าหมาย,PCV 2 เดือน,ร้อยละ PCV 2 เดือน,PCV 4 เดือน,ร้อยละ PCV 4 เดือน,ยังไม่ได้ฉีด,ขาดถึง 95%,เทียบปีก่อน(%)');
             getFilteredData().forEach(item => {
                 const p1 = item.percent1 === null ? 'ไม่มีเป้าหมาย' : item.percent1.toFixed(2);
                 const p2 = item.percent2 === null ? 'ไม่มีเป้าหมาย' : item.percent2.toFixed(2);
-                csv.push(`"${selectedYear}","${qLabel}","${item.district}","${item.unit}","${item.agency}","${item.target}","${item.pcv1}","${p1}","${item.pcv2}","${p2}","${item.unvaccinated}","${item.gap95}"`);
+                const yoy = (item.yoyDelta === null || item.yoyDelta === undefined) ? '' : (item.yoyDelta > 0 ? '+' : '') + item.yoyDelta.toFixed(2);
+                csv.push(`"${selectedYear}","${qLabel}","${item.district}","${item.unit}","${item.agency}","${item.target}","${item.pcv1}","${p1}","${item.pcv2}","${p2}","${item.unvaccinated}","${item.gap95}","${yoy}"`);
             });
         }
 
@@ -4447,6 +4578,128 @@ function isInspMode() {
         downloadLink.download = filename; downloadLink.href = window.URL.createObjectURL(csvFile);
         downloadLink.style.display = 'none'; document.body.appendChild(downloadLink);
         downloadLink.click(); document.body.removeChild(downloadLink);
+    }
+
+    function sortByGap95() {
+        currentSortCol = 'gap95';
+        currentSortDir = 'desc';
+        renderDashboard(true);
+    }
+
+    function renderEquityStats(filteredData) {
+        const bar = document.getElementById('equityStatsBar');
+        if (!bar) return;
+        const validUnits = filteredData.filter(d => pctOf(d) !== null);
+        if (!validUnits.length) {
+            bar.innerHTML = '<span class="equity-chip">ไม่มีข้อมูลหน่วยบริการที่มีเป้าหมายในขอบเขตที่เลือก</span>';
+            return;
+        }
+        const pass95Units = validUnits.filter(d => pctOf(d) >= 95).length;
+        const pass95Pct = (pass95Units / validUnits.length) * 100;
+
+        const ck = ind().countKey;
+        const distAgg = {};
+        filteredData.forEach(d => {
+            if (!distAgg[d.district]) distAgg[d.district] = { t: 0, c: 0 };
+            distAgg[d.district].t += d.target;
+            distAgg[d.district].c += d[ck];
+        });
+        const distPcts = Object.values(distAgg)
+            .filter(v => v.t > 0)
+            .map(v => (v.c / v.t) * 100)
+            .sort((a, b) => a - b);
+
+        const pass95Dists = distPcts.filter(p => p >= 95).length;
+        const calcMedian = arr => {
+            if (!arr.length) return 0;
+            const mid = Math.floor(arr.length / 2);
+            return arr.length % 2 !== 0 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+        };
+        const unitPctsSorted = validUnits.map(d => pctOf(d)).sort((a, b) => a - b);
+        const refArr = distPcts.length > 1 ? distPcts : unitPctsSorted;
+        const refLabel = distPcts.length > 1 ? 'อำเภอ' : 'หน่วยบริการ';
+        const med = calcMedian(refArr);
+        const minV = refArr[0];
+        const maxV = refArr[refArr.length - 1];
+
+        const unitCls = pass95Pct >= 75 ? 'good' : (pass95Pct >= 50 ? 'warn' : '');
+        const distChip = distPcts.length > 1
+            ? `<span class="equity-chip ${pass95Dists === distPcts.length ? 'good' : ''}">📍 อำเภอผ่าน 95%: <strong>${pass95Dists}/${distPcts.length}</strong> (${((pass95Dists / distPcts.length) * 100).toFixed(1)}%)</span>`
+            : '';
+
+        bar.innerHTML = `
+            <span class="equity-chip ${unitCls}">🏥 หน่วยบริการผ่าน 95%: <strong>${pass95Units}/${validUnits.length} แห่ง</strong> (${pass95Pct.toFixed(1)}%)</span>
+            ${distChip}
+            <span class="equity-chip">📊 มัธยฐาน (${refLabel}): <strong>${med.toFixed(2)}%</strong></span>
+            <span class="equity-chip">↔️ ช่วงต่ำสุด–สูงสุด (${refLabel}): <strong>${minV.toFixed(1)}% – ${maxV.toFixed(1)}%</strong></span>
+        `;
+    }
+
+    function renderPaceTracker() {
+        const bar = document.getElementById('paceTrackerBar');
+        if (!bar) return;
+        const rows = parseYearRows(selectedYear);
+        const qTotals = [{ q: 1, t: 0, c: 0 }, { q: 2, t: 0, c: 0 }, { q: 3, t: 0, c: 0 }, { q: 4, t: 0, c: 0 }];
+        const ck = ind().countKey;
+        rows.forEach(r => {
+            if (selectedDistrict !== 'ทั้งหมด' && r.district !== selectedDistrict) return;
+            if (selectedAgency !== 'ทั้งหมด' && r.agency !== selectedAgency) return;
+            for (let i = 0; i < 4; i++) {
+                const c = r.quarters[i];
+                if (c && c.target !== null) qTotals[i].t += c.target;
+                if (c) {
+                    if (ck === 'pcv_sum') qTotals[i].c += (c.pcv1 || 0) + (c.pcv2 || 0);
+                    else if (ck === 'pcv1' && c.pcv1 !== null) qTotals[i].c += c.pcv1;
+                    else if (ck === 'pcv2' && c.pcv2 !== null) qTotals[i].c += c.pcv2;
+                }
+            }
+        });
+        let hasDataCount = 0, pass95Count = 0;
+        const pills = qTotals.map(qt => {
+            if (qt.t <= 0) return `<span class="pace-pill nodata">Q${qt.q}: ยังไม่มีข้อมูล</span>`;
+            hasDataCount++;
+            const pct = (qt.c / qt.t) * 100;
+            if (pct >= 95) pass95Count++;
+            const cls = pct >= 95 ? 'pass95' : (pct >= 90 ? 'pass90' : 'below90');
+            const mark = pct >= 95 ? '✓' : (pct >= 90 ? '•' : '!');
+            return `<button type="button" class="pace-pill ${cls}" onclick="selectQuarter('${qt.q}')" title="คลิกเพื่อกรองดูเฉพาะไตรมาส ${qt.q} (เป้า ${qt.t.toLocaleString()} | ฉีด ${qt.c.toLocaleString()})">${mark} Q${qt.q}: <strong>${pct.toFixed(1)}%</strong></button>`;
+        }).join('');
+        const statusTxt = hasDataCount > 0
+            ? `<span style="margin-left:auto; font-size:12px; color:${pass95Count === hasDataCount ? '#047857' : '#b45309'}; font-weight:600;">ผ่าน 95% แล้ว ${pass95Count}/${hasDataCount} ไตรมาสที่มีข้อมูล</span>`
+            : '';
+        bar.innerHTML = `<span class="pace-title">⏱️ ความก้าวหน้ารายไตรมาส (ปีงบฯ ${selectedYear} · ${ind().label}):</span>${pills}${statusTxt}`;
+    }
+
+    function copyFollowupLine() {
+        const list = getFilteredData()
+            .filter(d => d.target > 0 && pctOf(d) !== null && pctOf(d) < 95)
+            .sort((a, b) => b.gap95 - a.gap95 || pctOf(a) - pctOf(b));
+
+        const scopeDist = selectedDistrict === 'ทั้งหมด' ? 'ทั้งจังหวัดกาฬสินธุ์' : 'อ.' + selectedDistrict;
+        const scopeAgency = selectedAgency === 'ทั้งหมด' ? 'ทุกสังกัด' : selectedAgency;
+
+        if (!list.length) {
+            const msg = `✅ แจ้งติดตาม ${ind().label} (${scopeDist} · ${scopeAgency} · ปีงบฯ ${selectedYear})\nทุกหน่วยบริการในขอบเขตนี้ผ่านเกณฑ์ 95% ครบแล้ว!`;
+            navigator.clipboard.writeText(msg).then(() => showToast('คัดลอกข้อความแจ้งผ่านเกณฑ์ 95% แล้ว')).catch(() => showToast('ไม่สามารถคัดลอกได้'));
+            return;
+        }
+
+        const totalGap95 = list.reduce((s, d) => s + d.gap95, 0);
+        const lines = [
+            `🚨 รายชื่อหน่วยบริการเร่งติดตาม ${ind().label} (< 95%)`,
+            `📍 ${scopeDist} (${scopeAgency}) | ปีงบฯ ${selectedYear} · ${quarterLabel()}`,
+            `📊 รวม ${list.length} แห่ง | ต้องตามฉีดอีกอย่างน้อย ${totalGap95.toLocaleString()} คน (ถึง 95%)`,
+            `────────────────────`
+        ];
+        list.forEach((d, idx) => {
+            const distTag = selectedDistrict === 'ทั้งหมด' ? ` [อ.${d.district}]` : '';
+            lines.push(`${idx + 1}. ${d.unit}${distTag} — ${pctOf(d).toFixed(1)}% (ขาด 95%: ${d.gap95.toLocaleString()} คน)`);
+        });
+        lines.push(`🔗 https://zole3501-kls.github.io/MMR2/PCVdashboard.html`);
+
+        navigator.clipboard.writeText(lines.join('\n'))
+            .then(() => showToast(`คัดลอกรายชื่อหน่วย <95% (${list.length} แห่ง) พร้อมส่ง LINE แล้ว`))
+            .catch(() => showToast('ไม่สามารถคัดลอกลงคลิปบอร์ดได้'));
     }
 
     // เริ่มที่ปีล่าสุดที่มีข้อมูล และเลือกไตรมาสสะสมปัจจุบันอัตโนมัติ
