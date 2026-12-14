@@ -1,0 +1,126 @@
+# DEVELOPMENT.md — บันทึกการพัฒนาและส่งต่องาน (MMR2 & Vaccine/VPD Kalasin)
+
+> ไฟล์นี้ใช้เป็น **คู่มืออ้างอิงสถาปัตยกรรม + บันทึกเวอร์ชัน (Changelog)** สำหรับการพัฒนาต่อระหว่างเครื่องทำงานและเครื่องที่บ้าน  
+> **กฎการทำงานทุกครั้งที่มีการพัฒนาต่อ:**
+> 1. ใส่เลข **Version** ทุกครั้งที่แก้ไข (ทั้งในไฟล์ที่แก้ เช่น `APP_VERSION` / Badge / Footer ถ้ามี และในหัวข้อ Changelog ด้านล่าง)
+> 2. อัปเดต `DEVELOPMENT.md` นี้ทุกครั้ง โดยระบุ: **เลขเวอร์ชัน, วันที่, สิ่งที่แก้/เพิ่ม, ไฟล์ที่เกี่ยวข้อง, วิธีทดสอบ, และงานค้าง/ข้อควรระวัง (ถ้ามี)** เพื่อให้เครื่องที่บ้านเปิดอ่านแล้วทำต่อได้ทันที
+
+---
+
+## เวอร์ชันปัจจุบัน (Baseline Snapshot)
+
+- **Project Baseline:** `v1.3.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
+  - `dashboard.html` → `v2.5.4` (`APP_VERSION = 'v2.5.4'`, `#versionBadge`, `#versionFooter`)
+  - `PCVdashboard.html` → `v1.3.0` (`APP_VERSION = 'v1.3.0'`, `#versionBadge`, `#versionFooter`)
+  - หน้าอื่นๆ (`index.html`, `EPIdashboard.html`, `Fludashboard.html`, `VPDdashboard.html`) ยังไม่มี `APP_VERSION` ฝังในหน้า (สามารถเพิ่มให้เป็นมาตรฐานเดียวกันในรอบพัฒนาถัดไปได้)
+
+---
+
+## ภาพรวมสถาปัตยกรรมโปรเจค
+
+โปรเจคนี้เป็นระบบ **Static HTML Dashboards + Python Auto-Sync Pipelines** สำหรับจังหวัดกาฬสินธุ์ เผยแพร่ผ่าน GitHub Pages (`https://zole3501-kls.github.io/MMR2/`)
+
+### แนวคิดหลัก
+1. **ไม่มี Backend / Database แยก**: ข้อมูลทั้งหมดถูกฝังเป็นตัวแปร JS (`const *_DATA = ...`) อยู่ในไฟล์ `.html` โดยตรง
+2. **Python Standard Library ล้วน**: สคริปต์ sync ใช้แค่ standard library (`urllib`, `json`, `re`, `gzip`, `subprocess`, `http.cookiejar`, `statistics`, `concurrent.futures`) — ไม่มี `requirements.txt` หรือ `pyproject.toml`
+3. **GitHub Actions อัตโนมัติทุกเช้า (เวลาไทย)**: ดึงข้อมูลจากต้นทาง → ตรวจสอบความถูกต้อง (cross-check) → ใช้ regex เขียนทับเฉพาะบล็อกข้อมูลใน `.html` → `git commit` & `git push` กลับขึ้น `main`
+4. **ข้อจำกัด IP ต้นทาง**: API ของ HDC (`api-hdc.moph.go.th`) บล็อก IP นอกประเทศไทย ดังนั้น workflow ของ HDC (`mmr2`, `pcv`, `epi`) ต้องรัน `vpn_connect.py` (OpenVPN ผ่าน VPNGate Thailand) ก่อนดึงข้อมูล ส่วน NHSO (`bicloud.nhso.go.th`) และ DDC (`dvis3.ddc.moph.go.th`) ไม่ต้องใช้ VPN
+
+---
+
+## แผนผังไฟล์ทั้งหมดใน Repository
+
+| หมวด | ไฟล์ | หน้าที่หลัก | แหล่งข้อมูล / หมายเหตุ |
+|---|---|---|---|
+| **Portal / PWA** | `index.html` | หน้าหลักรวมลิงก์ทั้ง 5 แดชบอร์ด, แสดงตารางเวลา Sync, Dark Mode | รองรับ PWA (`manifest.json`, `icon-192.png`, `icon-512.png`) |
+| **MMR2** | `dashboard.html` (`v2.5.4`) | ความครอบคลุม MMR2 + แผนที่ Leaflet + Executive Brief + LINE/CSV/Poster | `HDC_DATA` + `MMR2_VPD_REF` (Chart.js 4.6.1, Leaflet 1.9.4, html2canvas 1.4.1) |
+| | `sync_hdc_mmr2.py` | ดึงรายงาน 2.1 (`71e49e4b61aafee17761601c506d5f85`), `MMR2_FIRST_YEAR=2568`, `HISTORY_YEARS=3` | อัปเดต `HDC_DATA` และดึงสรุปหัด/หัดเยอรมัน/คางทูมจาก `VPDdashboard.html` มาใส่ `MMR2_VPD_REF` |
+| **PCV** | `PCVdashboard.html` (`v1.3.0`) | ความครอบคลุม PCV 2/4 เดือน + Drop-off Rate 2→4ด. + แผนที่ Leaflet + Executive Brief + LINE + Unit Modal | `PCV_DATA` (Chart.js 4.6.1, Leaflet 1.9.4) |
+| | `sync_hdc_pcv.py` | ดึงรายงาน 1.1 (`c88658f4d09acb8c76e6c06ffb58ebaf`), `PCV_FIRST_YEAR=2570`, `HISTORY_YEARS=1` | ไม่รวม `pcv3` (นอกแผน) |
+| **EPI** | `EPIdashboard.html` | ความครอบคลุม EPI ปกติ 22 เข็ม + R-Score | `EPI_DATA` (Chart.js 4.6.1) |
+| | `sync_hdc_epi.py` | ดึงรายงาน 1.1 (17 เข็ม) + รายงาน 2.1 (5 เข็ม) แบบ parallel (`ThreadPoolExecutor`) | `EPI_FIRST_YEAR=2568`, `HISTORY_YEARS=3` |
+| **Flu** | `Fludashboard.html` | วัคซีนไข้หวัดใหญ่กลุ่มเสี่ยง (V11/V12) แยก 18 เครือข่าย (`KALASIN_NC`) | `FLU_DATA` (Chart.js) |
+| | `sync_nhso_flu.py` | ดึง Tableau guest session จาก สปสช. (`bicloud.nhso.go.th`) | ไม่ต้องใช้ VPN / login |
+| **VPD** | `VPDdashboard.html` | เฝ้าระวังโรคติดต่อที่ป้องกันได้ด้วยวัคซีน (12 โรค VPD + 3 โรคเพิ่มเติม) ระดับอำเภอ/ตำบล/หมู่บ้าน + มัธยฐาน 5 ปี | `VPD_DATA` (Chart.js + Leaflet 1.9.4) |
+| | `sync_vpd_ddc.py` | ดึง Tableau DVIS3 (`dvis3.ddc.moph.go.th`) ผ่าน `sheet29` และ `v/1` | ไม่ต้องใช้ VPN / login |
+| **Shared** | `hdc_http.py` | `fetch_json_with_retry()` พร้อม header `domain: ksn`, gzip decompression, retry backoff | ใช้ร่วมกันใน `sync_hdc_mmr2.py`, `sync_hdc_pcv.py`, `sync_hdc_epi.py` |
+| | `vpn_connect.py` | ต่อ OpenVPN ผ่าน VPNGate Thailand (เช็ค IP หากไม่ใช่ `TH` จะลองต่อสูงสุด 5 เซิร์ฟเวอร์) | ใช้ใน GitHub Actions สำหรับ HDC |
+| **Docs** | `README.md` | เอกสารทางเทคนิคเชิงลึกและกับดัก API (อัปเดตล่าสุดช่วงก่อนเพิ่ม VPD/index) | อ่านหัวข้อ "กับดักที่พิสูจน์แล้ว" ก่อนแก้ HDC script |
+| | `DEVELOPMENT.md` | เอกสารส่งต่องานและประวัติเวอร์ชัน (ไฟล์นี้) | อัปเดตทุกครั้งที่มีการพัฒนาต่อ |
+
+---
+
+## ตารางเวลา GitHub Actions (`.github/workflows/`)
+
+| Workflow | เวลาไทย | Cron (UTC) | สคริปต์ | ใช้ VPN |
+|---|---|---|---|---|
+| `sync_mmr2.yml` | 09:00 น. | `0 2 * * *` | `uv run sync_hdc_mmr2.py` | ใช่ |
+| `sync_pcv.yml` | 09:15 น. | `15 2 * * *` | `uv run sync_hdc_pcv.py` | ใช่ |
+| `sync_epi.yml` | 09:30 น. | `30 2 * * *` | `uv run sync_hdc_epi.py` | ใช่ |
+| `sync_flu.yml` | 10:00 น. | `0 3 * * *` | `uv run sync_nhso_flu.py` | ไม่ |
+| `sync_vpd.yml` | 10:15 น. | `15 3 * * *` | `uv run sync_vpd_ddc.py` | ไม่ |
+
+---
+
+## คำสั่งทดสอบในเครื่อง (ไม่ push ขึ้น GitHub)
+
+แต่ละสคริปต์มี environment variable สำหรับปิดการ `git push` เพื่อทดสอบแก้โค้ดในเครื่อง:
+- `MMR2_NO_PUSH=1 uv run sync_hdc_mmr2.py` (หรือ `python sync_hdc_mmr2.py`)
+- `PCV_NO_PUSH=1 uv run sync_hdc_pcv.py`
+- `EPI_NO_PUSH=1 uv run sync_hdc_epi.py`
+- `FLU_NO_PUSH=1 uv run sync_nhso_flu.py`
+- `VPD_NO_PUSH=1 uv run sync_vpd_ddc.py`
+
+*(หมายเหตุ: บน Windows PowerShell ตั้งค่า env ก่อนรัน เช่น `$env:MMR2_NO_PUSH="1"; python sync_hdc_mmr2.py`)*
+
+---
+
+## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v1.3.0 | PCV v1.3.0]` — 2026-12-14 (PCV Drop-off Rate 2→4m & HDC FY2569 Verification)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **เพิ่มตัวชี้วัดอัตราขาดนัด 2 เดือน → 4 เดือน (Drop-off Rate) ใน `PCVdashboard.html`:**
+     - คำนวณ `dropoff = pcv1 - pcv2` และ `dropoff_pct` ใน `buildScopedData()`
+     - เพิ่มการ์ด KPI ที่ 4 (`#kpiDropoff`, `#kpiDropoffSub`) แสดงร้อยละและจำนวนเด็กที่ยังรอรับเข็ม 4 เดือน
+     - เพิ่มคอลัมน์ `ขาดนัด 2→4ด.` แบบเรียงลำดับได้ (`data-col="dropoff_pct"`) ทั้งโหมดปกติและโหมดตรวจราชการ พร้อม Badge สีตามระดับ (`≥20%` แดง, `10–19%` ส้ม, `<10%` เขียวอ่อน, `0%` เขียว)
+     - เพิ่มคอลัมน์ `ขาดนัด 2ด.→4ด. (คน)` และ `อัตราขาดนัด (%)` ในไฟล์ส่งออก CSV (`exportTableToCSV`)
+  2. **ตรวจสอบข้อมูล HDC ปีงบฯ 2569 (`sync_hdc_pcv.py`):** ยิง API รายงาน 1.1 (`c88658f4d09acb8c76e6c06ffb58ebaf`, `year=2569`) แล้วพบว่ามีเพียง 1 แถวว่าง (`Rows with pcv1/pcv2 > 0: 0`) จึงยืนยันว่า `PCV_FIRST_YEAR = 2570` ใน `sync_hdc_pcv.py` ถูกต้องแล้ว ไม่ต้องแก้ไข
+  3. **อัปเดตเวอร์ชันในโค้ด:** `APP_VERSION = 'v1.3.0'`, `#versionBadge`, `#versionFooter`
+- **ไฟล์ที่แก้ไข:**
+  - `PCVdashboard.html`
+  - `DEVELOPMENT.md`
+
+### `[Project v1.2.0 | PCV v1.2.0]` — 2026-12-14 (PCV Executive Brief, LINE Summary, Unit Modal & Leaflet Map)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **ปุ่มคัดลอกสรุปส่ง LINE (`copyLineSummary`):** สรุปยอดความครอบคลุมทั้ง PCV 2 เดือนและ 4 เดือน พร้อม Top 3 / พื้นที่เร่งติดตาม และ Toast แจ้งเตือน
+  2. **หน้าต่างสรุปข้อมูลผู้บริหาร (`openExecSummary` / `#execModal`) + โหมดพิมพ์ PDF (`printExecSummary`):** แสดง Verdict, KPI 4 ช่อง (รวมส่วนต่าง 2ด.→4ด.), แถบความก้าวหน้า 90%/95%, การกระจายระดับผลงาน, ตารางเปรียบเทียบสังกัด, Top 5 / พื้นที่ <90% และข้อเสนอแนะเชิงปฏิบัติ
+  3. **Unit Detail Modal (`openUnitModal` / `#unitModal`):** คลิกแถวหน่วยบริการในตารางเพื่อดูรายละเอียดรายไตรมาส Q1–Q4 (กราฟแท่งเปรียบเทียบ 2 เดือน vs 4 เดือน + ตารางรายไตรมาส + อัตราขาดติดตาม 2ด.→4ด.)
+  4. **แผนที่ภูมิศาสตร์รายอำเภอ (Leaflet `#pcvMap` + `KALASIN_BOUNDARY`):** แสดงความครอบคลุมทั้ง 18 อำเภอพร้อมป้ายชื่อ/เปอร์เซ็นต์ Popup สรุปทั้ง 2 เข็ม และคลิกที่อำเภอบนแผนที่เพื่อกรองข้อมูลได้
+  5. **อัปเดตเวอร์ชันในโค้ด:** `APP_VERSION = 'v1.2.0'`, `#versionBadge`, `#versionFooter`
+- **ไฟล์ที่แก้ไข:**
+  - `PCVdashboard.html`
+  - `DEVELOPMENT.md`
+- **แนวทางสำหรับรอบพัฒนาถัดไป (PCV):**
+  - พิจารณาจุดที่ 3: เพิ่มคอลัมน์/ตัวชี้วัด Drop-off Rate (2 เดือน → 4 เดือน) ในตารางหลัก และตรวจสอบการดึงข้อมูลปีงบฯ 2569 ใน `sync_hdc_pcv.py`
+
+### `[Project v1.1.0 | PCV v1.1.0]` — 2026-12-14 (PCV Inspection Fix & Version Tracking)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **แก้สูตรคำนวณโหมดตรวจราชการ (`insp1` / `insp2`) ใน `PCVdashboard.html`:** เพิ่ม helper `inspFactor()` และ `calcCoveragePct()` เพื่อคำนวณร้อยละเฉลี่ย 2 เข็ม (`(pcv1 + pcv2) / (target * 2) * 100`) แทนการหารด้วย `target` เดี่ยว (เดิมพุ่งสูงสุด 200%) โดยปรับให้สอดคล้องกันทั้งใน `buildScopedData()`, `buildDistrictGrid()`, `renderInsightsLists()`, `groupedBar()` และ `renderDashboard()`
+  2. **อัปเดตข้อความที่คลาดเคลื่อน:** แก้ Tooltip เมนู `ไข้หวัดใหญ่` ให้ระบุว่าอัปเดตอัตโนมัติทุกวัน (10:00 น.) และแก้เวลาซิงค์ใน `renderNoDataBanner()` เป็น `09:15 น.` ตาม `sync_pcv.yml`
+  3. **เพิ่มระบบเลขเวอร์ชันใน `PCVdashboard.html`:** เพิ่ม `APP_VERSION = 'v1.1.0'`, `#versionBadge`, `#versionFooter` และ CSS `.header-chip` / `.version-footer` ให้รูปแบบตรงกับ `dashboard.html`
+- **ไฟล์ที่แก้ไข:**
+  - `PCVdashboard.html`
+  - `DEVELOPMENT.md`
+- **แนวทางสำหรับรอบพัฒนาถัดไป (PCV):**
+  - เพิ่มฟีเจอร์จุดที่ 2 (ปุ่มคัดลอกสรุปส่ง LINE, Executive Brief Modal + Print, Unit Detail Modal, แผนที่ Leaflet) และจุดที่ 3 (Drop-off Rate 2 เดือน → 4 เดือน)
+
+### `[Project v1.0.0]` — 2026-12-14 (Baseline Study & Handoff Setup)
+- **สรุป:** ศึกษาโครงสร้างโปรเจคทั้งหมดครบถ้วน และสร้างไฟล์ `DEVELOPMENT.md` เพื่อเป็นจุดอ้างอิงกลางสำหรับพัฒนาต่อระหว่างเครื่องทำงานและเครื่องที่บ้าน
+- **สถานะล่าสุดที่ตรวจพบ:**
+  - `dashboard.html` อยู่ที่ `v2.5.4` (มีระบบ `APP_VERSION`, `#versionBadge`, `#versionFooter`, Executive Brief, LINE summary, Poster/Print, และแผนที่เชื่อมข้อมูล `MMR2_VPD_REF` จาก `VPDdashboard.html` ผ่าน `sync_hdc_mmr2.py`)
+  - หน้าอื่นๆ (`index.html`, `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `VPDdashboard.html`) ยังไม่มีการติดป้ายเลขเวอร์ชันใน UI
+- **ไฟล์ที่สร้าง/แก้ไข:**
+  - สร้าง `DEVELOPMENT.md`
+- **แนวทางสำหรับรอบพัฒนาถัดไป:**
+  - รอรับโจทย์พัฒนาต่อจากผู้ใช้ (และทุกครั้งที่แก้ไขจะใส่เลขเวอร์ชันในไฟล์ที่เกี่ยวข้อง + บันทึกลงตาราง/หัวข้อนี้เสมอ)
