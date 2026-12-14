@@ -1677,6 +1677,9 @@
             font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
         }
         .btn-line-followup:hover { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+        .risk-matrix-wrap { position: relative; height: 320px; width: 100%; }
+        .risk-legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 10px; font-size: 12px; color: #475569; }
+        .risk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     </style></head>
 <body>
 
@@ -1686,7 +1689,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🌊</span>แดชบอร์ดความครอบคลุมวัคซีน PCV เข็ม 2 และ 4 เดือน</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.1.0 · อัพเดท 14 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.2.0 · อัพเดท 14 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -1854,6 +1857,21 @@
         </div>
     </div>
 
+    <div class="trend-container" id="riskMatrixSection">
+        <div class="trend-card">
+            <h3>🎯 Catch-up Matrix: ความครอบคลุม PCV (%) เทียบจำนวนเด็กที่ขาดเป้า 95% (18 อำเภอ)</h3>
+            <p class="trend-sub" id="riskMatrixSub">คลิกจุดอำเภอบนกราฟเพื่อกรองดูรายละเอียดหน่วยบริการ</p>
+            <div class="risk-legend-row">
+                <span><span class="risk-dot" style="background:#e11d48;"></span>เร่งด่วนสูงสุด (&lt;95% + ขาดเป้ามาก)</span>
+                <span><span class="risk-dot" style="background:#d97706;"></span>เฝ้าระวัง (&lt;95% + ขาดเป้าน้อย)</span>
+                <span><span class="risk-dot" style="background:#059669;"></span>ผ่านเกณฑ์ (≥95%)</span>
+            </div>
+            <div class="risk-matrix-wrap">
+                <canvas id="riskMatrixChart"></canvas>
+            </div>
+        </div>
+    </div>
+
     <div class="charts-container">
         <div class="chart-card">
             <h3 id="mainChartTitle">📊 กราฟแท่งผลงานรายอำเภอ</h3>
@@ -1920,7 +1938,7 @@
         </div>
         <div class="pagination-container" id="paginationControls"></div>
     </div>
-    <div class="version-footer" id="versionFooter">PCV Dashboard เวอร์ชัน v2.1.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">PCV Dashboard เวอร์ชัน v2.2.0 · อัพเดทล่าสุด 14 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -2195,8 +2213,9 @@
     let currentPage = 1;
     const rowsPerPage = 50;
 
-    const APP_VERSION = 'v2.1.0';
+    const APP_VERSION = 'v2.2.0';
     let prevYearForYoY = null;
+    let riskMatrixChartInst = null;
     let districtChartInst = null;
     let agencyChartInst = null;
     let trendChartInst = null;
@@ -3402,6 +3421,7 @@ function isInspMode() {
         renderInsightsLists(filteredData);
         renderTrendChart();
         renderDistrictMap();
+        renderRiskMatrixChart();
 
         const btnSortGap = document.getElementById('btnSortGap95');
         if (btnSortGap) btnSortGap.classList.toggle('active', currentSortCol === 'gap95' && currentSortDir === 'desc');
@@ -4578,6 +4598,122 @@ function isInspMode() {
         downloadLink.download = filename; downloadLink.href = window.URL.createObjectURL(csvFile);
         downloadLink.style.display = 'none'; document.body.appendChild(downloadLink);
         downloadLink.click(); document.body.removeChild(downloadLink);
+    }
+
+    function renderRiskMatrixChart() {
+        const canvas = document.getElementById('riskMatrixChart');
+        const subEl = document.getElementById('riskMatrixSub');
+        if (!canvas) return;
+        const ck = ind().countKey;
+        const distAgg = {};
+        data.forEach(item => {
+            if (selectedAgency !== 'ทั้งหมด' && item.agency !== selectedAgency) return;
+            if (!distAgg[item.district]) distAgg[item.district] = { t: 0, c: 0 };
+            distAgg[item.district].t += item.target;
+            distAgg[item.district].c += item[ck];
+        });
+        const points = [];
+        Object.keys(distAgg).forEach(d => {
+            const agg = distAgg[d];
+            if (agg.t <= 0) return;
+            const pct = (agg.c / agg.t) * 100;
+            const gap95 = calcGapToTarget(agg.t, agg.c, 95);
+            points.push({ x: Number(pct.toFixed(2)), y: gap95, district: d, target: agg.t, count: agg.c });
+        });
+        const gapsSorted = points.filter(p => p.y > 0).map(p => p.y).sort((a, b) => a - b);
+        const medGap = gapsSorted.length ? gapsSorted[Math.floor(gapsSorted.length / 2)] : 0;
+        let urgentCount = 0;
+        points.forEach(p => {
+            if (p.x < 95 && p.y >= medGap && p.y > 0) { p.color = '#e11d48'; urgentCount++; }
+            else if (p.x < 95) { p.color = '#d97706'; }
+            else { p.color = '#059669'; }
+        });
+        if (subEl) {
+            subEl.textContent = `${ind().label} · พบอำเภอเร่งด่วนสูงสุด (<95% + ขาด ≥${medGap.toLocaleString()} คน) ${urgentCount} อำเภอ · คลิกจุดบนกราฟเพื่อกรองอำเภอ`;
+        }
+        if (riskMatrixChartInst) { riskMatrixChartInst.destroy(); riskMatrixChartInst = null; }
+        const maxY = Math.max(5, ...points.map(p => p.y)) + 2;
+        const minX = Math.max(0, Math.min(80, ...points.map(p => p.x)) - 3);
+        const quadrantPlugin = {
+            id: 'pcvCatchupQuadrant',
+            beforeDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x, y } } = chart;
+                if (!chartArea) return;
+                const x95 = x.getPixelForValue(95);
+                const yMed = y.getPixelForValue(medGap);
+                ctx.save();
+                if (x95 > chartArea.left && yMed > chartArea.top && medGap > 0) {
+                    ctx.fillStyle = 'rgba(225, 29, 72, 0.06)';
+                    ctx.fillRect(chartArea.left, chartArea.top, Math.min(x95, chartArea.right) - chartArea.left, Math.min(yMed, chartArea.bottom) - chartArea.top);
+                }
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 1.5;
+                if (x95 >= chartArea.left && x95 <= chartArea.right) {
+                    ctx.strokeStyle = '#059669';
+                    ctx.beginPath(); ctx.moveTo(x95, chartArea.top); ctx.lineTo(x95, chartArea.bottom); ctx.stroke();
+                }
+                if (medGap > 0 && yMed >= chartArea.top && yMed <= chartArea.bottom) {
+                    ctx.strokeStyle = '#e11d48';
+                    ctx.beginPath(); ctx.moveTo(chartArea.left, yMed); ctx.lineTo(chartArea.right, yMed); ctx.stroke();
+                }
+                ctx.restore();
+            }
+        };
+        riskMatrixChartInst = new Chart(canvas.getContext('2d'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'อำเภอ',
+                    data: points,
+                    backgroundColor: points.map(p => p.color),
+                    borderColor: '#ffffff',
+                    borderWidth: 1.5,
+                    pointRadius: points.map(p => p.district === selectedDistrict ? 9 : 6.5),
+                    pointHoverRadius: 9
+                }]
+            },
+            plugins: [quadrantPlugin],
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: (_evt, elements) => {
+                    if (elements && elements.length > 0) {
+                        const pt = points[elements[0].index];
+                        if (pt && pt.district) selectDistrict(pt.district);
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: {
+                        align: 'top',
+                        offset: 4,
+                        font: { size: 10.5, weight: '600' },
+                        color: ctx => points[ctx.dataIndex] ? points[ctx.dataIndex].color : '#334155',
+                        formatter: (_v, ctx) => {
+                            const pt = points[ctx.dataIndex];
+                            if (!pt) return '';
+                            return (pt.x < 95 || pt.district === selectedDistrict) ? pt.district : '';
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const pt = points[ctx.dataIndex];
+                                if (!pt) return '';
+                                return [
+                                    `อ.${pt.district}: ${pt.x.toFixed(2)}% (ฉีด ${pt.count.toLocaleString()}/${pt.target.toLocaleString()})`,
+                                    `ขาดเป้า 95%: ${pt.y.toLocaleString()} คน`
+                                ];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { min: minX, max: 102, title: { display: true, text: `ความครอบคลุม ${ind().label} (%)` }, ticks: { callback: v => v + '%' } },
+                    y: { beginAtZero: true, suggestedMax: maxY, title: { display: true, text: 'จำนวนเด็กที่ขาดเป้า 95% (คน)' } }
+                }
+            }
+        });
     }
 
     function sortByGap95() {

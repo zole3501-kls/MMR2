@@ -9,12 +9,12 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v1.6.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v1.7.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
   - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
-  - `PCVdashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
-  - `EPIdashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
-  - `Fludashboard.html` → `v2.1.0` (`APP_VERSION = 'v2.1.0'`, `#versionBadge`, `#versionFooter`)
+  - `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
+  - `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
+  - `Fludashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
 
 ---
 
@@ -78,6 +78,14 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v1.7.0 | PCV/EPI/Flu v2.2.0]` — 2026-12-14 (Risk & Catch-up Matrix across PCV, EPI, Flu)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  1. **`PCVdashboard.html` (`v2.2.0`):** เพิ่ม Catch-up Matrix (`#riskMatrixChart`) พล็อต `% ความครอบคลุม` เทียบ `จำนวนเด็กที่ขาดเป้า 95%` (คลิกจุดเพื่อกรองอำเภอได้ทันที)
+  2. **`EPIdashboard.html` (`v2.2.0`):** เพิ่ม `EPI_VPD_REF` จาก `VPDdashboard.html` และ Risk Matrix (`#riskMatrixChart`) เทียบ `% ความครอบคลุม` กับ `ผู้ป่วยโรค EPI-VPD`
+  3. **`Fludashboard.html` (`v2.2.0`):** เพิ่ม `FLU_VPD_REF` (`Influenza, (Flu)`) จาก `VPDdashboard.html` และ Risk Matrix (`#riskMatrixChart`) เทียบ `% ความครอบคลุม` กับ `ผู้ป่วยไข้หวัดใหญ่`
+- **ไฟล์ที่แก้ไข:**
+  - `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `DEVELOPMENT.md`
 
 ### `[Project v1.6.0 | PCV/EPI/Flu v2.1.0]` — 2026-12-14 (Feature Parity with MMR2 v2.7.0)
 - **สิ่งที่แก้ไข / เพิ่ม:**
