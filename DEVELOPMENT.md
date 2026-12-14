@@ -9,9 +9,9 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v2.2.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v2.3.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
-  - `index.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#portalVer`)
+  - `index.html` → `v2.3.0` (`APP_VERSION = 'v2.3.0'`, `#portalVer`)
   - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
   - `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
@@ -79,6 +79,11 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v2.3.0 | Portal v2.3.0]` — 2026-12-14 (Single-Screen Zero-Scroll Fit on Desktop & Mobile)
+- **สิ่งที่แก้ไข / เพิ่ม:**
+  - ปรับขนาด, padding, gap และสัดส่วนการ์ดใน `index.html` (`v2.3.0`) ด้วย `100dvh` flex layout เพื่อให้ทุกองค์ประกอบ (Hero Banner, แถบกรอง/ค้นหา, การ์ด Bento 5 เมนู, Auto-Sync Schedule 5 ระบบ และ Footer 3 คุณค่า) แสดงผลพอดีใน **1 หน้าจอโดยไม่ต้องเลื่อนลง** ทั้งบนคอมพิวเตอร์และมือถือ (บนมือถือจัด Bento เป็น MMR2 เต็มแถว + 2x2 และ Auto-Sync เป็นแถบ 5 คอลัมน์กะทัดรัด; มี fallback scroll อัตโนมัติเฉพาะหน้าจอที่เตี้ยกว่า 620px)
+- **ไฟล์ที่แก้ไข:** `index.html`, `DEVELOPMENT.md`
 
 ### `[Project v2.2.0 | Portal v2.2.0]` — 2026-12-14 (Auto-Sync Schedule & Footer Redesign matching Reference)
 - **สิ่งที่แก้ไข / เพิ่ม:**
