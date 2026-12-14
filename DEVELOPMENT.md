@@ -83,9 +83,10 @@
 - **สิ่งที่แก้ไข / เพิ่ม:**
   1. **`PCVdashboard.html` (`v2.2.0`):** เพิ่ม Catch-up Matrix (`#riskMatrixChart`) พล็อต `% ความครอบคลุม` เทียบ `จำนวนเด็กที่ขาดเป้า 95%` (คลิกจุดเพื่อกรองอำเภอได้ทันที)
   2. **`EPIdashboard.html` (`v2.2.0`):** เพิ่ม `EPI_VPD_REF` จาก `VPDdashboard.html` และ Risk Matrix (`#riskMatrixChart`) เทียบ `% ความครอบคลุม` กับ `ผู้ป่วยโรค EPI-VPD`
-  3. **`Fludashboard.html` (`v2.2.0`):** เพิ่ม `FLU_VPD_REF` (`Influenza, (Flu)`) จาก `VPDdashboard.html` และ Risk Matrix (`#riskMatrixChart`) เทียบ `% ความครอบคลุม` กับ `ผู้ป่วยไข้หวัดใหญ่`
+  3. **`Fludashboard.html` (`v2.2.0`):** เพิ่ม `FLU_VPD_REF` (`Influenza, (Flu)`) จาก `VPDdashboard.html` และ Risk Matrix (`#riskMatrixChart`) เทียบ `% ความครอบคลุม` กับ `ผู้ป่วยไข้หวัดใหญ่` (พร้อมแก้ hook `updateKPIs` ให้เรนเดอร์ทั้ง `#equityStatsBar` และ `#riskMatrixChart` ทันทีที่โหลดหน้า)
+  4. **รวมไฟล์ `.md` ให้เหลือไฟล์เดียว:** ลบ `README.md` เดิมออกและใช้ `DEVELOPMENT.md` เป็นเอกสารกลางเพียงไฟล์เดียวของโปรเจค
 - **ไฟล์ที่แก้ไข:**
-  - `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `DEVELOPMENT.md`
+  - `PCVdashboard.html`, `EPIdashboard.html`, `Fludashboard.html`, `DEVELOPMENT.md` (และลบ `README.md`)
 
 ### `[Project v1.6.0 | PCV/EPI/Flu v2.1.0]` — 2026-12-14 (Feature Parity with MMR2 v2.7.0)
 - **สิ่งที่แก้ไข / เพิ่ม:**
