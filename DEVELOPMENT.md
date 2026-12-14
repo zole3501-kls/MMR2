@@ -9,9 +9,9 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v2.3.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v2.3.1` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
-  - `index.html` → `v2.3.0` (`APP_VERSION = 'v2.3.0'`, `#portalVer`)
+  - `index.html` → `v2.3.1` (`APP_VERSION = 'v2.3.1'`, `#portalVer`)
   - `dashboard.html` → `v2.7.0` (`APP_VERSION = 'v2.7.0'`, `#versionBadge`, `#versionFooter`)
   - `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
@@ -79,6 +79,10 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v2.3.1 | Portal v2.3.1]` — 2026-12-14 (Balance Top Hero & Bottom Showcase Proportions)
+- **สิ่งที่แก้ไข / เพิ่ม:** ขยายความสูงและขนาดตัวอักษร/มาสคอตของ Hero Banner ด้านบน และส่วน Showcase + คลื่นสีน้ำเงินด้านล่างใน `index.html` (`v2.3.1`) ให้สมดุลเต็มตาและยังคงพอดี 1 หน้าจอ
+- **ไฟล์ที่แก้ไข:** `index.html`, `DEVELOPMENT.md`
 
 ### `[Project v2.3.0 | Portal v2.3.0]` — 2026-12-14 (Single-Screen Zero-Scroll Fit on Desktop & Mobile)
 - **สิ่งที่แก้ไข / เพิ่ม:**
