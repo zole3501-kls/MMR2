@@ -4329,13 +4329,10 @@
             `📊 รวม ${list.length} แห่ง | ต้องตามฉีดอีกอย่างน้อย ${totalGap95.toLocaleString()} คน (ถึง 95%)`,
             `────────────────────`
         ];
-        list.slice(0, 30).forEach((d, idx) => {
+        list.forEach((d, idx) => {
             const distTag = selectedDistrict === 'ทั้งหมด' ? ` [อ.${d.district}]` : '';
             lines.push(`${idx + 1}. ${d.unit}${distTag} — ${d.percent.toFixed(1)}% (ขาด 95%: ${d.gap95.toLocaleString()} คน)`);
         });
-        if (list.length > 30) {
-            lines.push(`... และอีก ${list.length - 30} แห่ง (ดูทั้งหมดในแดชบอร์ด)`);
-        }
         lines.push(`🔗 https://zole3501-kls.github.io/MMR2/dashboard.html`);
 
         navigator.clipboard.writeText(lines.join('\n'))
