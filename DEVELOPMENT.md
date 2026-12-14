@@ -9,10 +9,10 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-- **Project Baseline:** `v2.4.0` (อัปเดตล่าสุดวันที่ 2026-12-14)
+- **Project Baseline:** `v2.4.1` (อัปเดตล่าสุดวันที่ 2026-12-14)
 - **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
-  - `index.html` → `v2.3.2` (`APP_VERSION = 'v2.3.2'`, `#portalVer`)
-  - `dashboard.html` → `v2.8.0` (`APP_VERSION = 'v2.8.0'`, `#versionBadge`, `#versionFooter`)
+  - `index.html` → `v2.3.3` (`APP_VERSION = 'v2.3.3'`, `#portalVer`)
+  - `dashboard.html` → `v2.8.1` (`APP_VERSION = 'v2.8.1'`, `#versionBadge`, `#versionFooter`)
   - `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
   - `Fludashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
@@ -79,6 +79,10 @@
 ---
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v2.4.1 | Portal v2.3.3 | MMR2 v2.8.1]` — 2026-12-14 (Official MOPH Seal & Balanced Header Layout)
+- **สิ่งที่แก้ไข / เพิ่ม:** เปลี่ยนโลโก้ด้านซ้ายใน `dashboard.html` (`v2.8.1`) และ `index.html` (`v2.3.3`) เป็นตราสัญลักษณ์กระทรวงสาธารณสุขจริง (`assets/moph-logo.png`) พร้อมจัดระยะห่างและขนาดองค์ประกอบในแถบ Header ของหน้า MMR2 ให้สมดุล
+- **ไฟล์ที่สร้าง/แก้ไข:** `assets/moph-logo.png`, `dashboard.html`, `index.html`, `DEVELOPMENT.md`
 
 ### `[Project v2.4.0 | MMR2 v2.8.0]` — 2026-12-14 (MMR2 Pastel Illustrated UI Redesign)
 - **สิ่งที่แก้ไข / เพิ่ม:**
