@@ -2013,7 +2013,7 @@
             margin: 0 !important;
             text-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
         }
-        .header h1 .mmr2-gold { color: #fde047; }
+        .header h1 .mmr2-gold { color: #fde047; white-space: nowrap; }
         .header p#subtitle {
             color: rgba(255, 255, 255, 0.94) !important;
             font-weight: 500 !important;
@@ -2445,6 +2445,399 @@
             filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
         }
 
+        /* === v2.9.0 Pastel Kawaii UI — Filter / Trend / Bar Charts / Insights (99% Mockup Match) === */
+        .filter-section {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #fffdf6 0%, #f8f7ff 70%, #eef4ff 100%) !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-radius: 22px !important;
+            padding: 18px 24px 20px !important;
+            box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08) !important;
+        }
+        .filter-section-title {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            color: #334155 !important;
+            margin-bottom: 12px !important;
+            position: relative;
+            z-index: 2;
+        }
+        .filter-buttons {
+            position: relative;
+            z-index: 2;
+            padding-right: 125px;
+            gap: 10px !important;
+        }
+        .filter-btn {
+            border-radius: 999px !important;
+            padding: 6px 12px 6px 14px !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            gap: 8px !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+        }
+        .filter-btn .filter-count {
+            border-radius: 999px !important;
+            padding: 2px 8px !important;
+            font-size: 11.5px !important;
+            font-weight: 800 !important;
+            min-width: 24px;
+            text-align: center;
+        }
+        .filter-btn.active[data-filter="all"] { background: #1e293b !important; border-color: #1e293b !important; color: #ffffff !important; }
+        .filter-btn.active[data-filter="all"] .filter-count { background: #475569 !important; color: #ffffff !important; }
+        .filter-btn[data-filter="100"] { background: #e0f2fe !important; border-color: #bae6fd !important; color: #0369a1 !important; }
+        .filter-btn[data-filter="100"] .filter-count { background: #38bdf8 !important; color: #ffffff !important; }
+        .filter-btn[data-filter="95-99"] { background: #dcfce7 !important; border-color: #86efac !important; color: #047857 !important; }
+        .filter-btn[data-filter="95-99"] .filter-count { background: #10b981 !important; color: #ffffff !important; }
+        .filter-btn[data-filter="90-94"] { background: #ecfccb !important; border-color: #bef264 !important; color: #3f6212 !important; }
+        .filter-btn[data-filter="90-94"] .filter-count { background: #84cc16 !important; color: #ffffff !important; }
+        .filter-btn[data-filter="85-89"] { background: #ffedd5 !important; border-color: #fdba74 !important; color: #c2410c !important; }
+        .filter-btn[data-filter="85-89"] .filter-count { background: #f97316 !important; color: #ffffff !important; }
+        .filter-btn[data-filter="<85"] { background: #ffe4e6 !important; border-color: #fda4af !important; color: #be123c !important; }
+        .filter-btn[data-filter="<85"] .filter-count { background: #ef4444 !important; color: #ffffff !important; }
+        .filter-btn.active:not([data-filter="all"]) .filter-count { background: rgba(255,255,255,0.28) !important; color: #ffffff !important; }
+        .filter-deco-right {
+            position: absolute;
+            right: 16px;
+            top: 8px;
+            width: 112px;
+            height: 82px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Section 2b: Trend Card */
+        .trend-card {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #fffdf9 0%, #f5f3ff 65%, #eef2ff 100%) !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-radius: 22px !important;
+            padding: 22px 24px 20px !important;
+            box-shadow: 0 10px 26px -10px rgba(79, 70, 229, 0.14) !important;
+        }
+        .trend-card-head {
+            position: relative;
+            z-index: 2;
+            padding-right: 165px;
+        }
+        .trend-deco-right {
+            position: absolute;
+            right: 18px;
+            top: 8px;
+            width: 158px;
+            height: 66px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .trend-canvas {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 16px 8px;
+            height: 310px !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            box-sizing: border-box;
+        }
+        .trend-delta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px !important;
+            padding: 5px 14px !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+        }
+        .trend-delta.down {
+            background: #ffe4e6 !important;
+            color: #9f1239 !important;
+            border: 1px solid #fecdd3 !important;
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.12);
+        }
+        .trend-delta.up {
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+            border: 1px solid #86efac !important;
+        }
+
+        /* Section 3 & 4: Full-Width Pastel Chart Cards */
+        .charts-container {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 22px !important;
+            margin-bottom: 22px !important;
+        }
+        .chart-card.chart-district-card,
+        .chart-card.chart-agency-card {
+            position: relative !important;
+            overflow: hidden !important;
+            border-radius: 22px !important;
+            border: 1.5px solid #e2e8f0 !important;
+            padding: 20px 24px 20px !important;
+            height: auto !important;
+            min-height: 440px !important;
+            box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.10) !important;
+        }
+        .chart-card.chart-district-card {
+            background: linear-gradient(135deg, #fff5eb 0%, #fefaf5 48%, #eef2ff 100%) !important;
+        }
+        .chart-card.chart-agency-card {
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 48%, #f3e8ff 100%) !important;
+        }
+        .chart-head-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            z-index: 3;
+            margin-bottom: 0;
+        }
+        .chart-pill-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid rgba(226, 232, 240, 0.95);
+            border-radius: 18px;
+            padding: 9px 18px 9px 11px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            margin-bottom: 14px;
+            max-width: 100%;
+        }
+        .chart-pill-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+        .chart-pill-header h3 {
+            border-left: none !important;
+            padding-left: 0 !important;
+            margin: 0 0 3px 0 !important;
+            font-size: 16px !important;
+            color: #1e293b !important;
+            font-weight: 800 !important;
+        }
+        .chart-pill-header .chart-ref-legend { margin: 0 !important; }
+        .chart-agency-head-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+        }
+        .chart-agency-head-left h3 {
+            border-left: none !important;
+            padding-left: 0 !important;
+            margin: 0 0 3px 0 !important;
+            font-size: 17px !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+        }
+        .chart-agency-head-left .chart-ref-legend { margin: 0 !important; }
+        .chart-center-sky {
+            width: 155px;
+            height: 62px;
+            pointer-events: none;
+            flex: none;
+            margin-bottom: 6px;
+        }
+        .chart-top-right-mascot {
+            width: 175px;
+            height: 82px;
+            pointer-events: none;
+            flex: none;
+            margin-bottom: -14px;
+            z-index: 4;
+        }
+        .chart-card.chart-district-card .canvas-container,
+        .chart-card.chart-agency-card .canvas-container {
+            background: #ffffff !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-radius: 18px !important;
+            padding: 18px 18px 12px !important;
+            box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.06) !important;
+            height: 350px !important;
+            flex: none !important;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box !important;
+        }
+        .chart-corner-bl, .chart-corner-br {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .chart-corner-bl { left: 10px; bottom: 6px; width: 64px; height: 34px; }
+        .chart-corner-br { right: 10px; bottom: 6px; width: 52px; height: 34px; }
+
+        /* Section 5: Side-by-Side Pastel Illustrated Insights Cards */
+        .insights-container {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 22px !important;
+            margin-bottom: 24px !important;
+        }
+        .insight-card {
+            position: relative !important;
+            overflow: hidden !important;
+            border-radius: 20px !important;
+            padding: 0 20px 26px !important;
+            min-height: 235px;
+        }
+        .insight-card.success {
+            background: #e7f9f1 !important;
+            border: 2px solid #5ac8a0 !important;
+            color: #064e3b !important;
+            box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.18) !important;
+        }
+        .insight-card.warning {
+            background: #fff1f2 !important;
+            border: 2px solid #f27474 !important;
+            color: #7f1d1d !important;
+            box-shadow: 0 10px 24px -8px rgba(239, 68, 68, 0.16) !important;
+        }
+        .insight-band {
+            position: relative;
+            margin: 0 -20px 18px;
+            padding: 13px 20px 18px;
+            text-align: center;
+            z-index: 2;
+        }
+        .insight-band.success { background: #88d8bc; }
+        .insight-band.warning { background: #fa8e8e; }
+        .insight-band-wave {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -9px;
+            width: 100%;
+            height: 10px;
+            display: block;
+            pointer-events: none;
+        }
+        .insight-band h3 {
+            margin: 0 !important;
+            padding: 0 !important;
+            border-bottom: none !important;
+            justify-content: center !important;
+            font-size: 18px !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+            text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff, 0 2px 4px rgba(0,0,0,0.08) !important;
+            gap: 8px !important;
+        }
+        .insight-card .pill-list {
+            position: relative;
+            z-index: 3;
+            justify-content: center;
+            gap: 9px;
+            padding: 2px 44px 20px;
+        }
+        .insight-card.success .pill-list {
+            min-height: 120px;
+            align-items: center;
+        }
+        .insight-card .pill {
+            border-radius: 999px !important;
+            padding: 6px 14px !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            cursor: pointer;
+        }
+        .insight-card .pill.success {
+            background: #ffffff !important;
+            color: #065f46 !important;
+            border: 1.5px solid #6ee7b7 !important;
+            box-shadow: 0 3px 0 rgba(16, 185, 129, 0.16) !important;
+        }
+        .insight-card .pill.warning {
+            background: #ffffff !important;
+            color: #7f1d1d !important;
+            border: 1.5px solid #fca5a5 !important;
+            box-shadow: 0 3px 0 rgba(244, 114, 114, 0.18) !important;
+        }
+        .insight-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 6px 12px;
+        }
+        .insight-empty-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .insight-mascot-bl {
+            position: absolute;
+            left: 2px;
+            bottom: -2px;
+            width: 64px;
+            height: 70px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .insight-mascot-br {
+            position: absolute;
+            right: 2px;
+            bottom: -2px;
+            width: 64px;
+            height: 70px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .insight-deco-corner {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .filter-section { padding: 14px 12px !important; border-radius: 18px !important; }
+            .filter-deco-right { display: none !important; }
+            .filter-buttons { padding-right: 0 !important; gap: 6px !important; }
+            .trend-card { padding: 14px 12px !important; border-radius: 18px !important; }
+            .trend-card-head { padding-right: 0 !important; }
+            .trend-deco-right { display: none !important; }
+            .trend-canvas { padding: 8px 6px 4px; height: 260px !important; }
+            .charts-container { grid-template-columns: 1fr !important; gap: 14px !important; }
+            .chart-card.chart-district-card,
+            .chart-card.chart-agency-card {
+                padding: 14px 12px !important;
+                border-radius: 18px !important;
+                min-height: 330px !important;
+            }
+            .chart-pill-header { padding: 8px 12px; gap: 8px; margin-bottom: 10px; }
+            .chart-pill-icon { width: 34px; height: 34px; }
+            .chart-pill-header h3, .chart-agency-head-left h3 { font-size: 14px !important; }
+            .chart-center-sky, .chart-top-right-mascot, .chart-corner-bl, .chart-corner-br { display: none !important; }
+            .chart-card.chart-district-card .canvas-container,
+            .chart-card.chart-agency-card .canvas-container {
+                padding: 10px 8px 6px !important;
+                height: 260px !important;
+            }
+            .insights-container { grid-template-columns: 1fr !important; gap: 14px !important; }
+            .insight-card { padding: 0 14px 18px !important; min-height: 185px; }
+            .insight-band { margin: 0 -14px 14px; padding: 11px 12px 15px; }
+            .insight-band h3 { font-size: 15px !important; }
+            .insight-card .pill-list { padding: 0 6px 8px; min-height: 85px; }
+            .insight-mascot-bl, .insight-mascot-br { width: 46px; height: 50px; opacity: 0.9; }
+        }
+
     </style></head>
 <body>
 
@@ -2458,7 +2851,7 @@
             <div>
                 <h1>แดชบอร์ดความครอบคลุมวัคซีน <span class="mmr2-gold">MMR2</span></h1>
                 <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-                <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.8.1 · อัพเดท 14 ธ.ค. 2569</div>
+                <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.9.0 · อัพเดท 15 ธ.ค. 2569</div>
             </div>
         </div>
         <div class="header-right-stack">
@@ -2646,7 +3039,24 @@
     </div>
 
     <div class="filter-section">
-        <span class="filter-section-title">📈 กรองตามระดับผลงานร้อยละ</span>
+        <svg class="filter-deco-right" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+            <path d="M18 36l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L18 36z" fill="#fde047" stroke="#eab308" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M40 26h22c3 0 5-2 5-4.5s-2-4.5-5-4.5c-.4-2.8-2.8-5-6-5-2.8 0-5.2 1.8-6 4.2-2.8 0-5.2 2-5.2 4.8 0 2.8 2.2 5 5.2 5z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+            <rect x="68" y="24" width="38" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+            <rect x="59" y="38" width="12" height="30" rx="3" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+            <rect x="103" y="38" width="12" height="30" rx="3" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+            <rect x="79" y="13" width="16" height="13" rx="4" fill="#fef2f2" stroke="#64748b" stroke-width="1.8"/>
+            <path d="M87 16v7M83.5 19.5h7" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="81" y="51" width="12" height="17" rx="3" fill="#bae6fd" stroke="#64748b" stroke-width="1.5"/>
+            <circle cx="80" cy="36" r="1.7" fill="#334155"/><circle cx="94" cy="36" r="1.7" fill="#334155"/>
+            <path d="M84 39c1.8 1.8 4.2 1.8 6 0" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="filter-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/><path d="M7 16l4-5 3 3 4-6" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            กรองตามระดับผลงานร้อยละ
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z" fill="#fde047" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#fb7185" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
         <div class="filter-buttons" id="filterButtonGroup">
             <button class="filter-btn active" data-filter="all">ทั้งหมด <span class="filter-count" id="count-all">0</span></button>
             <button class="filter-btn" data-filter="100">100% (สูงสุด) <span class="filter-count" id="count-100">0</span></button>
@@ -2659,8 +3069,31 @@
 
     <div class="trend-container">
         <div class="trend-card">
-            <h3>📈 แนวโน้มความครอบคลุม MMR2 รายปีงบประมาณ</h3>
-            <p class="trend-sub" id="trendSub">กำลังโหลด...</p>
+            <svg class="trend-deco-right" viewBox="0 0 164 68" fill="none" aria-hidden="true">
+                <g transform="rotate(-32 28 36)">
+                    <rect x="20" y="18" width="12" height="28" rx="3" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M26 8v10M22 8h8M26 46v10" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <path d="M62 18l16 6v14c0 10-7 17-16 20-9-3-16-10-16-20V24l16-6z" fill="#bae6fd" stroke="#64748b" stroke-width="1.8"/>
+                <circle cx="57" cy="34" r="1.7" fill="#334155"/><circle cx="67" cy="34" r="1.7" fill="#334155"/>
+                <path d="M59 38c2 1.8 4 1.8 6 0" stroke="#334155" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M84 42c-3-3.5-8.5-1.2-8.5 3.3 0 4.5 8.5 9.2 8.5 9.2s8.5-4.7 8.5-9.2c0-4.5-5.5-6.8-8.5-3.3z" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/>
+                <circle cx="118" cy="20" r="6" fill="#d97706"/><circle cx="144" cy="20" r="6" fill="#d97706"/>
+                <circle cx="131" cy="30" r="15" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
+                <ellipse cx="131" cy="34" rx="7" ry="5" fill="#fef3c7"/>
+                <circle cx="125" cy="28" r="1.8" fill="#1e293b"/><circle cx="137" cy="28" r="1.8" fill="#1e293b"/>
+                <ellipse cx="131" cy="32.5" rx="2.5" ry="1.8" fill="#78350f"/>
+                <rect x="118" y="44" width="26" height="22" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+                <path d="M124 44c0 7 14 7 14 0" stroke="#3b82f6" stroke-width="2" fill="none"/>
+            </svg>
+            <div class="trend-card-head">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/><path d="M7 16l4-5 3 3 4-6" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    แนวโน้มความครอบคลุม MMR2 รายปีงบประมาณ
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#fde047" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>
+                </h3>
+                <p class="trend-sub" id="trendSub">กำลังโหลด...</p>
+            </div>
             <div class="trend-canvas">
                 <canvas id="trendChart"></canvas>
             </div>
@@ -2689,21 +3122,105 @@
     </div>
 
     <div class="charts-container">
-        <div class="chart-card">
-            <h3 id="mainChartTitle">📊 กราฟแท่งผลงานรายอำเภอ</h3>
-            <div class="chart-ref-legend">
-                <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
-                <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+        <div class="chart-card chart-district-card">
+            <div class="chart-head-row">
+                <div class="chart-pill-header">
+                    <span class="chart-pill-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="4" y="13" width="3.5" height="7" rx="1.2" fill="#f87171"/>
+                            <rect x="10" y="9" width="3.5" height="11" rx="1.2" fill="#fb923c"/>
+                            <rect x="16" y="5" width="3.5" height="15" rx="1.2" fill="#34d399"/>
+                            <path d="M4 9l6-4 5 2 4-4" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 id="mainChartTitle">📊 กราฟแท่งผลงานรายอำเภอ</h3>
+                        <div class="chart-ref-legend">
+                            <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
+                            <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+                        </div>
+                    </div>
+                    <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <path d="M14 3l2.6 5.6 6.1.9-4.4 4.3 1 6.1L14 17l-5.3 2.9 1-6.1-4.4-4.3 6.1-.9L14 3z" fill="#fde047" stroke="#eab308" stroke-width="1.4" stroke-linejoin="round"/>
+                        <circle cx="11.8" cy="12" r="1.1" fill="#78350f"/><circle cx="16.2" cy="12" r="1.1" fill="#78350f"/>
+                    </svg>
+                </div>
+                <svg class="chart-top-right-mascot" viewBox="0 0 185 88" fill="none" aria-hidden="true">
+                    <path d="M14 54h24c3.5 0 6-2.5 6-5.5s-2.5-5.5-6-5.5c-.5-3.2-3.2-5.5-7-5.5-3.2 0-6 2-6.8 4.8-3.2 0-5.8 2.4-5.8 5.7 0 3.3 2.4 6 5.6 6z" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+                    <rect x="64" y="24" width="44" height="48" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="54" y="40" width="14" height="32" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="104" y="40" width="14" height="32" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="76" y="13" width="20" height="14" rx="4" fill="#fef2f2" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M86 16v8M82 20h8" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="78" y="54" width="16" height="18" rx="4" fill="#bae6fd" stroke="#64748b" stroke-width="1.6"/>
+                    <circle cx="78" cy="38" r="1.9" fill="#334155"/><circle cx="94" cy="38" r="1.9" fill="#334155"/>
+                    <path d="M83 41c2 2 4 2 6 0" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+                    <ellipse cx="140" cy="22" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.6"/>
+                    <ellipse cx="154" cy="22" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.6"/>
+                    <circle cx="147" cy="40" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="137" y="21" width="20" height="8" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+                    <path d="M147 23v4M145 25h4" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="142" cy="40" r="1.7" fill="#334155"/><circle cx="152" cy="40" r="1.7" fill="#334155"/>
+                    <ellipse cx="139" cy="43" rx="2.5" ry="1.4" fill="#fda4af"/><ellipse cx="155" cy="43" rx="2.5" ry="1.4" fill="#fda4af"/>
+                    <rect x="135" y="53" width="24" height="22" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M140 53c0 7 14 7 14 0" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+                </svg>
             </div>
             <div class="canvas-container">
                 <canvas id="districtChart"></canvas>
             </div>
+            <svg class="chart-corner-bl" viewBox="0 0 64 34" fill="none" aria-hidden="true">
+                <path d="M18 6l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L18 6z" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
+                <path d="M40 16l1.7 3.5 3.8.5-2.7 2.7.6 3.8-3.4-1.8-3.4 1.8.6-3.8-2.7-2.7 3.8-.5L40 16z" fill="#fde047" stroke="#eab308" stroke-width="1"/>
+            </svg>
+            <svg class="chart-corner-br" viewBox="0 0 54 34" fill="none" aria-hidden="true">
+                <path d="M22 14c-2.5-3-7-1-7 2.8 0 3.8 7 7.6 7 7.6s7-3.8 7-7.6c0-3.8-4.5-5.8-7-2.8z" fill="#fda4af" stroke="#f43f5e" stroke-width="1.2"/>
+                <path d="M40 6c-2-2.4-5.5-.8-5.5 2.2 0 3 5.5 6 5.5 6s5.5-3 5.5-6c0-3-3.5-4.6-5.5-2.2z" fill="#fb7185" stroke="#e11d48" stroke-width="1.1"/>
+            </svg>
         </div>
-        <div class="chart-card">
-            <h3>🏢 กราฟแท่งเปรียบเทียบสังกัด</h3>
-            <div class="chart-ref-legend">
-                <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
-                <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+
+        <div class="chart-card chart-agency-card">
+            <div class="chart-head-row">
+                <div class="chart-agency-head-left">
+                    <svg width="42" height="42" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+                        <rect x="10" y="14" width="26" height="24" rx="5" fill="#fff1f2" stroke="#64748b" stroke-width="1.8"/>
+                        <rect x="17" y="7" width="12" height="8" rx="3" fill="#ffe4e6" stroke="#64748b" stroke-width="1.6"/>
+                        <path d="M23 9v4M21 11h4" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="19" y="28" width="8" height="10" rx="2" fill="#fed7aa" stroke="#64748b" stroke-width="1.4"/>
+                        <path d="M38 9c-1.8-2.2-5-.8-5 2 0 2.8 5 5.6 5 5.6s5-2.8 5-5.6c0-2.8-3.2-4.2-5-2z" fill="#fb7185"/>
+                    </svg>
+                    <div>
+                        <h3>🏢 กราฟแท่งเปรียบเทียบสังกัด</h3>
+                        <div class="chart-ref-legend">
+                            <span class="chart-ref-item"><span class="chart-ref-dash"></span> เป้าหมาย HDC 90%</span>
+                            <span class="chart-ref-item"><span class="chart-ref-dash green"></span> กำจัดโรคหัด 95%</span>
+                        </div>
+                    </div>
+                </div>
+                <svg class="chart-center-sky" viewBox="0 0 160 64" fill="none" aria-hidden="true">
+                    <path d="M40 8l3.5 7.4 8.2 1.2-5.9 5.8 1.4 8.2-7.2-3.8-7.2 3.8 1.4-8.2-5.9-5.8 8.2-1.2L40 8z" fill="#fde047" stroke="#eab308" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="37" cy="20" r="1.4" fill="#78350f"/><circle cx="43" cy="20" r="1.4" fill="#78350f"/>
+                    <path d="M98 52h32c4.5 0 8-3.2 8-7.2s-3.5-7.2-8-7.2c-.6-4.2-4.2-7.4-9-7.4-4.2 0-7.8 2.6-8.8 6.4-4.2 0-7.8 3.2-7.8 7.6 0 4.4 3.4 7.8 7.6 7.8z" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.6"/>
+                    <circle cx="109" cy="43" r="1.3" fill="#475569"/><circle cx="118" cy="43" r="1.3" fill="#475569"/>
+                </svg>
+                <svg class="chart-top-right-mascot" viewBox="0 0 190 88" fill="none" aria-hidden="true">
+                    <ellipse cx="44" cy="22" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.6"/>
+                    <ellipse cx="58" cy="22" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.6"/>
+                    <circle cx="51" cy="40" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="41" y="21" width="20" height="8" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+                    <path d="M51 23v4M49 25h4" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="46" cy="40" r="1.7" fill="#334155"/><circle cx="56" cy="40" r="1.7" fill="#334155"/>
+                    <rect x="24" y="48" width="16" height="22" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+                    <rect x="39" y="53" width="24" height="22" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="92" y="24" width="44" height="48" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="82" y="40" width="14" height="32" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="132" y="40" width="14" height="32" rx="4" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="104" y="13" width="20" height="14" rx="4" fill="#fef2f2" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M114 16v8M110 20h8" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="106" y="54" width="16" height="18" rx="4" fill="#bae6fd" stroke="#64748b" stroke-width="1.6"/>
+                    <circle cx="106" cy="38" r="1.9" fill="#334155"/><circle cx="122" cy="38" r="1.9" fill="#334155"/>
+                    <path d="M158 20c-2.5-3-7.5-1-7.5 3 0 4 7.5 8 7.5 8s7.5-4 7.5-8c0-4-5-6-7.5-3z" fill="#fb7185"/>
+                </svg>
             </div>
             <div class="canvas-container">
                 <canvas id="agencyChart"></canvas>
@@ -2713,12 +3230,55 @@
 
     <div class="insights-container">
         <div class="insight-card success">
-            <h3 id="insightTitle100">🌟 รายชื่ออำเภอที่ได้ 100%</h3>
+            <div class="insight-band success">
+                <h3 id="insightTitle100">🌟 รายชื่ออำเภอที่ได้ 100%</h3>
+                <svg class="insight-band-wave" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 0h240v4c-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0V0z" fill="#88d8bc"/>
+                </svg>
+            </div>
+            <svg class="insight-deco-corner" viewBox="0 0 400 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <ellipse cx="18" cy="24" rx="7" ry="4" transform="rotate(-35 18 24)" fill="#86efac" stroke="#16a34a" stroke-width="1"/>
+                <ellipse cx="380" cy="40" rx="6" ry="3.5" transform="rotate(25 380 40)" fill="#fde047" stroke="#eab308" stroke-width="1"/>
+                <path d="M368 188l2 4 4.5.6-3.2 3.2.8 4.4-4.1-2.2-4.1 2.2.8-4.4-3.2-3.2 4.5-.6 2-4z" fill="#fde047" stroke="#eab308" stroke-width="1"/>
+            </svg>
             <div class="pill-list" id="districts100List"></div>
+            <svg class="insight-mascot-bl" viewBox="0 0 80 86" fill="none" aria-hidden="true">
+                <ellipse cx="32" cy="18" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.7"/>
+                <ellipse cx="46" cy="18" rx="5" ry="13" fill="#fff1f2" stroke="#64748b" stroke-width="1.7"/>
+                <circle cx="39" cy="36" r="14" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                <rect x="29" y="17" width="20" height="8" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+                <path d="M39 19v4M37 21h4" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="34" cy="36" r="1.7" fill="#334155"/><circle cx="44" cy="36" r="1.7" fill="#334155"/>
+                <ellipse cx="31" cy="39" rx="2.5" ry="1.4" fill="#fda4af"/><ellipse cx="47" cy="39" rx="2.5" ry="1.4" fill="#fda4af"/>
+                <rect x="27" y="49" width="24" height="30" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                <path d="M32 49c0 8 14 8 14 0" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+                <path d="M62 46c-2-2.4-6-.8-6 2.2 0 3 6 6.2 6 6.2s6-3.2 6-6.2c0-3-4-4.6-6-2.2z" fill="#fb7185"/>
+            </svg>
         </div>
         <div class="insight-card warning">
-            <h3 id="insightTitleUnder90">⚠️ รายชื่ออำเภอที่ได้น้อยกว่า 90%</h3>
+            <div class="insight-band warning">
+                <h3 id="insightTitleUnder90">⚠️ รายชื่ออำเภอที่ได้น้อยกว่า 90%</h3>
+                <svg class="insight-band-wave" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 0h240v4c-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0-10 7-20 7-30 0V0z" fill="#fa8e8e"/>
+                </svg>
+            </div>
+            <svg class="insight-deco-corner" viewBox="0 0 400 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M20 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#fde047"/>
+                <path d="M376 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#fde047"/>
+                <path d="M22 184l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5z" fill="#fde047"/>
+            </svg>
             <div class="pill-list" id="districtsUnder90List"></div>
+            <svg class="insight-mascot-br" viewBox="0 0 80 86" fill="none" aria-hidden="true">
+                <circle cx="28" cy="22" r="6" fill="#d97706"/><circle cx="54" cy="22" r="6" fill="#d97706"/>
+                <circle cx="41" cy="33" r="15" fill="#d97706" stroke="#78350f" stroke-width="1.7"/>
+                <ellipse cx="41" cy="37" rx="7" ry="5" fill="#fef3c7"/>
+                <circle cx="35" cy="31" r="1.8" fill="#1e293b"/><circle cx="47" cy="31" r="1.8" fill="#1e293b"/>
+                <ellipse cx="41" cy="35.5" rx="2.6" ry="1.8" fill="#78350f"/>
+                <rect x="28" y="48" width="26" height="30" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+                <path d="M34 48c0 8 14 8 14 0" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+                <rect x="18" y="54" width="14" height="19" rx="3" fill="#bae6fd" stroke="#475569" stroke-width="1.4"/>
+                <path d="M18 42c-2-2.4-6-.8-6 2.2 0 3 6 6.2 6 6.2s6-3.2 6-6.2c0-3-4-4.6-6-2.2z" fill="#fb7185"/>
+            </svg>
         </div>
     </div>
 
@@ -3986,8 +4546,12 @@
     function renderInsightsLists(filteredData) {
         let isAllDistricts = (selectedDistrict === "ทั้งหมด");
         
-        document.getElementById('insightTitle100').innerHTML = isAllDistricts ? '🌟 รายชื่ออำเภอที่ได้ 100%' : '🌟 รายชื่อหน่วยบริการที่ได้ 100%';
-        document.getElementById('insightTitleUnder90').innerHTML = isAllDistricts ? '⚠️ รายชื่ออำเภอที่ได้น้อยกว่า 90%' : '⚠️ รายชื่อหน่วยบริการที่ได้น้อยกว่า 90%';
+        const starIconSvg = '<svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 2l3.1 6.6 7.3 1.1-5.3 5.1 1.2 7.2L14 18.6 7.7 22l1.2-7.2-5.3-5.1 7.3-1.1L14 2z" fill="#fde047" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/><circle cx="11.6" cy="13" r="1.1" fill="#78350f"/><circle cx="16.4" cy="13" r="1.1" fill="#78350f"/></svg>';
+        const warnIconSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z" fill="#fde047" stroke="#78350f" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v5" stroke="#78350f" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#78350f"/></svg>';
+        const sparkleMiniSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#fde047" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>';
+
+        document.getElementById('insightTitle100').innerHTML = `${starIconSvg} <span>${isAllDistricts ? 'รายชื่ออำเภอที่ได้ 100%' : 'รายชื่อหน่วยบริการที่ได้ 100%'}</span> ${sparkleMiniSvg}`;
+        document.getElementById('insightTitleUnder90').innerHTML = `${warnIconSvg} <span>${isAllDistricts ? 'รายชื่ออำเภอที่ได้น้อยกว่า 90%' : 'รายชื่อหน่วยบริการที่ได้น้อยกว่า 90%'}</span> ${sparkleMiniSvg}`;
 
         const mapObj = {};
         
@@ -4028,7 +4592,17 @@
                 `<span class="pill success" data-clickable="1" data-kind="${pillMode}" data-name="${escAttr(d)}" title="${isAllDistricts ? 'คลิกเพื่อกรองอำเภอ ' + escAttr(d) : 'คลิกดูข้อมูลรายไตรมาส Q1–Q4'}">${d}</span>`
             ).join('');
         } else {
-            el100.innerHTML = '<span class="no-data">- ไม่มีข้อมูล -</span>';
+            el100.innerHTML = `<div class="insight-empty-state">
+                <svg width="78" height="58" viewBox="0 0 88 64" fill="none" aria-hidden="true">
+                    <path d="M52 10l4 8.5 9.2 1.4-6.7 6.5 1.6 9.1-8.1-4.3-8.1 4.3 1.6-9.1-6.7-6.5 9.2-1.4L52 10z" fill="#fde047" opacity="0.22"/>
+                    <path d="M22 48h40c5.5 0 10-4.2 10-9.5S67.5 29 62 29c-.8-5.6-5.6-9.8-11.8-9.8-5.4 0-10.1 3.4-11.4 8.4-5.4 0-9.8 4.2-9.8 9.9 0 5.8 4.4 10.5 9.8 10.5H22z" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/>
+                    <path d="M35 37c1.8 1.6 3.8 1.6 5.6 0M47 37c1.8 1.6 3.8 1.6 5.6 0" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M43 42c1.2 1 2.8 1 4 0" stroke="#475569" stroke-width="1.4" stroke-linecap="round"/>
+                    <text x="58" y="18" fill="#64748b" font-size="10" font-weight="800" font-family="Prompt, sans-serif">Z</text>
+                    <text x="66" y="13" fill="#94a3b8" font-size="8" font-weight="800" font-family="Prompt, sans-serif">Z</text>
+                </svg>
+                <span class="insight-empty-text">- ไม่มีข้อมูล -</span>
+            </div>`;
         }
 
         if (listUnder90.length > 0) {
@@ -4115,7 +4689,9 @@
 
         const first = series[0], last = series[series.length - 1];
         const diff = last.pct - first.pct;
-        deltaEl.textContent = (diff > 0 ? '+' : '') + diff.toFixed(2) + ' จุด จากปี ' + first.year + ' → ' + last.year;
+        const trendZigIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8l6 6 4-4 7 7M15 17h5v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const trendUpIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 16l6-6 4 4 7-7M15 7h5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        deltaEl.innerHTML = `${diff > 0.005 ? trendUpIcon : trendZigIcon} <span>${(diff > 0 ? '+' : '') + diff.toFixed(2)} จุด จากปี ${first.year} → ${last.year}</span>`;
         deltaEl.className = 'trend-delta ' + (diff > 0.005 ? 'up' : (diff < -0.005 ? 'down' : 'flat'));
 
         const labels = series.map(s => 'พ.ศ. ' + s.year);
@@ -4123,28 +4699,84 @@
         const yMin = Math.max(0, Math.floor(Math.min(90, Math.min.apply(null, pcts)) - 5));
         const yMax = Math.min(115, Math.ceil(Math.max(95, Math.max.apply(null, pcts)) + 5));
 
-        trendChartInst = new Chart(canvas.getContext('2d'), {
+        const tCtx = canvas.getContext('2d');
+        const areaGrad = tCtx.createLinearGradient(0, 0, 0, 290);
+        areaGrad.addColorStop(0, 'rgba(99, 102, 241, 0.24)');
+        areaGrad.addColorStop(1, 'rgba(199, 210, 254, 0.03)');
+
+        const trendExtrasPlugin = {
+            id: 'trendExtras',
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea || !scales.y) return;
+                ctx.save();
+                [
+                    { val: 95, color: '#059669', txt: 'กำจัดโรคหัด 95%' },
+                    { val: 90, color: '#d97706', txt: 'เป้าหมาย 90%' }
+                ].forEach(line => {
+                    if (line.val < scales.y.min || line.val > scales.y.max) return;
+                    const y = scales.y.getPixelForValue(line.val);
+                    ctx.font = "700 11px 'Prompt', sans-serif";
+                    ctx.fillStyle = line.color;
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'bottom';
+                    ctx.fillText(line.txt, chartArea.right - 4, y - 3);
+                });
+                const meta = chart.getDatasetMeta(0);
+                if (meta && meta.data && meta.data.length > 0 && chart.width >= 420) {
+                    const p0 = meta.data[0];
+                    const sx = p0.x + 38;
+                    const sy = p0.y - 12;
+                    ctx.translate(sx, sy);
+                    ctx.fillStyle = '#fde047';
+                    ctx.strokeStyle = '#ca8a04';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    for (let i = 0; i < 10; i++) {
+                        const r = i % 2 === 0 ? 11 : 5;
+                        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+                        const px = Math.cos(a) * r;
+                        const py = Math.sin(a) * r;
+                        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#78350f';
+                    ctx.beginPath(); ctx.arc(-2.5, -1, 1.1, 0, Math.PI * 2); ctx.arc(2.5, -1, 1.1, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+        };
+
+        trendChartInst = new Chart(tCtx, {
             type: 'line',
+            plugins: [trendExtrasPlugin],
             data: {
                 labels: labels,
                 datasets: [
                     {
                         label: 'ร้อยละความครอบคลุม',
                         data: pcts.map(p => p.toFixed(2)),
-                        borderColor: PAGE_THEME.line,
-                        backgroundColor: PAGE_THEME.fill,
+                        borderColor: '#4338ca',
+                        backgroundColor: areaGrad,
                         pointBackgroundColor: pcts.map(p => getBarColor(p)),
                         pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 6,
-                        pointHoverRadius: 8,
+                        pointBorderWidth: 2.5,
+                        pointRadius: 6.5,
+                        pointHoverRadius: 8.5,
                         borderWidth: 3,
                         fill: true,
-                        tension: 0.25,
+                        tension: 0.34,
                         datalabels: {
-                            anchor: 'end', align: 'top', offset: 6,
+                            anchor: 'end',
+                            align: 'top',
+                            offset: 6,
                             formatter: v => Number(v).toFixed(2) + '%',
-                            font: { weight: 'bold', size: 12 },
+                            backgroundColor: 'rgba(255, 255, 255, 0.86)',
+                            borderRadius: 4,
+                            padding: { top: 1, bottom: 1, left: 4, right: 4 },
+                            font: ctx => ({ weight: '800', size: ctx.chart.width < 420 ? 10.5 : 12 }),
                             color: '#1e293b'
                         }
                     },
@@ -4173,7 +4805,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                layout: { padding: { top: 20 } },
+                layout: { padding: { top: 26, right: 12, left: 6 } },
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { display: true, position: 'bottom', labels: { boxWidth: 14, boxHeight: 4, font: { size: 12 } } },
@@ -4191,7 +4823,7 @@
                 },
                 scales: {
                     y: { min: yMin, max: yMax, ticks: { callback: v => v + '%' } },
-                    x: { grid: { display: false } }
+                    x: { offset: true, grid: { display: false } }
                 }
             }
         });
@@ -4199,17 +4831,16 @@
 
     const barTargetLinesPlugin = {
         id: 'barTargetLines',
-        afterDatasetsDraw(chart) {
+        beforeDatasetsDraw(chart) {
             const yScale = chart.scales && chart.scales.y;
             const area = chart.chartArea;
             if (!yScale || !area) return;
             const ctx = chart.ctx;
-            const targets = [
-                { val: 90, color: '#d97706', label: '90%' },
-                { val: 95, color: '#059669', label: '95%' }
-            ];
             ctx.save();
-            targets.forEach(t => {
+            [
+                { val: 90, color: '#d97706' },
+                { val: 95, color: '#059669' }
+            ].forEach(t => {
                 if (t.val < yScale.min || t.val > yScale.max) return;
                 const y = yScale.getPixelForValue(t.val);
                 ctx.beginPath();
@@ -4219,13 +4850,29 @@
                 ctx.moveTo(area.left, y);
                 ctx.lineTo(area.right, y);
                 ctx.stroke();
-
-                ctx.setLineDash([]);
+            });
+            ctx.restore();
+        },
+        afterDatasetsDraw(chart) {
+            const yScale = chart.scales && chart.scales.y;
+            const area = chart.chartArea;
+            if (!yScale || !area) return;
+            const ctx = chart.ctx;
+            ctx.save();
+            [
+                { val: 90, color: '#d97706', label: '90%' },
+                { val: 95, color: '#059669', label: '95%' }
+            ].forEach(t => {
+                if (t.val < yScale.min || t.val > yScale.max) return;
+                const y = yScale.getPixelForValue(t.val);
                 ctx.font = "700 10px 'Prompt', sans-serif";
-                ctx.fillStyle = t.color;
                 ctx.textAlign = 'right';
                 ctx.textBaseline = t.val === 95 ? 'bottom' : 'top';
-                ctx.fillText(t.label, area.right - 2, t.val === 95 ? y - 2 : y + 2);
+                const ty = t.val === 95 ? y - 2 : y + 2;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+                ctx.fillRect(area.right - 26, t.val === 95 ? ty - 11 : ty - 1, 25, 12);
+                ctx.fillStyle = t.color;
+                ctx.fillText(t.label, area.right - 2, ty);
             });
             ctx.restore();
         }
@@ -4244,6 +4891,132 @@
             }
         };
     }
+
+    const districtBarGlossPlugin = {
+        id: 'districtBarGloss',
+        afterDatasetsDraw(chart) {
+            const { ctx, chartArea, scales } = chart;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data) return;
+            ctx.save();
+            meta.data.forEach(bar => {
+                const { x, y, width, base } = bar;
+                const h = base - y;
+                if (h < 18 || width < 10) return;
+                const left = x - width / 2;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+                ctx.lineWidth = Math.min(2.6, width * 0.12);
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(left + width * 0.24, y + 6);
+                ctx.lineTo(left + width * 0.24, y + Math.min(h - 10, 26));
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(left + width * 0.24, y + h - 9, 1.3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+                ctx.fill();
+            });
+            // Cute leaf + smiling star sticker on #1 bar bottom-left (desktop)
+            if (meta.data.length > 0 && chart.width >= 480) {
+                const b0 = meta.data[0];
+                const gx = b0.x + 12;
+                const gy = b0.base - 24;
+                ctx.save();
+                ctx.translate(gx, gy);
+                // Green leaves
+                ctx.fillStyle = '#86efac';
+                ctx.strokeStyle = '#15803d';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.ellipse(-10, -4, 7, 3.5, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(-12, 5, 6, 3, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                // Star
+                ctx.fillStyle = '#fde047';
+                ctx.strokeStyle = '#ca8a04';
+                ctx.beginPath();
+                for (let i = 0; i < 10; i++) {
+                    const r = i % 2 === 0 ? 12 : 5.5;
+                    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+                    const px = Math.cos(a) * r;
+                    const py = Math.sin(a) * r;
+                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#78350f';
+                ctx.beginPath(); ctx.arc(-3, -1, 1.2, 0, Math.PI * 2); ctx.arc(3, -1, 1.2, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+            ctx.restore();
+        }
+    };
+
+    const agencyBarGlossPlugin = {
+        id: 'agencyBarGloss',
+        afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data) return;
+            const vals = chart.data.datasets[0].data || [];
+            const colors = chart.data.datasets[0].backgroundColor || [];
+            ctx.save();
+            meta.data.forEach((bar, idx) => {
+                const { x, y, width, base } = bar;
+                const h = base - y;
+                const left = x - width / 2;
+                const right = x + width / 2;
+                // Soft L-highlight inside wide glossy bar
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.lineWidth = 3.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(left + 14, y + Math.min(34, h * 0.25));
+                ctx.lineTo(left + 14, y + 14);
+                ctx.lineTo(left + Math.min(54, width * 0.25), y + 14);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(right - Math.min(46, width * 0.22), base - 12);
+                ctx.lineTo(right - 12, base - 12);
+                ctx.lineTo(right - 12, base - Math.min(36, h * 0.22));
+                ctx.stroke();
+
+                // Cute rounded pill badge above bar (e.g. 85, 80) + sparkles
+                const num = Math.round(Number(vals[idx] || 0));
+                const badgeColor = Array.isArray(colors) ? colors[idx] : '#ef4444';
+                const bw = 48, bh = 24;
+                const bx = x - bw / 2;
+                const by = Math.max(6, y - bh - 10);
+                ctx.fillStyle = badgeColor;
+                ctx.beginPath();
+                ctx.roundRect(bx, by, bw, bh, 12);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = "800 13px 'Prompt', sans-serif";
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(num), x, by + bh / 2 + 0.5);
+
+                // Sparkle dots flanking the badge (guard right edge so it never overlaps 95%/90% label)
+                ctx.fillStyle = '#fbbf24';
+                const spGap = chart.width < 420 ? 5 : 9;
+                const spSize = chart.width < 420 ? 4 : 5.5;
+                const sparkles = [[bx - spGap, by + 14, spSize - 0.5]];
+                if (bx + bw + spGap + spSize < chart.chartArea.right - 30) {
+                    sparkles.push([bx + bw + spGap, by + 6, spSize]);
+                }
+                sparkles.forEach(([sx, sy, sr]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy - sr); ctx.lineTo(sx + sr * 0.35, sy - sr * 0.35);
+                    ctx.lineTo(sx + sr, sy); ctx.lineTo(sx + sr * 0.35, sy + sr * 0.35);
+                    ctx.lineTo(sx, sy + sr); ctx.lineTo(sx - sr * 0.35, sy + sr * 0.35);
+                    ctx.lineTo(sx - sr, sy); ctx.lineTo(sx - sr * 0.35, sy - sr * 0.35);
+                    ctx.closePath(); ctx.fill();
+                });
+            });
+            ctx.restore();
+        }
+    };
 
     function renderCharts(filteredData) {
         let isAllDistricts = (selectedDistrict === "ทั้งหมด");
@@ -4276,14 +5049,18 @@
         const ctxDist = document.getElementById('districtChart').getContext('2d');
         districtChartInst = new Chart(ctxDist, {
             type: 'bar',
-            plugins: [barTargetLinesPlugin],
+            plugins: [barTargetLinesPlugin, districtBarGlossPlugin],
             data: {
                 labels: mainLabels,
                 datasets: [{
                     label: 'ร้อยละความครอบคลุม',
                     data: mainData,
                     backgroundColor: mainColors,
-                    borderRadius: 4
+                    borderColor: mainColors,
+                    borderWidth: 1.5,
+                    borderRadius: 12,
+                    borderSkipped: false,
+                    maxBarThickness: 36
                 }]
             },
             options: {
@@ -4291,17 +5068,29 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: buildBarTooltipCallbacks(mainArr) },
+                    tooltip: {
+                        backgroundColor: '#3b222a',
+                        titleColor: '#ffffff',
+                        bodyColor: '#f8fafc',
+                        cornerRadius: 10,
+                        padding: 10,
+                        callbacks: buildBarTooltipCallbacks(mainArr)
+                    },
                     datalabels: {
                         anchor: 'end',
                         align: 'end',
+                        offset: 2,
                         formatter: Math.round,
-                        font: { weight: 'bold', size: 10 }
+                        color: '#334155',
+                        backgroundColor: 'rgba(255, 255, 255, 0.88)',
+                        borderRadius: 3,
+                        padding: { top: 0, bottom: 0, left: 2, right: 2 },
+                        font: ctx => ({ weight: '800', size: ctx.chart.width < 480 ? 8.5 : 11.5 })
                     }
                 },
                 scales: {
-                    y: { beginAtZero: true, max: 118, ticks: { callback: function(val) { return val + '%' } } },
-                    x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } }
+                    y: { beginAtZero: true, max: 118, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { weight: '600' }, callback: function(val) { return val + '%' } } },
+                    x: { grid: { display: false }, ticks: { color: '#334155', font: { weight: '700', size: 11 }, autoSkip: false, maxRotation: 42, minRotation: 42 } }
                 }
             }
         });
@@ -4331,14 +5120,20 @@
         const ctxAg = document.getElementById('agencyChart').getContext('2d');
         agencyChartInst = new Chart(ctxAg, {
             type: 'bar',
-            plugins: [barTargetLinesPlugin],
+            plugins: [barTargetLinesPlugin, agencyBarGlossPlugin],
             data: {
                 labels: agLabels,
                 datasets: [{
                     label: 'ร้อยละความครอบคลุม',
                     data: agData,
                     backgroundColor: agColors,
-                    borderRadius: 4
+                    borderColor: agColors,
+                    borderWidth: 2,
+                    borderRadius: 14,
+                    borderSkipped: false,
+                    barPercentage: 0.56,
+                    categoryPercentage: 0.76,
+                    maxBarThickness: 280
                 }]
             },
             options: {
@@ -4346,16 +5141,19 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: buildBarTooltipCallbacks(agArr) },
-                    datalabels: {
-                        anchor: 'end',
-                        align: 'end',
-                        formatter: Math.round,
-                        font: { weight: 'bold', size: 12 }
-                    }
+                    tooltip: {
+                        backgroundColor: '#3b222a',
+                        titleColor: '#ffffff',
+                        bodyColor: '#f8fafc',
+                        cornerRadius: 10,
+                        padding: 10,
+                        callbacks: buildBarTooltipCallbacks(agArr)
+                    },
+                    datalabels: { display: false }
                 },
                 scales: {
-                    y: { beginAtZero: true, max: 118, ticks: { callback: function(val) { return val + '%' } } }
+                    y: { beginAtZero: true, max: 118, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { weight: '600' }, callback: function(val) { return val + '%' } } },
+                    x: { grid: { color: '#f8fafc' }, ticks: { color: '#334155', font: { weight: '700', size: 12.5 } } }
                 }
             }
         });
