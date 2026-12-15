@@ -226,15 +226,14 @@
             width: 100%;
             max-width: 1240px;
             margin: 0 auto;
-            padding: 4px 20px 6px;
+            padding: 10px 20px 14px;
             position: relative;
             z-index: 2;
-            flex: 1;
-            min-height: 0;
+            flex: 1 0 auto;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly;
-            gap: 8px;
+            justify-content: center;
+            gap: 12px;
         }
 
         /* ===== FILTER & SEARCH TOOLBAR ===== */
@@ -360,6 +359,7 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 11px;
+            flex-shrink: 0;
         }
 
         .menu-card {
