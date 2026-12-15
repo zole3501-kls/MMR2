@@ -3107,7 +3107,7 @@
 
     <div class="trend-container" id="riskMatrixSection">
         <div class="trend-card">
-            <h3>🎯 Risk Matrix: ความครอบคลุม MMR2 (%) เทียบผู้ป่วยหัด/หัดเยอรมัน/คางทูม (18 อำเภอ)</h3>
+            <h3 id="riskMatrixTitle">🎯 Risk Matrix: ความครอบคลุม MMR2 (%) เทียบผู้ป่วยหัด/หัดเยอรมัน/คางทูม (18 อำเภอ)</h3>
             <p class="trend-sub" id="riskMatrixSub">คลิกจุดอำเภอบนกราฟเพื่อกรองดูรายละเอียดหน่วยบริการ</p>
             <div class="risk-legend-row">
                 <span><span class="risk-dot" style="background:#e11d48;"></span>เสี่ยงสูง (&lt;95% + พบผู้ป่วย)</span>
@@ -5532,35 +5532,71 @@
         const vpdYearObj = (MMR2_VPD_REF.years && vpdYr) ? MMR2_VPD_REF.years[vpdYr] : null;
         const vpdDists = (vpdYearObj && vpdYearObj.districts) ? vpdYearObj.districts : {};
 
-        const distAgg = {};
-        data.forEach(item => {
-            if (selectedAgency !== 'ทั้งหมด' && item.agency !== selectedAgency) return;
-            if (!distAgg[item.district]) distAgg[item.district] = { t: 0, m: 0 };
-            distAgg[item.district].t += item.target;
-            distAgg[item.district].m += item.mmr2;
-        });
+        const titleEl = document.getElementById('riskMatrixTitle');
+        const isAllDist = (selectedDistrict === 'ทั้งหมด');
 
         const points = [];
         let highRiskCount = 0;
-        Object.keys(distAgg).forEach(d => {
-            const agg = distAgg[d];
-            if (agg.t <= 0) return;
-            const pct = (agg.m / agg.t) * 100;
-            const gap95 = calcGapToTarget(agg.t, agg.m, 95);
-            const vd = vpdDists[d] || {};
+
+        if (isAllDist) {
+            if (titleEl) titleEl.textContent = '🎯 Risk Matrix: ความครอบคลุม MMR2 (%) เทียบผู้ป่วยหัด/หัดเยอรมัน/คางทูม (18 อำเภอ)';
+            const distAgg = {};
+            data.forEach(item => {
+                if (selectedAgency !== 'ทั้งหมด' && item.agency !== selectedAgency) return;
+                if (!distAgg[item.district]) distAgg[item.district] = { t: 0, m: 0 };
+                distAgg[item.district].t += item.target;
+                distAgg[item.district].m += item.mmr2;
+            });
+            Object.keys(distAgg).forEach(d => {
+                const agg = distAgg[d];
+                if (agg.t <= 0) return;
+                const pct = (agg.m / agg.t) * 100;
+                const gap95 = calcGapToTarget(agg.t, agg.m, 95);
+                const vd = vpdDists[d] || {};
+                const measles = vd.measles || 0;
+                const rubella = vd.rubella || 0;
+                const mumps = vd.mumps || 0;
+                const cases = measles + rubella + mumps;
+                let color = '#059669';
+                if (pct < 95 && cases > 0) { color = '#e11d48'; highRiskCount++; }
+                else if (pct < 95 && cases === 0) { color = '#d97706'; }
+                else if (pct >= 95 && cases > 0) { color = '#2563eb'; }
+                points.push({ x: Number(pct.toFixed(2)), y: cases, district: d, unit: null, gap95, measles, rubella, mumps, color });
+            });
+            if (subEl) {
+                subEl.textContent = `ข้อมูลโรค VPD ปี ${vpdYr || '-'} · พบอำเภอเสี่ยงสูง (<95% + มีผู้ป่วย) ${highRiskCount} อำเภอ · คลิกจุดบนกราฟเพื่อกรองอำเภอ`;
+            }
+        } else {
+            const vd = vpdDists[selectedDistrict] || {};
             const measles = vd.measles || 0;
             const rubella = vd.rubella || 0;
             const mumps = vd.mumps || 0;
-            const cases = measles + rubella + mumps;
-            let color = '#059669';
-            if (pct < 95 && cases > 0) { color = '#e11d48'; highRiskCount++; }
-            else if (pct < 95 && cases === 0) { color = '#d97706'; }
-            else if (pct >= 95 && cases > 0) { color = '#2563eb'; }
-            points.push({ x: Number(pct.toFixed(2)), y: cases, district: d, gap95, measles, rubella, mumps, color });
-        });
-
-        if (subEl) {
-            subEl.textContent = `ข้อมูลโรค VPD ปี ${vpdYr || '-'} · พบอำเภอเสี่ยงสูง (<95% + มีผู้ป่วย) ${highRiskCount} อำเภอ · คลิกจุดบนกราฟเพื่อกรองอำเภอ`;
+            const distCases = measles + rubella + mumps;
+            const unitAgg = {};
+            data.forEach(item => {
+                if (item.district !== selectedDistrict) return;
+                if (selectedAgency !== 'ทั้งหมด' && item.agency !== selectedAgency) return;
+                if (!unitAgg[item.unit]) unitAgg[item.unit] = { t: 0, m: 0 };
+                unitAgg[item.unit].t += item.target;
+                unitAgg[item.unit].m += item.mmr2;
+            });
+            let under95Count = 0;
+            Object.keys(unitAgg).forEach(u => {
+                const agg = unitAgg[u];
+                if (agg.t <= 0) return;
+                const pct = (agg.m / agg.t) * 100;
+                const gap95 = calcGapToTarget(agg.t, agg.m, 95);
+                if (pct < 95) under95Count++;
+                let color = '#059669';
+                if (pct < 95 && distCases > 0) { color = '#e11d48'; highRiskCount++; }
+                else if (pct < 95 && distCases === 0) { color = '#d97706'; }
+                else if (pct >= 95 && distCases > 0) { color = '#2563eb'; }
+                points.push({ x: Number(pct.toFixed(2)), y: distCases, district: selectedDistrict, unit: u, gap95, measles, rubella, mumps, color });
+            });
+            if (titleEl) titleEl.textContent = `🎯 Risk Matrix: ความครอบคลุม MMR2 (%) รายหน่วยบริการ · อ.${selectedDistrict} (${points.length} แห่ง)`;
+            if (subEl) {
+                subEl.textContent = `ข้อมูลโรค VPD อ.${selectedDistrict} ปี ${vpdYr || '-'} (${distCases} ราย) · หน่วยบริการ <95% จำนวน ${under95Count} แห่ง · คลิกจุดเพื่อดูรายไตรมาส Q1–Q4`;
+            }
         }
 
         if (riskMatrixChartInst) { riskMatrixChartInst.destroy(); riskMatrixChartInst = null; }
@@ -5616,7 +5652,9 @@
                 onClick: (_evt, elements) => {
                     if (elements && elements.length > 0) {
                         const pt = points[elements[0].index];
-                        if (pt && pt.district) selectDistrict(pt.district);
+                        if (!pt) return;
+                        if (pt.unit) openUnitModalByName(pt.unit);
+                        else if (pt.district) selectDistrict(pt.district);
                     }
                 },
                 plugins: {
@@ -5629,6 +5667,7 @@
                         formatter: (_v, ctx) => {
                             const pt = points[ctx.dataIndex];
                             if (!pt) return '';
+                            if (pt.unit) return (pt.x < 95) ? pt.unit.replace(/^รพ\.สต\.|^โรงพยาบาล/, '') : '';
                             return (pt.y > 0 || pt.x < 95 || pt.district === selectedDistrict) ? pt.district : '';
                         }
                     },
@@ -5638,9 +5677,10 @@
                                 const pt = points[ctx.dataIndex];
                                 if (!pt) return '';
                                 const vpdDetail = pt.y > 0 ? `หัด ${pt.measles} · หัดเยอรมัน ${pt.rubella} · คางทูม ${pt.mumps}` : 'ไม่พบผู้ป่วย';
+                                const labelName = pt.unit ? pt.unit : `อ.${pt.district}`;
                                 return [
-                                    `อ.${pt.district}: MMR2 ${pt.x.toFixed(2)}% (ขาด 95%: ${pt.gap95.toLocaleString()} คน)`,
-                                    `ผู้ป่วย VPD: ${pt.y} ราย (${vpdDetail})`
+                                    `${labelName}: MMR2 ${pt.x.toFixed(2)}% (ขาด 95%: ${pt.gap95.toLocaleString()} คน)`,
+                                    `ผู้ป่วย VPD${pt.unit ? ' (อ.' + pt.district + ')' : ''}: ${pt.y} ราย (${vpdDetail})`
                                 ];
                             }
                         }
