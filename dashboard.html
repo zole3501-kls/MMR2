@@ -4114,6 +4114,139 @@
             .award-actions { flex-direction: column; gap: 8px; }
             .award-actions .btn-action { width: 100%; justify-content: center; padding: 10px 14px; font-size: 13px; }
         }
+
+        /* ===== Motion & Micro-Interaction Pack (v2.10.13) ===== */
+        /* 1. Ambient Header Aurora Glow (GPU-only transform/opacity) */
+        .header { position: relative; overflow: hidden; }
+        .header::before {
+            content: ''; position: absolute; inset: -40% -20%; pointer-events: none; z-index: 0;
+            background: radial-gradient(circle at 28% 45%, rgba(56, 189, 248, 0.26) 0%, transparent 52%),
+                        radial-gradient(circle at 76% 60%, rgba(255, 255, 255, 0.16) 0%, transparent 48%);
+            animation: fxHeaderAurora 15s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes fxHeaderAurora {
+            0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+            100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+        }
+
+        /* 2. Staggered Entrance for KPI Cards */
+        @keyframes fxCardRise {
+            0%   { opacity: 0; transform: translateY(12px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .kpi-container .kpi-card {
+            animation: fxCardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .kpi-container .kpi-card:nth-child(2) { animation-delay: 0.06s; }
+        .kpi-container .kpi-card:nth-child(3) { animation-delay: 0.12s; }
+        .kpi-container .kpi-card:nth-child(4) { animation-delay: 0.18s; }
+        .kpi-container .kpi-card:nth-child(5) { animation-delay: 0.24s; }
+
+        /* 3. Live Pulse Beacon (Critical Alerts & VPD Cluster Radar) */
+        @keyframes fxAlertPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+            70%  { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+        #medianAlertPill.alert-high,
+        .vph-card.vph-c2 .vph-badge,
+        .insight-low .insight-count-chip,
+        .insight-hot .insight-count-chip {
+            animation: fxAlertPulse 2.4s ease-out infinite;
+        }
+        .vpd-pulse-beacon-wrap { background: transparent !important; border: none !important; pointer-events: none !important; }
+        .vpd-pulse-beacon {
+            display: block; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+            border-radius: 50%; border: 2px solid #e11d48;
+            background: rgba(244, 63, 94, 0.16);
+            animation: fxRadarWave 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+            pointer-events: none;
+        }
+        @keyframes fxRadarWave {
+            0%   { transform: scale(0.55); opacity: 0.92; }
+            100% { transform: scale(2.15); opacity: 0; }
+        }
+
+        /* 4. Holographic Gold Shimmer + Subtle 3D Tilt on Digital Award Card */
+        .award-card-canvas {
+            transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+            transform-style: preserve-3d;
+        }
+        .award-card-canvas::before {
+            content: ''; position: absolute; top: -20%; bottom: -20%; left: -75%; width: 55%;
+            background: linear-gradient(110deg, transparent 20%, rgba(255, 247, 214, 0.52) 48%, rgba(255, 255, 255, 0.72) 52%, transparent 80%);
+            transform: skewX(-18deg) translateX(0);
+            animation: fxGoldShimmer 4.8s ease-in-out infinite;
+            pointer-events: none; z-index: 3;
+        }
+        @keyframes fxGoldShimmer {
+            0%, 62% { transform: skewX(-18deg) translateX(0); opacity: 0; }
+            68%     { opacity: 0.95; }
+            92%     { transform: skewX(-18deg) translateX(460%); opacity: 0.85; }
+            100%    { transform: skewX(-18deg) translateX(460%); opacity: 0; }
+        }
+
+        /* 5. Animated Duel Bar (Tug-of-War in VS 2-District Modal) */
+        .fx-duel-wrap {
+            background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+            padding: 10px 14px; margin-bottom: 14px;
+        }
+        .fx-duel-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px;
+        }
+        .fx-duel-track {
+            display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+            background: #e2e8f0; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+        .fx-duel-bar-a {
+            background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 100%);
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 100%;
+        }
+        .fx-duel-bar-b {
+            background: linear-gradient(90deg, #64748b 0%, #94a3b8 100%);
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 100%;
+        }
+
+        /* 6. Auto-Tour Countdown Progress Bar on .tour-hud */
+        .tour-hud { overflow: hidden; }
+        .fx-tour-progress {
+            position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #fde047 0%, #0ea5e9 100%);
+            pointer-events: none;
+        }
+        .fx-tour-progress.running {
+            animation: fxTourTick var(--fx-tour-dur, 3.6s) linear forwards;
+        }
+        @keyframes fxTourTick {
+            from { width: 0%; }
+            to   { width: 100%; }
+        }
+
+        /* Guardrails: Disable animations during PNG capture, printing, or reduced-motion */
+        body.is-capturing .award-card-canvas,
+        body.is-capturing .award-card-canvas::before,
+        body.is-capturing .header::before,
+        body.is-capturing .vpd-pulse-beacon {
+            animation: none !important; transform: none !important; opacity: 0 !important;
+        }
+        body.is-capturing .award-card-canvas { opacity: 1 !important; }
+        @media print {
+            .header::before, .award-card-canvas::before, .vpd-pulse-beacon, .fx-tour-progress { display: none !important; animation: none !important; }
+            .kpi-container .kpi-card { animation: none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .header::before, .kpi-container .kpi-card, .award-card-canvas::before,
+            .vpd-pulse-beacon, .fx-tour-progress,
+            #medianAlertPill.alert-high, .vph-card.vph-c2 .vph-badge,
+            .insight-low .insight-count-chip, .insight-hot .insight-count-chip {
+                animation: none !important; transition: none !important;
+            }
+        }
+
 </style></head>
 <body>
 
@@ -4127,7 +4260,7 @@
             <div>
                 <h1>แดชบอร์ดความครอบคลุมวัคซีน <span class="mmr2-gold">MMR2</span></h1>
                 <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-                <div class="header-chip" id="versionBadge">✨ เวอร์ชัน v2.10.12 · อัพเดท 16 ธ.ค. 2569</div>
+                <div class="header-chip" id="versionBadge">✨ เวอร์ชัน v2.10.13 · อัพเดท 16 ธ.ค. 2569</div>
             </div>
         </div>
         <div class="header-right-stack">
@@ -4590,7 +4723,7 @@
             </div>
     </div>
     <div class="kls-slogan-ribbon">💗 สร้างภูมิคุ้มกัน เพื่อสุขภาพที่ดีกว่า ของคนกาฬสินธุ์ 💗</div>
-    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.10.12 · อัพเดทล่าสุด 16 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">MMR2 Dashboard เวอร์ชัน v2.10.13 · อัพเดทล่าสุด 16 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -5352,7 +5485,7 @@
     let isPrintingAllRows = false;
     let prevYearForYoY = null;
     let riskMatrixChartInst = null;
-    const APP_VERSION = 'v2.10.12';
+    const APP_VERSION = 'v2.10.13';
 
     Chart.defaults.font.family = "'Prompt', sans-serif";
     Chart.defaults.color = '#475569';
@@ -11025,6 +11158,163 @@
         }
     });
 })();
+
+
+// ===== Motion & Micro-Interaction Pack (v2.10.13) =====
+(function initDashboardMotionPack() {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Safe html2canvas wrapper: freeze shimmer & 3D tilt during PNG capture
+    if (typeof window.html2canvas === 'function' && !window.html2canvas._fxWrapped) {
+        const origH2C = window.html2canvas;
+        window.html2canvas = async function (...args) {
+            document.body.classList.add('is-capturing');
+            document.querySelectorAll('.award-card-canvas').forEach(c => { c.style.transform = ''; });
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            try {
+                return await origH2C.apply(this, args);
+            } finally {
+                document.body.classList.remove('is-capturing');
+            }
+        };
+        window.html2canvas._fxWrapped = true;
+    }
+
+    // 2. Subtle 3D Tilt on Digital Award Cards (Desktop pointer only)
+    if (!reduceMotion) {
+        document.addEventListener('mousemove', e => {
+            const card = e.target.closest && e.target.closest('.award-card-canvas');
+            if (!card || document.body.classList.contains('is-capturing')) return;
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+            const py = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${(px * 7).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg)`;
+        }, { passive: true });
+        document.addEventListener('mouseout', e => {
+            const card = e.target.closest && e.target.closest('.award-card-canvas');
+            if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
+        }, { passive: true });
+    }
+
+    // 3. Smooth KPI Count-Up via MutationObserver (numeric KPI values only)
+    if (!reduceMotion) {
+        const kpiRegex = /^([+-]?)([0-9][0-9,]*(?:\.[0-9]+)?)(%?\s*(?:ราย|คน|แห่ง)?)$/;
+        document.querySelectorAll('.kpi-value').forEach(el => {
+            let lastNum = 0;
+            let animating = false;
+            let rafId = null;
+
+            function animateText(raw) {
+                const txt = (raw || '').trim();
+                const m = txt.match(kpiRegex);
+                if (!m) return;
+                const sign = m[1] || '';
+                const numStr = m[2].replace(/,/g, '');
+                const suffix = m[3] || '';
+                const target = parseFloat(numStr);
+                if (!isFinite(target)) return;
+                const decMatch = m[2].split('.')[1];
+                const decimals = decMatch ? decMatch.length : 0;
+                const from = lastNum;
+                if (Math.abs(target - from) < 0.001) { lastNum = target; return; }
+                if (rafId) cancelAnimationFrame(rafId);
+                const t0 = performance.now();
+                const dur = 480;
+                animating = true;
+                function step(now) {
+                    const p = Math.min(1, (now - t0) / dur);
+                    const ease = 1 - Math.pow(1 - p, 3);
+                    const cur = from + (target - from) * ease;
+                    const formatted = decimals > 0
+                        ? cur.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+                        : Math.round(cur).toLocaleString('en-US');
+                    el.textContent = sign + formatted + suffix;
+                    if (p < 1) {
+                        rafId = requestAnimationFrame(step);
+                    } else {
+                        el.textContent = txt;
+                        lastNum = target;
+                        animating = false;
+                        rafId = null;
+                    }
+                }
+                rafId = requestAnimationFrame(step);
+            }
+
+            // Initial count-up on load
+            const initTxt = (el.textContent || '').trim();
+            if (kpiRegex.test(initTxt)) animateText(initTxt);
+
+            const obs = new MutationObserver(() => {
+                if (animating) return;
+                animateText(el.textContent);
+            });
+            obs.observe(el, { childList: true, characterData: true, subtree: true });
+        });
+    }
+
+    // 4. Animated Duel Bar inside VS 2-District Modal
+    const vsBox = document.getElementById('vsContentArea');
+    if (vsBox) {
+        let vsBusy = false;
+        function injectDuelBar() {
+            if (vsBusy) return;
+            const cards = vsBox.querySelectorAll('.vs-card');
+            if (cards.length !== 2) return;
+            const existing = vsBox.parentElement && vsBox.parentElement.querySelector('.fx-duel-wrap');
+            const isVpd = 'vaccine' === 'vpd';
+            function extractMetric(card) {
+                const name = (card.querySelector('strong, h3, .vs-dist-name')?.textContent || 'อำเภอ').trim();
+                const txt = card.textContent || '';
+                if (isVpd) {
+                    const m = txt.match(/ผู้ป่วยสะสม\s*([0-9,]+)/);
+                    return { name, val: m ? parseFloat(m[1].replace(/,/g, '')) : 0, unit: 'ราย' };
+                }
+                const m = txt.match(/([0-9]+(?:\.[0-9]+)?)\s*%/);
+                return { name, val: m ? parseFloat(m[1]) : 0, unit: '%' };
+            }
+            const a = extractMetric(cards[0]);
+            const b = extractMetric(cards[1]);
+            const sum = a.val + b.val;
+            const pctA = sum > 0 ? Math.max(8, Math.min(92, (a.val / sum) * 100)) : 50;
+            const pctB = 100 - pctA;
+            const lblA = isVpd ? `${a.name} (${a.val.toLocaleString()} ราย)` : `${a.name} (${a.val.toFixed(1)}%)`;
+            const lblB = isVpd ? `${b.name} (${b.val.toLocaleString()} ราย)` : `${b.name} (${b.val.toFixed(1)}%)`;
+            const barEl = existing || document.createElement('div');
+            barEl.className = 'fx-duel-wrap';
+            barEl.innerHTML = `<div class="fx-duel-head"><span>⚔️ ${lblA}</span><span>${lblB}</span></div>` +
+                `<div class="fx-duel-track"><div class="fx-duel-bar-a" style="width:50%"></div><div class="fx-duel-bar-b" style="width:50%"></div></div>`;
+            vsBusy = true;
+            if (!existing && vsBox.parentElement) vsBox.parentElement.insertBefore(barEl, vsBox);
+            requestAnimationFrame(() => {
+                const ba = barEl.querySelector('.fx-duel-bar-a');
+                const bb = barEl.querySelector('.fx-duel-bar-b');
+                if (ba) ba.style.width = pctA.toFixed(1) + '%';
+                if (bb) bb.style.width = pctB.toFixed(1) + '%';
+            });
+            setTimeout(() => { vsBusy = false; }, 40);
+        }
+        new MutationObserver(injectDuelBar).observe(vsBox, { childList: true, subtree: true });
+    }
+
+    // 5. Auto-Tour Countdown Progress Bar on .tour-hud
+    const tourHud = document.getElementById('tourBar');
+    const tourTxt = document.getElementById('tourInfoText');
+    if (tourHud && tourTxt && !reduceMotion) {
+        const prog = document.createElement('div');
+        prog.className = 'fx-tour-progress';
+        tourHud.appendChild(prog);
+        function restartTourBar() {
+            prog.classList.remove('running');
+            void prog.offsetWidth;
+            if (tourHud.classList.contains('active') || tourHud.style.display === 'flex' || tourHud.style.display === 'inline-flex') {
+                prog.classList.add('running');
+            }
+        }
+        new MutationObserver(restartTourBar).observe(tourTxt, { childList: true, characterData: true, subtree: true });
+    }
+})();
+
 </script>
 </body>
 </html>
