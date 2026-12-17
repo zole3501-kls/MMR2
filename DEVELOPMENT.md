@@ -10,19 +10,21 @@
 
 ## เวอร์ชันปัจจุบัน (Baseline Snapshot)
 
-* **Project Baseline:** `v2.4.17` (อัปเดตล่าสุดวันที่ 2026-12-16)
+* **Project Baseline:** `v2.13.4` (อัปเดตล่าสุดวันที่ 2026-12-16)
 
 * **สถานะไฟล์ที่มีเลขเวอร์ชันในโค้ดแล้ว:**
 
   * `index.html` → `v2.3.5` (`APP_VERSION = 'v2.3.5'`, `#portalVer`)
 
-  * `dashboard.html` → `v2.9.14` (`APP_VERSION = 'v2.9.14'`, `#versionBadge`, `#versionFooter`)
+  * `dashboard.html` → `v2.10.17` (`APP_VERSION = 'v2.10.17'`, `#versionBadge`, `#versionFooter`)
 
-  * `PCVdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
+  * `PCVdashboard.html` → `v2.3.12` (`APP_VERSION = 'v2.3.12'`, `#versionBadge`, `#versionFooter`)
 
-  * `EPIdashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
+  * `EPIdashboard.html` → `v2.3.9` (`APP_VERSION = 'v2.3.9'`, `#versionBadge`, `#versionFooter`)
 
-  * `Fludashboard.html` → `v2.2.0` (`APP_VERSION = 'v2.2.0'`, `#versionBadge`, `#versionFooter`)
+  * `Fludashboard.html` → `v2.3.5` (`APP_VERSION = 'v2.3.5'`, `#versionBadge`, `#versionFooter`)
+
+  * `VPDdashboard.html` → `v2.5.4` (`APP_VERSION = 'v2.5.4'`, `#versionBadge`, `#versionFooter`)
 
 ## ภาพรวมสถาปัตยกรรมโปรเจค
 
@@ -85,6 +87,244 @@
 *(หมายเหตุ: บน Windows PowerShell ตั้งค่า env ก่อนรัน เช่น `$env:MMR2_NO_PUSH="1"; python sync_hdc_mmr2.py`)*
 
 ## ประวัติการพัฒนา (Version Changelog)
+
+### `[Project v2.11.1 | Terminology & Unit Name Standardisation Across Vaccine Dashboards]` — 2026-12-16
+
+* **สิ่งที่แก้ไข:** ปรับคำเรียกและรูปแบบชื่อหน่วยบริการในศูนย์วิเคราะห์เชิงรุกครบทุกแดชบอร์ดที่เกี่ยวข้อง (`MMR2 v2.10.16`, `PCV v2.3.11`, `EPI v2.3.8`, `Flu v2.3.4`; ตรวจ `VPD v2.4.0` แล้วไม่พบคำเก่า):
+  * เปลี่ยน `อัตราเร่งที่ต้องทำเพื่อแตะ 95%` → `อัตราเร่งเพื่อสร้างภูมิคุ้มกันหมู่ (Herd immunity)`
+  * เปลี่ยน `จำลองเก็บตก 80/20 (What-if)` → `หน่วยบริการที่ขาดเยอะ ต้องเร่งติดตาม`
+  * เปลี่ยนการย่อชื่อหน่วยบริการในการ์ดเก็บตกจาก `บ.` → `รพ.สต.`
+  * เปลี่ยน `เด็กกลุ่มเสี่ยงสะสมข้ามปี` → `เด็กกลุ่มเสี่ยงที่ไม่ได้ฉีดวัคซีนสะสม`
+* **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html` (`v2.10.16`), `PCVdashboard.html` (`v2.3.11`), `EPIdashboard.html` (`v2.3.8`), `Fludashboard.html` (`v2.3.4`), `DEVELOPMENT.md`
+
+### `[Project v2.11.0 | VPD v2.4.0 — Complete 4 Epidemiological Charts]` — 2026-12-16
+
+* **สิ่งที่แก้ไข / เพิ่ม:** เพิ่มกราฟทางระบาดวิทยาให้ครบทั้ง 4 ตัวใน `VPDdashboard.html` (`v2.4.0`) โดยใช้ข้อมูลเดิมใน `VPD_DATA` และ `VPD_VAC_REF`:
+  * **ปุ่มสลับ `รายสัปดาห์ ↔ สะสม (Cumulative Epi Curve)`** บนกราฟแนวโน้มรายสัปดาห์ เทียบยอดสะสมปีปัจจุบัน ปีก่อน และค่ามัธยฐาน 5 ปี
+  * **ปุ่มสลับ `จำนวนราย ↔ อัตราป่วย/แสน (Attack Rate)`** บนกราฟพื้นที่รายอำเภอและรายตำบล (คำนวณจาก `KALASIN_POP` / `KALASIN_TAMBON_POP`)
+  * **กราฟสัดส่วนบุคคลและความรุนแรง** — โดนัท 2 คู่: สัดส่วนผู้ป่วยใน IPD vs ผู้ป่วยนอก OPD (`#severityChart`) และสัดส่วนเพศชาย vs หญิง พร้อมอัตราส่วน (`#sexChart`)
+  * **กราฟ Quadrant ช่องว่างภูมิคุ้มกัน (`#immunityScatterChart`)** — พล็อต % ความครอบคลุมวัคซีน vs อัตราป่วย/แสน ทั้ง 18 อำเภอ แบ่ง 4 โซนสี พร้อมป้ายชื่ออำเภอเลี่ยงซ้อนทับอัตโนมัติและคลิกจุดเพื่อเจาะดูอำเภอได้ทันที
+* **ไฟล์ที่เกี่ยวข้อง:** `VPDdashboard.html` (`v2.4.0`), `DEVELOPMENT.md`
+* **วิธีทดสอบ:** ตรวจสอบไวยากรณ์ `<script>` ด้วย `node --check` ผ่าน 100% และยืนยัน `VPD_DATA` / `VPD_VAC_REF` ครบถ้วน
+
+### `[Project v2.10.0 | Executive 2-Act Presentation Mode Across All 5 Dashboards]` — 2026-12-16
+
+* **สิ่งที่แก้ไข / เพิ่ม:** อัปเกรด **โหมดนำเสนอ (`window.ExecPres`)** ครบทั้ง 5 แดชบอร์ด (`MMR2 v2.10.15`, `PCV v2.3.10`, `EPI v2.3.7`, `Flu v2.3.3`, `VPD v2.3.3`):
+  * **ช่วงที่ 1 — ภาพรวมจังหวัด (3 สเต็ป):** นำเสนอภาพรวมทั้งจังหวัดก่อน (1/3 KPI & เป้าหมาย → 2/3 แผนที่ 18 อำเภอ → 3/3 ศูนย์วิเคราะห์เชิงรุก) โดยให้เวลาพักนานกว่าปกติ 1.35×
+  * **ช่วงที่ 2 — เจาะลึก 18 อำเภอทีละอำเภอ:** ซูมแผนที่ขอบเขต 134 ตำบลอัตโนมัติทุกอำเภอ พร้อมสลับการเรียงลำดับ (`เด่น→เร่ง`, `เร่ง→เด่น`, `ก–ฮ`) และปุ่ม `🎯 ข้าม 0 ราย` ในเมนู VPD
+  * **ป้ายสรุปผู้บรรยาย (`#execPresCard`)** ลอยมุมจอแสดง 3 ประเด็นสำคัญสำหรับอ่านออกไมค์ (มีปุ่ม `💬 ป้ายสรุป` ให้ซ่อน/แสดงได้ตลอดเวลา)
+  * **แถบควบคุมโหมดนำเสนอ (`#execPresHud`)** ครบทุกคำสั่ง (`◀`, `⏸/▶`, `▶`, `🌐 ภาพรวม`, `🔀 ลำดับ`, `⏩ 6วิ/4วิ/2.5วิ`, `💬 ป้ายสรุป`, `🔁 วนลูป`, `✕ จบ`) พร้อมคีย์ลัด `Space` / `←` / `→` / `Esc`
+* **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html` (`v2.10.15`), `PCVdashboard.html` (`v2.3.10`), `EPIdashboard.html` (`v2.3.7`), `Fludashboard.html` (`v2.3.3`), `VPDdashboard.html` (`v2.3.3`), `DEVELOPMENT.md`
+* **วิธีทดสอบ:** ตรวจสอบไวยากรณ์ทุก `<script>` ในทั้ง 5 ไฟล์ด้วย `node --check` ผ่าน 100% และยืนยันข้อมูลอัตโนมัติครบถ้วน
+
+### `[Project v2.9.1 | Hotfix KPI Count-Up Negative Value Bug]` — 2026-12-16
+
+* **สิ่งที่แก้ไข:** แก้ไขบั๊กตัวเลข KPI แสดงค่าติดลบ (เช่น `-635`, `-53.62%`) ที่เกิดจาก 2 สาเหตุในทั้ง 5 แดชบอร์ด:
+  * แก้ไข `requestAnimationFrame` ใน `animateCountValue` (`dashboard.html`) และ Motion Pack ให้ตั้ง `t0 = now` ในเฟรมแรกและจำกัดช่วง `Math.max(0, Math.min(1, ...))` เพื่อไม่ให้ค่า `p` ติดลบเมื่อ timestamp ของ `rAF` มาก่อน `performance.now()`
+  * ป้องกัน `MutationObserver` ของ Motion Pack ชนกับ `animateCountValue` เดิมใน `dashboard.html` (`typeof animateCountValue !== 'function'`)
+  * ทวนสอบสูตร `getUseQuarters`: ใน `MMR2` ไตรมาส 1 (`1`) กับตรวจราชการรอบที่ 1 (`insp1`) ใช้ข้อมูลชุดเดียวกัน 100%; ส่วนใน `PCV` โหมดตรวจราชการ (`insp1`/`insp2`) จงใจรวมผลงาน 2 เข็ม (`pcv1 + pcv2`) ตามนิยามตรวจราชการ
+* **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html` (`v2.10.14`), `PCVdashboard.html` (`v2.3.9`), `EPIdashboard.html` (`v2.3.6`), `Fludashboard.html` (`v2.3.2`), `VPDdashboard.html` (`v2.3.2`), `DEVELOPMENT.md`
+
+### `[Project v2.9.0 | All 5 Dashboards Motion & Micro-Interaction Pack]` — 2026-12-16
+
+* **สิ่งที่แก้ไข / เพิ่ม:** ติดตั้งชุดเอฟเฟกต์ **Motion & Micro-Interaction Pack** ครบทั้ง 5 แดชบอร์ด (`MMR2 v2.10.13`, `PCV v2.3.8`, `EPI v2.3.5`, `Flu v2.3.1`, `VPD v2.3.1`) โดยคงธีมสีและโครงสร้างข้อมูลอัตโนมัติเดิมครบถ้วน:
+  * **Smooth KPI Count-Up** — ตัวเลข KPI วิ่งนุ่มนวล 480ms แบบ ease-out ทุกครั้งที่เปิดหน้าหรือเปลี่ยนตัวกรอง
+  * **Live Pulse Beacon** — วงแหวนชีพจรเรดาร์รอบจุดคลัสเตอร์ `≥2` ราย/หมู่บ้านบน Spot Map (VPD) และป้ายเตือนระดับวิกฤตในทุกแดชบอร์ด
+  * **Holographic Gold Shimmer + Subtle 3D Tilt** — แสงฟอยล์ทองวิ่งผ่านเกียรติบัตร Digital Award Card และเอียงตามเมาส์อย่างนุ่มนวล พร้อมระบบหยุดเอฟเฟกต์อัตโนมัติขณะจับภาพ PNG (`html2canvas` wrapper)
+  * **Animated Duel Bar (Tug-of-War)** — แถบเปรียบเทียบสองฝั่งยืดหดแบบแอนิเมชันในโหมด `⚔️ เทียบ 2 อำเภอ`
+  * **Auto-Tour Countdown Progress Bar** — เส้นแถบนับถอยหลังด้านล่างแถบ `.tour-hud` ในโหมดทัวร์ 18 อำเภอ
+  * **Ambient Header Aurora Glow + Staggered KPI Entrance** — แสงพื้นหลังหัวหน้าเคลื่อนไหวช้าๆ ตามสีธีมและการ์ด KPI ทยอยลอยขึ้นเป็นจังหวะ
+  * **Guardrails** — รองรับ `@media (prefers-reduced-motion: reduce)` และปิดแอนิเมชันอัตโนมัติขณะพิมพ์ (`@media print`) และขณะส่งออกรูปภาพ
+* **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html` (`v2.10.13`), `PCVdashboard.html` (`v2.3.8`), `EPIdashboard.html` (`v2.3.5`), `Fludashboard.html` (`v2.3.1`), `VPDdashboard.html` (`v2.3.1`), `DEVELOPMENT.md`
+* **วิธีทดสอบ:** ตรวจสอบไวยากรณ์ทุก `<script>` ในทั้ง 5 ไฟล์ด้วย `node --check` ผ่าน 100% และยืนยันตัวแปร `HDC_DATA`, `PCV_DATA`, `EPI_DATA`, `FLU_DATA`, `VPD_DATA` ครบถ้วน
+
+### `[Project v2.8.3 | VPD v2.3.0 (Part 3 Complete)]` — 2026-12-16 (VPD Mobile Responsiveness Polish & Formal Versioning)
+
+* **สิ่งที่แก้ไข / เพิ่ม:** ปิดงานพัฒนา `VPDdashboard.html` ส่วนที่ 3 (ครบทั้ง 3 ส่วน) โดยคงข้อมูล `VPD_DATA` และ `VPD_VAC_REF` ครบถ้วน:
+  * ติดตั้งระบบเลขเวอร์ชันมาตรฐาน (`APP_VERSION = 'v2.3.0'`, `#versionBadge` บนส่วนหัว, `#versionFooter` ท้ายหน้า) ครบทุกแดชบอร์ดในพอร์ทัล
+  * ปรับแต่งการแสดงผลมือถือแบบละเอียด (`≤768px`, `≤720px`, `≤640px`): ปุ่มส่วนหัวแบบตาราง 2 คอลัมน์, แถบเลือก 12+ โรคแบบปัดเลื่อนแนวนอน (`#vpdPills` / `#extraPills`), ปุ่มโหมดแผนที่แบบ 2 คอลัมน์, ย่อขนาดป้ายชื่อ 134 ตำบล (`.map-tambon-label`), การ์ดอำเภอแนวนอนไม่ซ้อนทับ, การ์ด Insights ขอบคลื่นชิดขอบพอดี, โมดอลผู้บริหารแบบปุ่ม 2 คอลัมน์ และปุ่ม `.qs-fab` ยกเหนือ `#btnBackToTop` อย่างสะอาดตา
+* **ไฟล์ที่เกี่ยวข้อง:** `VPDdashboard.html`, `DEVELOPMENT.md`
+* **วิธีทดสอบ:** ตรวจสอบไวยากรณ์ inline `<script>` ด้วย `node --check` ผ่าน 100% และยืนยันตัวแปร `APP_VERSION`, `VPD_DATA`, `VPD_VAC_REF`, `KALASIN_TAMBON_BOUNDARY` ครบถ้วน
+
+### `[Project v2.8.2 | VPD Part 2]` — 2026-12-16 (VPD Vector Map + 134 Tambons, 6×3 Pastel Cards, Kawaii Charts, Scalloped Insights & Power Tools)
+
+* **สิ่งที่แก้ไข / เพิ่ม:** อัปเกรด `VPDdashboard.html` ส่วนที่ 2 โดยคงธีม Surveillance Crimson Rose (`#be123c`) และข้อมูล `VPD_DATA` / `VPD_VAC_REF` เดิมครบถ้วน:
+  * แผนที่เวกเตอร์ไร้ลายน้ำพื้นหลัง `#f1f5f9` พร้อมเจาะลึกขอบเขต **134 ตำบล** (`KALASIN_TAMBON_BOUNDARY`) เมื่อเลือกอำเภอ โดยคงโหมด Spot Map รายหมู่บ้าน / คลัสเตอร์ (`≥2` ราย) / อัตราป่วยต่อแสน / สรุปรายอำเภอ และฟังก์ชันซูมคลัสเตอร์จากส่วนที่ 1
+  * การ์ดอำเภอ 6×3 สไตล์พาสเทลขอบซ้ายแบ่งตามระดับความรุนแรง (0 ราย, 1–10, 11–30, >30 ราย) พร้อมไฮไลต์เชื่อมแผนที่
+  * กราฟแท่ง **Kawaii Glossy** (`vpdKawaiiGlossPlugin`) พร้อมไล่สีเงาวาวในกราฟรายอำเภอ/ตำบล, กราฟกลุ่มอายุ 10 ช่วงวัย และกราฟจำแนก 12 โรค
+  * การ์ด Insights ขอบคลื่นสีพาสเทลพร้อมมาสคอต SVG, ตัวนับจำนวนพื้นที่ และปุ่มคลิกได้ (คลิกอำเภอปลอดโรคเพื่อเปิดการ์ดชื่นชมได้ทันที)
+  * ชุดเครื่องมือวิเคราะห์ (`⚔️ เทียบ 2 อำเภอ`, `🎬 ทัวร์ 18 อำเภอ` + HUD, `🔎 ค้นหาด่วน Ctrl+K` + ปุ่มลอย `.qs-fab`) และเอฟเฟกต์ **5-Zone Spotlight Hover**
+* **ไฟล์ที่เกี่ยวข้อง:** `VPDdashboard.html`, `DEVELOPMENT.md`
+* **วิธีทดสอบ:** ตรวจสอบไวยากรณ์ inline `<script>` ด้วย `node --check` ผ่าน 100% และตรวจสอบว่าไม่เหลือ `tile.openstreetmap.org` รวมถึงข้อมูล `VPD_DATA` / `VPD_VAC_REF` ครบถ้วน
+* **งานค้าง:** ส่วนที่ 3 — ปรับแต่งการแสดงผลมือถือ VPD แบบละเอียด (ปุ่มโรค 12+ โรค, ตาราง, โมดอล, ป้ายตำบล) และติดเลขเวอร์ชัน (`APP_VERSION`, `#versionBadge`, `#versionFooter`)
+
+### [v2.6.1] — 2026-12-16 (`PCVdashboard.html` → `v2.3.1`)
+- **ปรับกราฟิกกราฟแท่งรายอำเภอและกราฟแท่งเปรียบเทียบสังกัดใน `PCVdashboard.html` ให้เหมือน MMR2**:
+  - จัดหัวการ์ดแบบ `.chart-clean-head` (ชื่อกราฟด้านซ้าย + คำอธิบายเส้นประ 90%/95% เรียงชิดขวาในแถวเดียวกัน) บนการ์ดสีขาวขอบมนสะอาดตา
+  - ปรับแท่งกราฟเป็นมุมมนเงา (`pcvBarGlossPlugin`, `borderRadius: 10/14`, `borderSkipped: false`), ถอดเส้นตารางแนวตั้งแกน X ออก, เพิ่ม `%` บนตัวเลขปลายแท่ง
+  - จัดป้ายชื่อสังกัดบนแกน X ของกราฟขวาเป็น **แนวนอน 2 บรรทัดอ่านง่าย** (ไม่เอียง 45°)
+  - เพิ่ม **Bar Spotlight Hover** (ชี้แท่งใดหรี่แท่งอื่นลงเหลือ 25%) + เชื่อม Sync ส่องอำเภอบนแผนที่ และคลิกแท่งกราฟเพื่อเจาะลึกอำเภอหรือเปิดดู รพ.สต. ได้ทันที
+- **ไฟล์ที่เกี่ยวข้อง**: `PCVdashboard.html` (`v2.3.1`), `DEVELOPMENT.md` (`v2.6.1`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ตรวจสอบกราฟแท่งทั้งสองฝั่ง: หัวการ์ดเรียงแถวเดียว, แท่งเงามุมมนไม่มีเส้นตารางตั้ง, ป้ายสังกัดแนวนอน 2 บรรทัด, ชี้แท่งแล้ว Spotlight + ส่องแผนที่ทำงานครบ
+
+### [v2.6.0] — 2026-12-16 (`PCVdashboard.html` → `v2.3.0`)
+- **อัปเกรด `PCVdashboard.html` ให้สวยงามและมีฟีเจอร์ครบเทียบเท่า `dashboard.html` (MMR2 `v2.10.11`)**:
+  - **ดีไซน์การ์ด 18 อำเภอแบบโปร่งสบายตา 6 คอลัมน์ × 3 แถว**: พื้นหลังพาสเทลเรียบพร้อมแถบสีเน้นด้านซ้าย `4.5px`, ป้ายเปอร์เซ็นต์สี่เหลี่ยมมุมมน, Spotlight Hover และ Card↔Map Sync
+  - **แผนที่ Vector Choropleth สะอาดตา + ล็อคขอบเขตเข้มงวด + แผนที่รายตำบล 134 ตำบล**: ฝัง `KALASIN_TAMBON_BOUNDARY`, ถอด Tile ภายนอกที่ติดลายน้ำ/403, ใส่หน้ากากบังพื้นที่นอกจังหวัด/นอกอำเภอ, ล็อคการซูมและลากเฉพาะพื้นที่ที่เลือก, และเมื่อเข้าอำเภอแสดงโพลิกอนตำบลขอบขาว+ป้าย `ต.ชื่อตำบล XX%` คลิกเปิดรายชื่อ รพ.สต. และกราฟ Q1–Q4 ได้ทันที
+  - **ศูนย์วิเคราะห์เชิงรุก (`#proactiveHub`) 4 การ์ดสำหรับ PCV**: จำลองเก็บตก 80/20 (แสดงครบ Top 5 / Top 10 / Top 15 พร้อมเลขลำดับ), อัตราเร่งรายเดือนสู่ 95%, **ติดตาม Drop-off เข็ม 2→4 เดือน**, และตรวจคุณภาพข้อมูล & เทียบสังกัด
+  - **ครบ 5 เครื่องมือช่วยวิเคราะห์**: เทียบ 2 อำเภอ (`#vsModal` พร้อม Synchronized Row Spotlight), สไลเดอร์จำลองตามฉีด (`#simModal` + พลุฉลอง 100%), การ์ดชื่นชมผลงานส่ง LINE (`#awardModal` + เด้งอัตโนมัติ **2.5 วินาที** เมื่อเปิดดู รพ.สต. ที่ผ่าน ≥95%), โหมดนำเสนอห้องประชุม (`#tourBar`), และค้นหาด่วนลอยตัว (`Ctrl+K`) + ปุ่ม `🖼️ คัดลอกรูปภาพ` ในหน้ารายละเอียดหน่วยบริการ
+  - **ตรวจราชการรอบที่ 1 (`insp1`)**: ปรับให้คำนวณและแสดงเฉพาะ **ไตรมาสที่ 1** ตรงกับ MMR2
+- **ไฟล์ที่เกี่ยวข้อง**: `PCVdashboard.html` (`v2.3.0`), `DEVELOPMENT.md` (`v2.6.0`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ทดสอบเปิดการ์ด 18 อำเภอ, แผนที่จังหวัด↔ตำบล, ศูนย์วิเคราะห์เชิงรุก, เครื่องมือทั้ง 5 ตัว และเด้งการ์ดชื่นชม 2.5 วินาทีเมื่อคลิก รพ.สต. ที่ผ่าน ≥95%
+
+### [v2.5.11] — 2026-12-16 (`dashboard.html` → `v2.10.12`)
+- **ปรับดีไซน์การ์ด 18 อำเภอให้โปร่ง สบายตา แบบ 6 คอลัมน์ × 3 แถวพร้อมแถบสีด้านซ้าย (`dashboard.html`)**:
+  - จัดกริดการ์ดอำเภอเป็น **6 คอลัมน์ × 3 แถว** บนหน้าจอเดสก์ท็อป (ยืดหยุ่นลง 4 / 3 / 2 คอลัมน์บนแท็บเล็ตและมือถือ)
+  - เปลี่ยนพื้นหลังเป็นสีพาสเทลเรียบโปร่ง (`#eff8ff` / `#ecfdf5` / `#f7fee7` / `#fff7ed` / `#fef2f2`) พร้อมขอบสีอ่อนและ **แถบสีเน้นด้านซ้าย `4.5px`** ตามระดับผลงาน
+  - ปรับป้ายเปอร์เซ็นต์เป็นสี่เหลี่ยมมุมมน (`border-radius: 8px`) สีสดตัดตัวอักษรขาวคมชัด พร้อมคงจุดแจ้งเตือน VPD แยกรายโรคหลังชื่ออำเภอ, YoY และ Spotlight Hover ครบถ้วน
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.11`), `DEVELOPMENT.md` (`v2.5.11`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ตรวจสอบแผงการ์ด 18 อำเภอบน PC และมือถือ → เรียง 6×3 สะอาดตา แถบสีซ้ายคมชัด และคลิกเลือก/ชี้แผนที่ทำงานครบ
+
+### [v2.5.10] — 2026-12-16 (`dashboard.html` → `v2.10.10`)
+- **ปรับเกณฑ์ "ตรวจราชการรอบที่ 1 (`insp1`)" ให้คำนวณและแสดงเฉพาะไตรมาสที่ 1 (`dashboard.html`)**:
+  - แก้ `getUseQuarters('insp1')` จาก `[1, 2]` เป็น `[1]`
+  - อัปเดตป้ายชื่อปุ่ม หัวข้อกราฟแนวโน้ม รายงานสรุปผู้บริหาร โปสเตอร์ LINE และป้ายย่อ (`Q1+2` → `Q1`) ให้แสดงเป็น `รอบที่ 1 (ไตรมาส 1)` ครบทุกจุด
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.10`), `DEVELOPMENT.md` (`v2.5.10`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - กดปุ่ม `รอบที่ 1 (ไตรมาส 1)` → ยืนยันว่าตัวเลข KPI, กราฟ, แผนที่ และตารางตรงกับไตรมาสที่ 1 ทุกจุด
+
+### [v2.5.9] — 2026-12-16 (`dashboard.html` → `v2.10.9`)
+- **ปรับแผนที่ระดับตำบลให้สะอาดเหมือนแผนที่จังหวัด + ลบลายน้ำแผนที่ฐานถาวร (`dashboard.html`)**:
+  - **นำวงกลมความครอบคลุมวัคซีนของ รพ.สต. ออกทั้งหมด** เพราะเฉดสีของโพลิกอนตำบลสื่อระดับความครอบคลุมชัดเจนอยู่แล้ว และแสดง **ป้ายชื่อตำบล + เปอร์เซ็นต์ (`ต.ชื่อตำบล XX%`)** แบบป้ายขาวขอบมนเหมือนแผนที่ระดับจังหวัดทุกประการ
+  - **แสดงวงกลมเรดาร์เฉพาะตำบลที่พบผู้ป่วย VPD** (หัดสีแดง / หัดเยอรมันสีม่วง / คางทูมสีน้ำเงิน พร้อมตัวเลขจำนวนผู้ป่วยและคลื่นเรดาร์เมื่อ <95%) โดยจัดระยะไม่ให้ทับป้ายชื่อตำบล
+  - คลิกที่โพลิกอนตำบลใดก็ได้เพื่อเปิด Popup ดูรายชื่อ รพ.สต. ในตำบลนั้นและกดเปิดกราฟ Q1–Q4 ได้ทันที
+  - ลบ Tile ภายนอกที่ติดลายน้ำ `"API KEY REQUIRED"` ออก เปลี่ยนเป็นพื้นหลัง Vector Choropleth สีพาสเทลสะอาดตา (`#f1f5f9`, `fillOpacity: 0.88`) โหลดทันทีและไม่มีลายน้ำรบกวน
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.9`), `DEVELOPMENT.md` (`v2.5.9`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - เปิดแผนที่ระดับจังหวัดและคลิกเข้าอำเภอ → ไม่มีลายน้ำพื้นหลัง, แผนที่ตำบลแสดงเฉดสี+ป้าย `ต.ชื่อตำบล XX%` สะอาดตา, มีวงกลมเรดาร์เฉพาะตำบลที่เกิดโรค VPD และคลิกตำบลเปิดดู รพ.สต. ได้ครบ
+
+### [v2.5.8] — 2026-12-16 (`dashboard.html` → `v2.10.8`)
+- **ปรับแผนที่ระดับอำเภอให้สไตล์เดียวกับระดับจังหวัด + แก้ไขภาพพื้นหลัง OSM 403 Access Blocked (`dashboard.html`)**:
+  - เปลี่ยน Base Map Tile จาก `tile.openstreetmap.org` (ซึ่งติด 403 Access Blocked เมื่อเปิดผ่าน `file://` หรือ iframe) เป็น **CARTO Voyager** (`basemaps.cartocdn.com/rastertiles/voyager`) ที่คมชัด สะอาดตา และไม่ติดบล็อก
+  - ปรับสไตล์โพลิกอนตำบล (`mmr2TambonLayer`) ให้เหมือนแผนที่ระดับจังหวัดทุกประการ: เส้นขอบสีขาวทึบคม (`#ffffff`, `weight: 1.8`, ไม่มีเส้นประ), ความทึบสีผลงาน `fillOpacity: 0.74` (และ `0.88` เมื่อ Spotlight Hover / `0.24` สำหรับตำบลอื่น) พร้อมเส้นกรอบนอกอำเภอสีน้ำเงินอินดิโก้สะอาดตา
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.8`), `DEVELOPMENT.md` (`v2.5.8`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - เปิดแผนที่ระดับจังหวัดและคลิกเข้าดูระดับอำเภอ → พื้นหลังแผนที่แสดงปกติไม่มีคำเตือน 403 และโพลิกอนตำบลมีเฉดสี+ขอบขาวคมชัดเหมือนระดับจังหวัด
+
+### [v2.5.7] — 2026-12-16 (`dashboard.html` → `v2.10.7`)
+- **ปรับเวลาแสดงการ์ดชื่นชมผลงานอัตโนมัติเป็น 2.5 วินาที (`dashboard.html`)**:
+  - เปลี่ยนระยะเวลาปิดอัตโนมัติใน `openUnitModal()` จาก `1000ms` เป็น `2500ms` เพื่อให้อ่านชื่อหน่วย เปอร์เซ็นต์ และอันดับจังหวัดได้ทันก่อนเฟดปิดลง
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.7`), `DEVELOPMENT.md` (`v2.5.7`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - คลิก รพ.สต. ที่ผ่านเกณฑ์ ≥95% → การ์ดชื่นชมเด้งแสดง 2.5 วินาทีแล้วเฟดปิดอัตโนมัติ
+
+### [v2.5.6] — 2026-12-16 (`dashboard.html` → `v2.10.6`)
+- **การ์ดชื่นชมผลงาน (Digital Award Card) เด้งอัตโนมัติ 1 วินาทีเมื่อเปิดดู รพ.สต. (`dashboard.html`)**:
+  - เมื่อคลิกเปิดหน้าต่างรายละเอียด รพ.สต. (`openUnitModal`) ที่ทำผลงานผ่านเกณฑ์ ≥95% จะแสดงการ์ดชื่นชมผลงาน (`#awardModal`) พร้อมพลุฉลองอัตโนมัติทันที แล้วค่อยๆ เฟดปิดลงเองภายใน 1 วินาที (`1000ms`) เพื่อเผยหน้ารายละเอียด Q1–Q4 ด้านล่าง
+  - หากกดปุ่ม `🏅 การ์ดชื่นชม` ด้วยตนเอง (จากหัวหน้าต่าง รพ.สต. หรือแถบเครื่องมือด้านบน) การ์ดจะเปิดค้างไว้ตามปกติเพื่อให้คัดลอกหรือดาวน์โหลดส่ง LINE ได้
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.6`), `DEVELOPMENT.md` (`v2.5.6`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - คลิก รพ.สต. ที่ทำได้ ≥95% จากตาราง/แผนที่ → การ์ดชื่นชมเด้งขึ้นทันทีและหายไปใน 1 วินาที เหลือหน้ารายละเอียด Q1–Q4; กดปุ่ม `🏅 การ์ดชื่นชม` เพื่อเปิดค้างและคัดลอกส่ง LINE ได้ตามปกติ
+
+### [v2.5.5] — 2026-12-16 (`dashboard.html` → `v2.10.5`)
+- **แก้ไขรายชื่อหน่วยบริการในการ์ดจำลองเก็บตก 80/20 (What-if) แสดงไม่ครบ Top 10 / Top 15 (`dashboard.html`)**:
+  - ปลดการตัดอาร์เรย์เดิม `topN.slice(0, 6)` ใน `phParetoBody` ให้แสดงครบทุกหน่วยตามแท็บที่เลือก (`Top 5`, `Top 10`, `Top 15`)
+  - เพิ่มเลขลำดับ (`1.`, `2.`, ...) หน้าชื่อแต่ละหน่วย พร้อมระบุจำนวนหน่วยที่แสดงจริง (`X แห่ง`) และแสดงชื่ออำเภอใน Tooltip
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.5`), `DEVELOPMENT.md` (`v2.5.5`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - กดสลับแท็บ `Top 5`, `Top 10`, `Top 15` ในการ์ด `🎯 จำลองเก็บตก 80/20 (What-if)` และยืนยันว่าแสดงครบทุกหน่วยตามจำนวนที่เลือก
+
+### [v2.5.4] — 2026-12-16 (`dashboard.html` → `v2.10.4`)
+- **อัปเกรดการ์ดแนวโน้มความครอบคลุม MMR2 รายปีงบประมาณ ครบ 5 ฟีเจอร์ (`dashboard.html`)**:
+  1. **สลับมุมมอง "📈 รายปีงบฯ" ↔ "📅 เทียบ Q1–Q4 ข้ามปี"** (`setTrendMode`): แสดงเส้น Q1–Q4 ของทุกปีงบประมาณซ้อนกันในกราฟเดียว พร้อมเน้นเส้นปีที่กำลังเลือกอยู่
+  2. **ป้ายส่วนต่าง YoY กลางเส้น + คลิกจุดสลับปี**: วางป้ายเม็ดยา `▲+X%` / `▼-X%` กลางเส้นเชื่อมระหว่างปี เพิ่มวงแหวนไฮไลต์รอบจุดปีที่กำลังเลือกอยู่ และคลิกจุดปีบนกราฟเพื่อสลับปีทั้งแดชบอร์ดได้ทันที
+  3. **โซนสีพื้นหลังเกณฑ์ (Safety Zone Shading) + แถบสรุปอัตโนมัติ (`#trendSmartPills`)**: ระบายพื้นหลังเขียวมิ้นต์อ่อน ≥95% และชมพูอ่อน <85% พร้อมป้ายสรุปปีที่สูงสุดและจำนวนเด็กที่ขาดเกณฑ์ 95% ของปีที่เลือก
+  4. **ปุ่มเปิด–ปิด "🚨 ซ้อนผู้ป่วย VPD รายปี"** (`toggleTrendVpdOverlay`): แสดงแท่งจำนวนผู้ป่วย VPD (หัด/หัดเยอรมัน/คางทูม) บนแกนขวาคู่กับเส้นความครอบคลุมวัคซีน
+  5. **ปรับปรุง Tooltip + ปุ่มคัดลอกภาพกราฟ (`copyTrendCardImage`)**: วาดเส้นประ 90%/95% ผ่าน plugin แทน dataset (ตัดจุดวงกลมและบรรทัดซ้ำซ้อนใน Tooltip ออก) แสดงข้อมูลเชิงลึกครบ (ฉีดแล้ว/เป้าหมาย, เด็กยังไม่ฉีด, ขาด 95%, YoY, VPD) และเพิ่มปุ่ม `🖼️ คัดลอกกราฟ` (ซ่อนแถบปุ่มตอนจับภาพ พร้อม Fallback ดาวน์โหลด PNG)
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.4`), `DEVELOPMENT.md` (`v2.5.4`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ทดสอบสลับโหมดรายปีงบฯ ↔ เทียบ Q1–Q4 ข้ามปี, กดเปิด/ปิดซ้อนผู้ป่วย VPD, คลิกจุดปีบนกราฟเพื่อสลับปีทั้งหน้า, ตรวจ Tooltip และกดปุ่มคัดลอกกราฟ
+
+### [v2.5.3] — 2026-12-16 (`dashboard.html` → `v2.10.3`)
+- **ปรับจุดแจ้งเตือนผู้ป่วย VPD บนการ์ดอำเภอ (`dashboard.html`)**:
+  - ย้ายจุดเตือนจากหน้าชื่ออำเภอไปวาง **ด้านหลังชื่ออำเภอ** (`.dc-vpd-badges` ภายใน `.dc-name`)
+  - **แยกรายโรคตามสีเดียวกับแผนที่** พร้อมใส่ **ตัวเลขจำนวนผู้ป่วยไว้ตรงกลางวงกลม** และเอฟเฟกต์กระพริบเรดาร์ตามสีโรค (`dcVpdDotPulse`):
+    - สีแดง (`.vpd-measles`): โรคหัด (Measles)
+    - สีม่วง (`.vpd-rubella`): โรคหัดเยอรมัน (Rubella)
+    - สีน้ำเงิน (`.vpd-mumps`): โรคคางทูม (Mumps)
+  - มี Tooltip แสดงชื่อโรคและจำนวนผู้ป่วยเมื่อชี้ และคงเอฟเฟกต์ขอบการ์ดเรืองแสง (`risk-pulse`) สำหรับอำเภอเสี่ยงสูง (`<95%` + พบผู้ป่วย VPD)
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.3`), `DEVELOPMENT.md` (`v2.5.3`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ตรวจสอบการ์ดอำเภอที่มีผู้ป่วย VPD (เช่น ยางตลาด, กมลาไสย, กุฉินารายณ์, นามน, ร่องคำ, หนองกุงศรี) ว่าวงกลมกระพริบอยู่หลังชื่ออำเภอ แยกสีตามโรคและแสดงตัวเลขตรงกลางคมชัด
+
+### [v2.5.2] — 2026-12-16 (`dashboard.html` → `v2.10.2`)
+- **ล็อคขอบเขตแผนที่แบบเข้มงวด + หน้ากากบังพื้นที่ภายนอก (Strict Map Lock + Inverted Frost Mask) (`dashboard.html`)**:
+  - **ระดับจังหวัด (ภาพรวมทั้งจังหวัด)**: ล็อคแผนที่ไว้เฉพาะ จ.กาฬสินธุ์ ด้วย `zoomSnap: 0.25`, `inertia: false`, `maxBoundsViscosity: 1.0`, ปิดการลากแผนที่ (`dragging.disable()`) เมื่ออยู่ที่ระดับซูมเริ่มต้น และจำกัดขอบเขตการเลื่อน (`panInsideBounds`) เมื่อซูมเข้า พร้อมหน้ากากสีอ่อน (`mmr2MaskLayer` ใน pane `mmr2MaskPane` z-index 320) บังพื้นที่จังหวัดข้างเคียงทั้งหมด ซูมเข้า–ออกดู 18 อำเภอได้เท่านั้น
+  - **ระดับอำเภอ (เมื่อเลือกการ์ดอำเภอ)**: ล็อคแผนที่และหน้ากากบังพื้นที่เฉพาะอำเภอที่เลือก ซ่อนขอบเขตอำเภออื่นและป้องกันการคลิกหลุดไปอำเภออื่น ทำได้แค่ซูมเข้า–ออกและเลื่อนดูตำบล/หน่วยบริการภายในอำเภอนั้นเท่านั้น
+  - แก้ไข Race Condition จาก `flyToBounds` ที่ถูกขัดจังหวะ โดยคำนวณ `minZoom` จาก `getBoundsZoom()` โดยตรงและยกเลิก `mmr2PendingLockHandler` เก่าก่อนสั่งบินทุกครั้ง
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.2`), `DEVELOPMENT.md` (`v2.5.2`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ทดสอบโหมดจังหวัด: ลากแผนที่ออกไปจังหวัดข้างเคียงไม่ได้, ซูมเข้า–ออกดูอำเภอได้, จังหวัดรอบนอกถูกบังด้วยหน้ากากเรียบร้อย
+  - ทดสอบโหมดอำเภอ: คลิกการ์ดอำเภอ → แผนที่ล็อคและบังพื้นที่รอบนอกเหลือเฉพาะอำเภอที่เลือก ซูมเข้า–ออกดูตำบลและหมุด รพ.สต. ได้โดยไม่หลุดออกนอกอำเภอ
+
+### [v2.5.1] — 2026-12-16 (`dashboard.html` → `v2.10.1`)
+- **Spotlight Hover Suite ครบ 5 จุดทั่วแดชบอร์ด (`dashboard.html`)**:
+  1. **Chart.js Bar Charts (`districtChartInst`, `agencyChartInst`)**: ชี้แท่งกราฟใดให้แท่งนั้นคมชัดพร้อมขอบเข้มและหรี่แท่งอื่นเหลือ 26% พร้อมเชื่อม Sync ส่องอำเภอหรือหมุด รพ.สต. บนแผนที่แบบเรียลไทม์ (`applyBarChartSpotlight`)
+  2. **ตารางรายชื่อหน่วยบริการ (`#tableBody`)**: ชี้แถว รพ.สต. ให้แถวนั้นเด่นขึ้นพร้อมแถบสีเกณฑ์ด้านซ้าย (`--row-accent`) และหรี่แถวอื่นลง พร้อม Sync ไปส่องอำเภอ (โหมดจังหวัด) หรือขยายหมุด+ป้าย รพ.สต. บนแผนที่ (โหมดอำเภอ) ผ่าน `highlightMapUnitPin`
+  3. **แผงการ์ด 18 อำเภอ (`.district-grid`)**: หรี่การ์ดอำเภออื่นลงอย่างนุ่มนวล (`opacity: 0.56`) เมื่อชี้การ์ดใดการ์ดหนึ่ง ควบคู่กับ Card↔Map Sync
+  4. **ขอบเขตตำบลบนแผนที่ (`mmr2TambonLayer`)**: ชี้ตำบลใดให้ขอบเขตตำบลนั้นสว่างเด่นขึ้นพร้อมหรี่ตำบลรอบข้าง และเน้นหมุด+ป้าย รพ.สต. ที่อยู่ในตำบลนั้นผ่าน `highlightMapTambonPins`
+  5. **การ์ด KPI, Proactive Hub และโหมดเทียบ 2 อำเภอ (`#vsModal`)**: เพิ่มแสงเรืองอ่อนๆ ตามปลายเมาส์ (Cursor Radial Spotlight) บน `.kpi-card` และ `.ph-card` และเพิ่ม Synchronized Row Spotlight ในหน้าเทียบ 2 อำเภอให้แถวตัวชี้วัดเดียวกันสว่างพร้อมกันทั้งฝั่งซ้ายและขวา (รองรับ `prefers-reduced-motion` และซ่อนอัตโนมัติใน `@media print`)
+- **ไฟล์ที่เกี่ยวข้อง**: `dashboard.html` (`v2.10.1`), `DEVELOPMENT.md` (`v2.5.1`)
+- **วิธีทดสอบ**:
+  - ตรวจสอบไวยากรณ์ JavaScript ทุกบล็อกด้วย `node --check` ผ่านครบทั้งหมด
+  - ทดสอบชี้กราฟแท่ง, แถวตาราง รพ.สต., การ์ดอำเภอ, โพลิกอนตำบล, การ์ด KPI/Proactive Hub และแถวเทียบ 2 อำเภอ แล้วเลื่อนเมาส์ออกเพื่อยืนยันว่าคืนค่าสี/ความทึบเดิมครบทุกจุด
+
+### `[Project v2.5.0 | MMR2 v2.10.0]` — 2026-12-16 (5 Interactive Power Features: VS Battle, What-if Slider, Award Card, Presentation Tour & Ctrl+K Search)
+- **สิ่งที่แก้ไข / เพิ่ม:** เพิ่มลูกเล่นเชิงโต้ตอบครบทั้ง 5 ฟีเจอร์พร้อมแถบเครื่องมือใน `.scope-bar` และปุ่มลอยตัวใน `dashboard.html` (`v2.10.0`) (ซ่อนอัตโนมัติใน `@media print`):
+  1. **โหมดเทียบ 2 อำเภอตัวต่อตัว (`#vsModal` / `openDistrictVsModal`):** เลือก 2 อำเภอมาเทียบกันพร้อมปุ่มสลับฝั่ง (`⇄`) แสดงความครอบคลุม `%`, มงกุฎผู้นำ, เด็กยังไม่ฉีด, ขาด 95%, แนวโน้ม YoY, สัดส่วน รพ.สต. ผ่าน 95%, แยกสังกัด และ VPD
+  2. **สไลเดอร์จำลองตามฉีดเพิ่ม (`#simModal` / `openWhatIfSliderModal`):** ลากจำนวนเด็กที่จะตามฉีดเพิ่มพร้อมปุ่มลัด (`+1/+5/+10/แตะ 95%/ครบ 100%`) ดู `%`, สีเกณฑ์, อันดับจังหวัดใหม่ และจำนวนคนที่ต้องฉีดเพิ่มเพื่อแซงอำเภออันดับถัดไปแบบเรียลไทม์ (พร้อม Confetti เมื่อแตะ 100%)
+  3. **การ์ดชื่นชมผลงานส่ง LINE (`#awardModal` / `openAwardPickerOrCurrent` & ปุ่ม `🏅 การ์ดชื่นชม` ใน `#unitModal`):** สร้างเกียรติบัตรดิจิทัลสำหรับอำเภอและ รพ.สต. ที่ผ่าน `≥95%` / `100%` พร้อมคัดลอกรูป PNG ลงคลิปบอร์ดส่ง LINE หรือดาวน์โหลด PNG ได้ทันที
+  4. **โหมดนำเสนอห้องประชุม (`#tourBar` / `togglePresentationTour`):** เข้าสู่หน้าจอสะอาดตาสำหรับขึ้นโปรเจกเตอร์ พร้อมแถบควบคุมเล่นอัตโนมัติ (`4.5 / 6 / 8 วิ`), กดย้อนกลับ/ถัดไป ให้แผนที่บินซูมไล่ดูครบ 18 อำเภอพร้อมสรุปตัวเลขสำคัญ
+  5. **ช่องค้นหาด่วนลอยตัว (`#quickSearchModal` / `#quickSearchFab` / `Ctrl+K`):** พิมพ์ค้นหาชื่ออำเภอ ตำบล หรือ รพ.สต. จากจุดไหนก็ได้ พร้อมรองรับปุ่มลูกศรขึ้น–ลงและ Enter เพื่อบินซูมแผนที่หรือเปิดหน้ารายละเอียด Q1–Q4 ทันที
+- **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html`, `DEVELOPMENT.md`
+- **วิธีทดสอบ:** เปิด `dashboard.html` → ทดสอบทั้ง 5 ปุ่มในแถบ `✨ เครื่องมือช่วยวิเคราะห์` รวมถึงปุ่ม `🏅 การ์ดชื่นชม` ในหน้าต่าง รพ.สต. ที่ได้ ≥95% และกด `Ctrl+K` เพื่อทดสอบค้นหาด่วน
+
+### `[Project v2.4.20 | MMR2 v2.9.17]` — 2026-12-16 (Subdistrict-Level VPD Radar Pulse Overlay & Auto-Sync)
+- **สิ่งที่แก้ไข / เพิ่ม:** เพิ่มวงกลมผู้ป่วยโรค VPD พร้อมวงคลื่นเรดาร์ระดับตำบลใน `dashboard.html` (`v2.9.17`) และอัปเดตสคริปต์ซิงก์อัตโนมัติ `sync_hdc_mmr2.py`:
+  - **ข้อมูล VPD รายตำบล (`MMR2_VPD_REF.years[y].tambons`):** ดึงยอดผู้ป่วยหัด (Measles), หัดเยอรมัน (Rubella) และคางทูม (Mumps) แยกรายตำบลจาก `VPDdashboard.html` มาฝังใน `dashboard.html` และปรับ `build_mmr2_vpd_ref()` ใน `sync_hdc_mmr2.py` ให้ซิงก์ระดับตำบลอัตโนมัติทุกเช้า
+  - **วงคลื่นเรดาร์ VPD รายตำบลบนแผนที่ระดับอำเภอ:** เมื่อคลิกเข้าดูรายอำเภอ แสดงวงกลมโรคตามสี (แดง/ม่วง/น้ำเงิน) พร้อมวงคลื่นเรดาร์ (`.vpd-pulse`) เฉพาะตำบลที่มีผู้ป่วยและมี MMR2 `<95%`, ขยายรับเมาส์เมื่อชี้, แสดงรายละเอียด VPD ใน Tooltip ของตำบล และผ่านระบบกันชนไม่ให้ทับหมุด รพ.สต. หรือป้ายชื่อ
+- **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html`, `sync_hdc_mmr2.py`, `DEVELOPMENT.md`
+- **วิธีทดสอบ:** เปิด `dashboard.html` → คลิกเข้าดู อ.ยางตลาด (ต.นาดี หัด 1, ต.บัวบาน คางทูม 1, ต.หัวงัว คางทูม 1) หรือ อ.กุฉินารายณ์ (ต.กุดค้าว, ต.กุดหว้า, ต.บัวขาว) → ตรวจสอบว่าเห็นวงกลมโรคพร้อมวงคลื่นเรดาร์ในตำบลที่ `<95%`, ชี้เมาส์ขยายตัวพร้อม Tooltip และไม่ซ้อนทับหมุด รพ.สต.
+
+### `[Project v2.4.19 | MMR2 v2.9.16]` — 2026-12-16 (Numbered Unit Pins & Zero-Overlap Pin/Label/Tambon Layout)
+- **สิ่งที่แก้ไข / เพิ่ม:** เพิ่มตัวเลขร้อยละในวงกลมหมุดหน่วยบริการ และอัปเกรดระบบกันชนให้วงกลม ป้ายชื่อหน่วยบริการ และป้ายชื่อตำบลไม่ซ้อนทับกันใน `dashboard.html` (`v2.9.16`):
+  - **ตัวเลขในวงกลมหมุดหน่วยบริการ (`.map-unit-pin`):** ขยายขนาดวงกลมเป็น `26×26px` พร้อมแสดงตัวเลขร้อยละความครอบคลุมสีขาวตัวหนา (`Math.round(u.percent)` หรือ `-` เมื่อไม่มีเป้าหมาย) ตรงกลางวงกลมทุกแห่ง
+  - **กันชนวงกลมไม่ให้ซ้อนกัน (Screen-Space Pin Repulsion):** เพิ่มตัวคำนวณแยกวงกลมหมุดหน่วยบริการใน `layoutMapLabels()` ระยะห่างขั้นต่ำ `31px` ผ่าน `--pin-dx` / `--pin-dy` ทำให้หมุดที่อยู่ใกล้กันในตำบลเดียวกันกระจายตัวชัดเจนไม่ซ้อนทับกันในทุกระดับซูม
+  - **กันชนตัวหนังสือกับวงกลมและชื่อตำบล:** บันทึกกรอบของทุกวงกลมลงใน `placed[]` ก่อนวางป้ายชื่อหน่วยบริการ (`.map-unit-label` ยึดตำแหน่งตามหมุดที่ขยับแล้ว) และป้ายชื่อตำบล (`.map-tambon-label` ใน `mmr2LabelLayer`) เพื่อให้ตัวหนังสือไม่ทับวงกลมและไม่ทับกันเอง
+- **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html`, `DEVELOPMENT.md`
+- **วิธีทดสอบ:** เปิด `dashboard.html` → คลิกเข้าดู อ.กุฉินารายณ์ หรืออำเภอที่มีหลาย รพ.สต. ในตำบลเดียวกัน → ตรวจสอบว่าทุกวงกลมมีตัวเลขร้อยละอยู่ข้างใน ไม่มีวงกลมซ้อนกัน ป้ายชื่อหน่วยบริการไม่โดนวงกลมทับ และป้ายชื่อตำบล (`ต.xxx`) วางอยู่ในพื้นที่ว่างไม่ซ้อนทับ
+
+### `[Project v2.4.18 | MMR2 v2.9.15]` — 2026-12-16 (Fix Choropleth Color Reset on Hover & Add Subdistrict Labels on District Map)
+- **สิ่งที่แก้ไข / เพิ่ม:** แก้ปัญหาแผนที่อำเภอเปลี่ยนเป็นสีฟ้าค่าเริ่มต้นของ Leaflet หลังเอาเมาส์ชี้ และเพิ่มป้ายชื่อตำบลในโหมดระดับอำเภอใน `dashboard.html` (`v2.9.15`):
+  - **เก็บเฉดสีตามผลงาน (`_baseStyle`):** บันทึกสไตล์สีตามเกณฑ์ผลงานของแต่ละอำเภอไว้บน `layer._baseStyle` และใช้ `lyr.setStyle(lyr._baseStyle)` แทน `mmr2BoundaryLayer.resetStyle(lyr)` ใน `highlightMapDistrict()` ทำให้เฉดสีตามเกณฑ์ความครอบคลุม (`100%` ฟ้า, `95–99%` เขียวเข้ม, `90–94%` เขียวอ่อน, `85–89%` ส้ม, `<85%` แดง) คงอยู่ถูกต้องเสมอทั้งตอนชี้และหลังเอาเมาส์ออก
+  - **แสดงชื่อตำบลบนแผนที่ระดับอำเภอ (`.map-tambon-label`):** เมื่อคลิกเลือกอำเภอ แสดงป้ายชื่อตำบล (`ต.ชื่อตำบล`) แบบโปร่งแสงขอบเส้นประตรงกลางแต่ละตำบลแยกความต่างจากป้ายชื่อหน่วยบริการชัดเจน (`zIndexOffset: -50`)
+- **ไฟล์ที่เกี่ยวข้อง:** `dashboard.html`, `DEVELOPMENT.md`
+- **วิธีทดสอบ:** เปิด `dashboard.html` → ตรวจสอบว่าทั้ง 18 อำเภอแสดงเฉดสีตามผลงาน (แดง/ส้ม/เขียว/ฟ้า) และเมื่อชี้เมาส์เข้า–ออกสีไม่เพี้ยนเป็นสีฟ้า → คลิกเลือกอำเภอใดก็ได้เพื่อตรวจสอบว่าแสดงชื่อตำบล (`ต.xxx`) ครบทุกตำบลพร้อมเส้นประและสีผลงานรายตำบล
 
 ### `[Project v2.4.17 | MMR2 v2.9.14]` — 2026-12-16 (5-Suite Interactive Leaflet Map Effects)
 - **สิ่งที่แก้ไข / เพิ่ม:** เพิ่มเอฟเฟคแผนที่ครบทั้ง 5 ชุดใน `dashboard.html` (`v2.9.14`) พร้อมเปลี่ยน renderer เป็น SVG (`preferCanvas: false`) เพื่อให้ transition คมชัดและรองรับ CSS animation เต็มรูปแบบ (ปิดอัตโนมัติใน `@media print` และ `prefers-reduced-motion`):
@@ -521,3 +761,34 @@
 * **แนวทางสำหรับรอบพัฒนาถัดไป:**
 
   * รอรับโจทย์พัฒนาต่อจากผู้ใช้ (และทุกครั้งที่แก้ไขจะใส่เลขเวอร์ชันในไฟล์ที่เกี่ยวข้อง + บันทึกลงตาราง/หัวข้อนี้เสมอ)
+### 2026-12-16 — `VPDdashboard.html` (Part 1 Upgrade) — Proactive Surveillance Hub, Executive Summary Modal & Zero-Case Award Card
+- **Proactive Surveillance Hub (`#proactiveSurveillanceHub`)**: Added 4 VPD-specific epidemiological intelligence cards (Outbreak & 5-Year Median Watch with clickable exceeding-disease chips, Active Cluster Radar `≥2` cases/village with one-click Spot Map zoom, High-Risk Age Alert with top-3 age progress bars & vaccine cross-link, and Immunity Gap Priority ranking high-risk districts from `VPD_VAC_REF`).
+- **Executive Summary Modal (`#vpdExecModal`)**: Added `📑 สรุปข้อมูลผู้บริหาร` modal with 4 executive KPIs, Top 5 Hotspot Districts, Active Clusters & High-Risk Age summary, and one-click LINE text copy, PNG poster capture (`html2canvas`), PNG download, and Print.
+- **Zero-Case Digital Award Card (`#vpdAwardModal`)**: Added `🏅 การ์ดปลอดโรค (0 ราย)` certificate in exact MMR2 gold-bordered design with dropdown picker for all 0-case districts, pastel confetti, LINE image copy, and PNG download; preserved `VPD_DATA` and `VPD_VAC_REF` untouched.
+
+### 2026-12-16 — `Fludashboard.html` (`v2.3.0`) — Full MMR2 Visual & Interactive Parity (Warm Amber Theme + 5-Tier Performance Colors)
+- **Theme & Performance Color Separation**: Kept Influenza's **Warm Amber Sun** (`#d97706`/`#f59e0b`) as the primary UI theme (centered `FLU` `.header-mark`, toolbar, Proactive Hub, modals, FAB), while strictly applying 5-tier performance colors (`#0284c7`, `#059669`, `#65a30d`, `#ea580c`, `#dc2626`) across all district cards, choropleth map, Kawaii glossy bar charts, and badges.
+- **Visual & Map Upgrades**: Upgraded to 6×3 flat pastel left-accent district cards, watermark-free `#f1f5f9` locked vector choropleth map with 134-tambon drill-down (`KALASIN_TAMBON_BOUNDARY`), MMR2-exact Kawaii glossy vertical bar chart (`#pctChart` `0%–118%` with #1 star-leaf badge + 90%/95% dashed lines), smart collision-avoiding pill labels with leader lines on `#riskMatrixChart`, Pastel Illustrated Insights Cards (`≥95%` / `<90%`), and Cute Pastel Proactive Intelligence Hub (80/20 What-if Top 5/10/15, Gap 90%/95%, V11 vs V12 progress breakdown, NHSO Audit).
+- **5 Power Features, Digital Award Card & Mobile Parity**: Added District VS (`#vsModal`), Catch-up Simulator (`#simModal`), exact MMR2 Digital Award Card (`#awardModal` with picker + LINE copy/PNG + 2.5s auto-popup on `≥95%` units), Auto-Tour 18 Districts (`#tourBar`), Quick Search (`Ctrl+K` + lifted `.qs-fab`), `#unitModal` image/award buttons, 5-Zone Spotlight Hover, and full mobile responsiveness; preserved `const FLU_DATA` untouched for `sync_nhso_flu.py`.
+
+### 2026-12-16 — `EPIdashboard.html` (`v2.3.4`) — Default Initial View Set to R-Score
+- **Default Mode (`rscoreMode = true`)**: Changed the initial state of `EPIdashboard.html` to open directly in **R-Score** composite mode (overview across all active EPI vaccines), while still allowing one-click switching to any individual vaccine pill in reports 1.1 and 2.1.
+
+### 2026-12-16 — `EPIdashboard.html` (`v2.3.3`) — Full Mobile Responsiveness Fix
+- **Floating FAB Overlap Fix**: Lifted `.qs-fab` above `#btnBackToTop` (`bottom: 66px` desktop / `bottom: 58px` mobile) so the corner buttons never collide.
+- **District Cards, Risk Matrix & Map Labels (`≤768px` / `≤720px`)**: Switched mobile `.district-card` from fixed `66px` height to flexible horizontal row (`min-height: 54px`) with clean text ellipsis matching MMR2 & PCV, adjusted `.risk-matrix-wrap` height to `280px` on mobile, and scaled `.map-tambon-label` down to `9px`.
+- **Modals & Power Tools (`#execModal`, `#unitModal`, `#awardModal`, `.tour-hud`, `.tool-pill-btn`)**: Added full MMR2-parity mobile layouts for Executive Summary Modal (2-col KPI/action grids, `94dvh`), Unit Modal (compact action buttons, wrapping head), Digital Award Card (`≤560px` compact typography + full-width LINE/PNG buttons), constrained Auto-Tour HUD (`max-width: calc(100vw - 20px)`), and compact toolbar pills.
+
+### 2026-12-16 — `PCVdashboard.html` (`v2.3.7`) — Full Mobile Responsiveness Fix
+- **Floating FAB Overlap Fix**: Lifted `.qs-fab` above `#btnBackToTop` (`bottom: 66px` desktop / `bottom: 58px` mobile, hiding `.tool-kbd` on small screens) so the two corner buttons never collide.
+- **District Cards & Map Labels (`≤768px` / `≤720px`)**: Switched mobile `.district-card` from fixed `66px` height to flexible horizontal row (`min-height: 54px`) with clean text ellipsis matching MMR2, and scaled `.map-tambon-label` down to `9px` for crisp mobile choropleth legibility.
+- **Modals & Power Tools (`#execModal`, `#unitModal`, `#awardModal`, `.tour-hud`, `.tool-pill-btn`)**: Added full MMR2-parity mobile layouts for Executive Summary Modal (2-col KPI/action grids, `94dvh`), Unit Modal (compact action buttons, wrapping head), Digital Award Card (`≤560px` compact typography + full-width LINE/PNG buttons), constrained Auto-Tour HUD (`max-width: calc(100vw - 20px)`), and compact toolbar pills.
+
+### 2026-12-16 — `dashboard.html` (`v2.10.12`) — Mobile Polish (Award Card, Toolkit Pills & Tour HUD)
+- **Digital Award Card Mobile Responsive (`≤560px`)**: Compacted `#awardModal`, `.award-card-canvas` (`18px 14px`), trophy (`40px`), title (`19px`), score pill (`28px` with wrap), chips, footer, and stacked full-width LINE copy / PNG download buttons for small phones (`360–430px`).
+- **Toolbar & Auto-Tour HUD (`≤640px`)**: Compacted `.tool-pill-btn` sizing for balanced wrapping and constrained `.tour-hud` with `max-width: calc(100vw - 20px)` and `flex-wrap: wrap` so it never overflows narrow viewports.
+
+### 2026-12-16 — `EPIdashboard.html` (`v2.3.2`) — Smart Non-Overlapping Risk Matrix Labels & Award Card Fix
+- **Risk Matrix Smart Labels (`epiRiskSmartLabels`)**: Replaced static `datalabels` on `#riskMatrixChart` with a collision-avoiding pill-label plugin with thin leader lines and dot-hitbox avoidance so clustered districts at `100%` never overlap each other or cover dots; expanded X-axis max to `103%` with chart padding.
+- **Digital Award Card Fix (Normal Single-Vaccine Mode + Toolbar Bootstrap)**: Added missing `window._currentUnitModalItem`, `#btnUnitAward` toggle, and 2.5s auto-popup trigger to the default single-vaccine branch of `openUnitModal`; hardened `openAwardPickerModal()` to source from full `data` (unaffected by performance filters) and pre-select the active district like MMR2; moved initial `refreshAll()` after all Power Feature / Proactive Hub declarations so every feature initializes cleanly on load.
+

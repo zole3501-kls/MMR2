@@ -1077,7 +1077,7 @@
         }
 
     
-        /* ===== Motion & Micro-Interaction Pack (v2.3.1) ===== */
+        /* ===== Motion & Micro-Interaction Pack (v2.3.2) ===== */
         /* 1. Ambient Header Aurora Glow (GPU-only transform/opacity) */
         .header { position: relative; overflow: hidden; }
         .header::before {
@@ -1209,6 +1209,687 @@
             }
         }
 
+
+        /* ===== Executive 2-Act Presentation Mode (v2.3.3) ===== */
+        .exec-pres-card {
+            position: fixed; top: 18px; right: 18px; z-index: 9995;
+            width: 330px; max-width: calc(100vw - 24px);
+            background: rgba(15, 23, 42, 0.93); color: #f8fafc;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-top: 4px solid #f43f5e;
+            border-radius: 18px; padding: 14px 16px;
+            box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(10px);
+            display: none; flex-direction: column; gap: 6px;
+            font-family: 'Prompt', sans-serif;
+            animation: epCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .exec-pres-card.active { display: flex; }
+        .exec-pres-card.hidden-by-user { display: none !important; }
+        @keyframes epCardIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .ep-phase-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            font-size: 11px; font-weight: 700; color: #cbd5e1;
+        }
+        .ep-phase-pill {
+            background: rgba(255, 255, 255, 0.14); color: #ffffff;
+            padding: 2px 9px; border-radius: 999px; font-size: 11px;
+        }
+        .ep-title { font-size: 17px; font-weight: 800; color: #ffffff; line-height: 1.3; }
+        .ep-metric { font-size: 24px; font-weight: 800; color: #fde047; line-height: 1.2; }
+        .ep-sub { font-size: 12.5px; color: #e2e8f0; line-height: 1.45; }
+        .ep-tip {
+            margin-top: 4px; padding: 7px 10px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.10); border-left: 3px solid #f43f5e;
+            font-size: 12px; color: #f1f5f9; line-height: 1.4;
+        }
+
+        .exec-pres-hud {
+            position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9996;
+            display: none; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px;
+            background: rgba(15, 23, 42, 0.94); color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 14px 11px; border-radius: 999px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(10px);
+            font-family: 'Prompt', sans-serif; font-size: 12.5px; font-weight: 600;
+            max-width: calc(100vw - 20px); overflow: hidden;
+        }
+        .exec-pres-hud.active { display: inline-flex; }
+        .exec-pres-hud .ep-hud-status {
+            color: #fde047; font-weight: 700; padding: 0 6px; white-space: nowrap;
+        }
+        .exec-pres-hud button {
+            border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12);
+            color: #ffffff; padding: 4px 10px; border-radius: 999px;
+            font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600;
+            cursor: pointer; transition: background 0.15s ease; white-space: nowrap;
+        }
+        .exec-pres-hud button:hover { background: rgba(255, 255, 255, 0.24); }
+        .exec-pres-hud button.on { background: #be123c; border-color: #f43f5e; }
+        .exec-pres-hud button.stop { background: #e11d48; border-color: #fb7185; }
+        .ep-hud-prog {
+            position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #fde047 0%, #f43f5e 100%);
+            pointer-events: none;
+        }
+        .ep-hud-prog.running {
+            animation: epHudTick var(--ep-dur, 4s) linear forwards;
+        }
+        @keyframes epHudTick {
+            from { width: 0%; }
+            to   { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .exec-pres-card {
+                top: 8px; right: 8px; left: 8px; width: auto; max-width: none;
+                padding: 11px 13px; border-radius: 14px;
+            }
+            .ep-title { font-size: 15px; }
+            .ep-metric { font-size: 20px; }
+            .ep-sub, .ep-tip { font-size: 11.5px; }
+            .exec-pres-hud {
+                bottom: 8px; border-radius: 16px; padding: 8px 10px 10px; gap: 5px;
+                font-size: 11.5px;
+            }
+            .exec-pres-hud button { padding: 4px 8px; font-size: 11px; }
+        }
+        @media print {
+            .exec-pres-card, .exec-pres-hud { display: none !important; }
+        }
+
+
+        /* ===== VPD v2.5.4: 4 Complete Epidemiological Charts ===== */
+        .vpd-chart-tools, .vpd-card-head-row {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+        }
+        .vpd-card-head-row h3 { margin: 0 !important; font-size: 15.5px; }
+        .vpd-seg-toggle {
+            display: inline-flex; background: #ffe4e6; border: 1.5px solid #fda4af;
+            border-radius: 999px; padding: 2px; gap: 2px;
+        }
+        .vpd-seg-btn {
+            border: none; background: transparent; color: #9f1239;
+            padding: 4px 11px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+            font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.18s ease;
+        }
+        .vpd-seg-btn.active {
+            background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+            color: #ffffff; box-shadow: 0 3px 8px rgba(190, 18, 60, 0.3);
+        }
+        .vpd-prov-tag {
+            background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
+            padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+        }
+        .vpd-donut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 20px; }
+        .vpd-donut-card { min-height: 230px !important; height: auto !important; }
+        .vpd-donut-body {
+            display: grid; grid-template-columns: 175px 1fr; align-items: center; gap: 16px;
+            padding-top: 4px;
+        }
+        .vpd-donut-canvas-wrap { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+        .vpd-donut-center {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; pointer-events: none; text-align: center;
+        }
+        .vpd-donut-center strong { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.15; }
+        .vpd-donut-center span { font-size: 11px; font-weight: 600; color: #64748b; }
+        .vpd-donut-legend { display: flex; flex-direction: column; gap: 8px; }
+        .vpd-dl-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 8px 12px; font-size: 13px;
+        }
+        .vpd-dl-left { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #334155; }
+        .vpd-dl-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+        .vpd-dl-val { font-weight: 800; color: #0f172a; white-space: nowrap; }
+
+        .vpd-quadrant-wrap {
+            background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px;
+            padding: 12px 14px; margin: 10px 0 14px;
+        }
+        .vpd-quad-legend {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+        }
+        .vpd-q-pill {
+            font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+            border: 1px solid transparent;
+        }
+        .vpd-q-pill.q-danger { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+        .vpd-q-pill.q-watch  { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+        .vpd-q-pill.q-silent { background: #fefce8; color: #854d0e; border-color: #fef08a; }
+        .vpd-q-pill.q-safe   { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+        .vpd-quad-canvas-box { position: relative; height: 320px; width: 100%; }
+
+        @media (max-width: 860px) {
+            .vpd-donut-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+        }
+        @media (max-width: 600px) {
+            .vpd-donut-body { grid-template-columns: 1fr; gap: 12px; }
+            .vpd-donut-canvas-wrap { width: 155px; height: 155px; }
+            .vpd-quad-canvas-box { height: 270px; }
+            .vpd-seg-btn { font-size: 11px; padding: 4px 9px; }
+        }
+
+
+/* ===== KLS RISK MATRIX v2.12.0 (Clean Numbered Bubbles + Filter Cards + Interactive Directory) ===== */
+.kls-rm-quad-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 14px;
+}
+.kls-rm-quad-cards.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.kls-rm-qcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    user-select: none;
+}
+.kls-rm-qcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+    border-color: var(--q-color, #94a3b8);
+}
+.kls-rm-qcard.active {
+    background: var(--q-bg, #f8fafc);
+    border-color: var(--q-color, #2563eb);
+    box-shadow: 0 0 0 3px var(--q-ring, rgba(37, 99, 235, 0.16)), 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+.kls-rm-qcard.dimmed {
+    opacity: 0.48;
+}
+.kls-rm-qcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.kls-rm-qcard-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--q-color, #1e293b);
+    line-height: 1.25;
+}
+.kls-rm-qcard-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--q-color, #64748b);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--q-ring, rgba(100,116,139,0.16));
+}
+.kls-rm-qcard-count {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+}
+.kls-rm-qcard-count span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}
+.kls-rm-qcard-desc {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.3;
+}
+.kls-rm-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #475569;
+}
+.kls-rm-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Prompt', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.kls-rm-reset-btn:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+.kls-rm-canvas-shell {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 10px 6px 6px;
+    box-sizing: border-box;
+}
+.kls-rm-dir {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.kls-rm-group {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+.kls-rm-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--q-color, #334155);
+}
+.kls-rm-group-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.kls-rm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 5px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #1e293b;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+    line-height: 1.2;
+}
+.kls-rm-chip:hover, .kls-rm-chip.hovered {
+    transform: translateY(-1px);
+    border-color: var(--q-color, #2563eb);
+    background: var(--q-bg, #eff6ff);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+.kls-rm-chip.selected {
+    border-color: var(--q-color, #2563eb);
+    background: var(--q-color, #2563eb);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--q-ring, rgba(37,99,235,0.28));
+}
+.kls-rm-chip-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--q-color, #64748b);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.kls-rm-chip.selected .kls-rm-chip-num {
+    background: #ffffff;
+    color: var(--q-color, #0f172a);
+}
+.kls-rm-chip-meta {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+.kls-rm-chip.selected .kls-rm-chip-meta {
+    color: rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 768px) {
+    .kls-rm-quad-cards, .kls-rm-quad-cards.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .kls-rm-qcard {
+        padding: 9px 10px;
+        border-radius: 12px;
+    }
+    .kls-rm-qcard-count { font-size: 16px; }
+    .kls-rm-qcard-label { font-size: 12px; }
+    .kls-rm-canvas-shell { height: 300px; padding: 6px 6px 4px 2px; }
+    .kls-rm-chip { font-size: 11.5px; padding: 4px 8px 4px 4px; }
+    .kls-rm-chip-num { min-width: 19px; height: 19px; font-size: 10.5px; }
+}
+
+
+/* ===== VPD SPOT MAP FIX v2.5.4 ===== */
+.map-legend {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.map-mode-group {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 999px;
+    padding: 3px;
+}
+.map-mode-group .map-reset-btn {
+    border: none !important; background: transparent !important;
+    padding: 5px 11px !important; font-size: 12px !important; border-radius: 999px !important;
+    color: #881337 !important; box-shadow: none !important;
+}
+.map-mode-group .map-reset-btn:hover {
+    background: rgba(190, 18, 60, 0.1) !important;
+}
+.map-mode-group .map-reset-btn.active {
+    background: #be123c !important; color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(190, 18, 60, 0.28) !important;
+}
+.map-action-group {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.map-action-group .map-reset-btn {
+    border: 1.5px solid #cbd5e1 !important; background: #ffffff !important;
+    color: #334155 !important; padding: 5px 11px !important; font-size: 12px !important;
+}
+.map-action-group .map-reset-btn:hover {
+    border-color: #94a3b8 !important; background: #f8fafc !important;
+}
+.map-action-group .map-reset-btn.active {
+    background: #d97706 !important; color: #ffffff !important;
+    border-color: #d97706 !important;
+}
+.geo-status-bar {
+    padding-right: 138px !important;
+}
+.vpd-pulse-beacon {
+    width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px !important;
+    border-width: 1.8px !important;
+    animation: fxRadarWaveSoft 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite !important;
+}
+@keyframes fxRadarWaveSoft {
+    0%   { transform: scale(0.55); opacity: 0.78; }
+    100% { transform: scale(1.48); opacity: 0; }
+}
+.map-dist-subtle-wrap { background: transparent !important; border: none !important; pointer-events: none !important; }
+.map-dist-subtle {
+    display: inline-block; transform: translate(-50%, -50%);
+    font-family: 'Prompt', sans-serif; font-size: 9.5px; font-weight: 600;
+    color: rgba(51, 65, 85, 0.56); text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+    white-space: nowrap; pointer-events: none;
+}
+.spot-legend-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    vertical-align: middle; margin-right: 4px;
+}
+.spot-legend-cluster {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid #d97706; background: radial-gradient(circle, #9f1239 42%, rgba(251,191,36,0.28) 48%);
+    vertical-align: middle; margin-right: 4px;
+}
+@media (max-width: 768px) {
+    .map-legend { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; gap: 6px !important; }
+    .map-mode-group { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; }
+    .map-mode-group .map-reset-btn { text-align: center !important; justify-content: center !important; font-size: 11px !important; padding: 6px 4px !important; }
+    .map-action-group { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; width: 100% !important; }
+    .map-action-group .map-reset-btn { text-align: center !important; justify-content: center !important; font-size: 11px !important; }
+    .geo-status-bar { padding-right: 12px !important; padding-bottom: 10px !important; }
+}
+
+
+/* ===== VPD MAP CLEAN CHOROPLETH & DISTRICT BUBBLES v2.5.4 ===== */
+.map-bubble-num-wrap {
+    background: transparent !important; border: none !important; pointer-events: none !important;
+}
+.map-bubble-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: translate(-50%, -50%);
+    font-family: 'Prompt', sans-serif; font-weight: 800; color: #ffffff;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.55);
+    white-space: nowrap; pointer-events: none; line-height: 1;
+}
+.map-choro-rate-wrap {
+    background: transparent !important; border: none !important; pointer-events: none !important;
+}
+.map-choro-rate {
+    display: inline-block; transform: translate(-50%, -50%);
+    font-family: 'Prompt', sans-serif; font-size: 9.5px; font-weight: 700;
+    line-height: 1.08; text-align: center; white-space: nowrap; pointer-events: none;
+}
+.map-choro-rate.dark {
+    color: #ffffff; text-shadow: 0 1px 2px rgba(15, 23, 42, 0.72);
+}
+.map-choro-rate.light {
+    color: #1e293b; text-shadow: 0 0 3px rgba(255, 255, 255, 0.92), 0 0 3px rgba(255, 255, 255, 0.92);
+}
+.map-dist-chips {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 10px; padding: 10px 12px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;
+}
+.map-dist-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px 4px 6px; border-radius: 999px;
+    background: #ffffff; border: 1.5px solid #e2e8f0;
+    font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600;
+    color: #1e293b; cursor: pointer;
+    transition: transform .13s ease, border-color .13s ease, box-shadow .13s ease, background .13s ease;
+}
+.map-dist-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--c-accent, #be123c);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.map-dist-chip.active {
+    background: var(--c-accent, #be123c); color: #ffffff;
+    border-color: var(--c-accent, #be123c);
+}
+.map-dist-chip-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--c-accent, #be123c); flex-shrink: 0;
+}
+.map-dist-chip.active .map-dist-chip-dot {
+    background: #ffffff;
+}
+.map-dist-chip-val {
+    font-size: 11px; font-weight: 500; color: #64748b;
+}
+.map-dist-chip.active .map-dist-chip-val {
+    color: rgba(255, 255, 255, 0.92);
+}
+@media (max-width: 768px) {
+    .map-dist-chips { gap: 5px; padding: 8px 9px; }
+    .map-dist-chip { font-size: 11px; padding: 4px 8px 4px 5px; }
+}
+
+
+.map-action-group .map-reset-btn.is-disabled,
+.map-action-group .map-reset-btn:disabled {
+    opacity: 0.42 !important;
+    cursor: not-allowed !important;
+    background: #f1f5f9 !important;
+    color: #94a3b8 !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+
+/* ===== VPD MAP PRO UPGRADE v2.5.4 ===== */
+.map-card.vpd-map-fullscreen {
+    position: fixed !important;
+    inset: 14px !important;
+    z-index: 9990 !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: auto !important;
+    background: #ffffff !important;
+}
+.map-card.vpd-map-fullscreen #vpdSpotMap {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 460px !important;
+}
+#vpdSpotMap.hide-zero-tambon .map-tambon-label:not(.has-cases) {
+    display: none !important;
+}
+.vpd-pop-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed #e2e8f0;
+}
+.vpd-pop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a !important;
+    font-family: 'Prompt', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+.vpd-pop-btn:hover {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #9f1239 !important;
+}
+.vpd-pop-btn.primary {
+    background: #be123c;
+    border-color: #be123c;
+    color: #ffffff !important;
+}
+.vpd-pop-btn.primary:hover {
+    background: #9f1239;
+    color: #ffffff !important;
+}
+@media (max-width: 768px) {
+    .map-card.vpd-map-fullscreen { inset: 6px !important; border-radius: 14px !important; }
+    .map-action-group { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+
+/* ===== VPD MAP POLISH v2.5.4 ===== */
+body.is-capturing .map-card .map-legend,
+body.is-capturing .map-card .leaflet-control-zoom {
+    display: none !important;
+}
+@media (max-width: 768px) {
+    .map-legend .map-reset-btn:last-child {
+        grid-column: auto !important;
+    }
+}
+
+
+/* ===== VPD TABLE CLICK-TO-EXPAND TAMBONS v2.5.4 ===== */
+tr.mu { cursor: pointer; transition: background 0.14s ease; }
+tr.mu.is-open { background: #fff1f2 !important; }
+tr.sr.show { display: table-row !important; }
+.tbl-dist-cell { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tbl-map-jump {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid #fecdd3; background: #ffffff; color: #9f1239;
+    font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+}
+.tbl-map-jump:hover { background: #be123c; color: #ffffff; border-color: #be123c; }
+.tbl-vil-wrap { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tbl-vil-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 7px; border-radius: 999px;
+    background: #ffffff; border: 1px solid #e2e8f0; color: #475569;
+    font-size: 10.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.13s ease;
+}
+.tbl-vil-chip.is-cluster { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+.tbl-vil-chip:hover { background: #be123c; color: #ffffff; border-color: #be123c; }
+@media (max-width: 768px) {
+    #dataTable tr.sr.show { display: grid !important; }
+}
+
+
+/* ===== VPD ALL-MODE DISTRICT & TAMBON LABELS v2.5.4 ===== */
+#vpdSpotMap.hide-zero-tambon .map-tambon-label:not(.has-cases) {
+    display: inline-block !important;
+    opacity: 0.78 !important;
+    font-size: 8.8px !important;
+}
+.map-dist-subtle {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    color: rgba(30, 41, 59, 0.78) !important;
+    text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff, 0 0 5px #ffffff !important;
+}
+.map-dist-under-bubble {
+    display: inline-block;
+    transform: translate(-50%, 0);
+    font-family: 'Prompt', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #1e293b;
+    text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff, 0 0 5px #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1.1;
+}
+.map-choro-rate {
+    font-size: 9.2px !important;
+    line-height: 1.12 !important;
+}
+.map-choro-rate .cr-val {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 600;
+    opacity: 0.92;
+}
+@media (max-width: 768px) {
+    .map-dist-subtle { font-size: 8.2px !important; }
+    .map-dist-under-bubble { font-size: 8px !important; }
+    .map-choro-rate { font-size: 7.8px !important; }
+    .map-choro-rate .cr-val { font-size: 7.2px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1219,7 +1900,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🩺</span>สถานการณ์โรคติดต่อที่ป้องกันได้ด้วยวัคซีน</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.1 · อัพเดท 16 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.5.4 · อัพเดท 16 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
                         <button class="btn-download btn-exec-vpd" onclick="openVpdExecSummary()" type="button">📑 สรุปข้อมูลผู้บริหาร</button>
@@ -1388,7 +2069,13 @@
         <div class="trend-card">
             <div class="trend-head-row">
                 <h3 id="weeklyTitle">📈 แนวโน้มผู้ป่วยรายสัปดาห์ เทียบปีก่อนและค่ามัธยฐาน 5 ปีย้อนหลัง (จ.กาฬสินธุ์)</h3>
-                <span class="median-alert-pill alert-neutral" id="medianAlertPill">กำลังคำนวณแนวโน้ม...</span>
+                <div class="vpd-chart-tools">
+                    <div class="vpd-seg-toggle" role="group" aria-label="โหมดกราฟรายสัปดาห์">
+                        <button type="button" class="vpd-seg-btn active" id="btnWeeklySingle" onclick="setWeeklyMode('weekly')">รายสัปดาห์</button>
+                        <button type="button" class="vpd-seg-btn" id="btnWeeklyCum" onclick="setWeeklyMode('cumulative')">สะสม (Cumulative)</button>
+                    </div>
+                    <span class="median-alert-pill alert-neutral" id="medianAlertPill">กำลังคำนวณแนวโน้ม...</span>
+                </div>
             </div>
             <p class="trend-sub" id="weeklySub">แสดงจำนวนผู้ป่วยรายสัปดาห์เริ่มป่วย (สัปดาห์ที่ 1–52)</p>
             <div class="trend-canvas">
@@ -1405,22 +2092,35 @@
                     <div id="spotMapSub" style="font-size:12px;color:#64748b;margin-top:2px;">1 จุด = ผู้ป่วย 1 ราย (พิกัดระดับหมู่บ้าน / ตำบล จ.กาฬสินธุ์)</div>
                 </div>
                 <div class="map-legend">
-                    <button class="map-reset-btn active" id="btnModePerson" onclick="setSpotMode('person')" type="button">🔴 1 จุด = 1 ราย (หมู่บ้าน)</button>
-                    <button class="map-reset-btn" id="btnModeChoropleth" onclick="setSpotMode('choropleth')" type="button">🗺️ อัตราป่วย/แสน รายอำเภอ</button>
-                    <button class="map-reset-btn" id="btnModeDistrict" onclick="setSpotMode('district')" type="button">📍 สรุปรายอำเภอ</button>
-                    <button class="map-reset-btn" id="btnClusterOnly" onclick="toggleClusterOnly()" type="button">🎯 เฉพาะคลัสเตอร์ (≥2 ราย)</button>
-                    <button class="map-reset-btn" onclick="selectDistrict('ทั้งหมด')" type="button">🔄 ภาพรวมจังหวัด</button>
+                    <div class="map-mode-group" role="group" aria-label="โหมดแผนที่">
+                        <button class="map-reset-btn active" id="btnModePerson" onclick="setSpotMode('person')" type="button">🔴 1 จุด = 1 ราย</button>
+                        <button class="map-reset-btn" id="btnModeChoropleth" onclick="setSpotMode('choropleth')" type="button">🗺️ อัตราป่วย/แสน</button>
+                        <button class="map-reset-btn" id="btnModeDistrict" onclick="setSpotMode('district')" type="button">📍 สรุปรายอำเภอ</button>
+                    </div>
+                    <div class="map-action-group">
+                        <button class="map-reset-btn" id="btnClusterOnly" onclick="toggleClusterOnly()" type="button">🎯 เฉพาะคลัสเตอร์ (≥2 ราย)</button>
+                        <button class="map-reset-btn" id="btnMapResetView" onclick="resetVpdMapView()" type="button" title="รีเซ็ตมุมมองแผนที่ ล้างตัวกรองอำเภอ/คลัสเตอร์ และจัดกึ่งกลางทั้งจังหวัด">🔄 รีเซ็ตภาพรวม</button>
+                        <button class="map-reset-btn" id="btnMapFullscreen" onclick="toggleVpdMapFullscreen()" type="button" title="ขยายแผนที่เต็มจอ (กด Esc เพื่อออก)">⛶ เต็มจอ</button>
+                        <button class="map-reset-btn" id="btnMapExport" onclick="exportVpdMapPng()" type="button" title="บันทึกภาพแผนที่เป็นไฟล์ PNG">📸 บันทึกภาพ</button>
+                    </div>
                 </div>
             </div>
             <div id="vpdSpotMap"></div>
             <div id="choroplethLegend" class="choropleth-legend"></div>
+            <div id="mapDistrictChips" class="map-dist-chips" style="display:none;"></div>
             <div id="geoCompletenessBar" class="geo-status-bar"></div>
         </div>
     </div>
 
     <div class="charts-container">
         <div class="chart-card" id="areaChartCard">
-            <h3 id="areaChartTitle">📊 จำนวนผู้ป่วยรายอำเภอ (18 อำเภอ จ.กาฬสินธุ์)</h3>
+            <div class="vpd-card-head-row">
+                <h3 id="areaChartTitle">📊 จำนวนผู้ป่วยรายอำเภอ (18 อำเภอ จ.กาฬสินธุ์)</h3>
+                <div class="vpd-seg-toggle" role="group" aria-label="หน่วยกราฟพื้นที่">
+                    <button type="button" class="vpd-seg-btn active" id="btnAreaCases" onclick="setAreaMetricMode('cases')">จำนวนราย</button>
+                    <button type="button" class="vpd-seg-btn" id="btnAreaRate" onclick="setAreaMetricMode('rate')">อัตราป่วย/แสน</button>
+                </div>
+            </div>
             <div class="canvas-container" id="areaCanvasWrap">
                 <canvas id="areaChart"></canvas>
             </div>
@@ -1429,6 +2129,36 @@
             <h3 id="ageChartTitle">👶🧑 จำแนกผู้ป่วยตามกลุ่มอายุ 10 ช่วงวัย (จ.กาฬสินธุ์)</h3>
             <div class="canvas-container">
                 <canvas id="ageChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- VPD v2.5.4: Epidemiological Person & Severity Charts (IPD/OPD & Sex Ratio) -->
+    <div class="charts-container vpd-donut-grid" id="vpdPersonSeveritySection">
+        <div class="chart-card vpd-donut-card">
+            <div class="vpd-card-head-row">
+                <h3>🏥 สัดส่วนความรุนแรง (IPD ผู้ป่วยใน vs OPD ผู้ป่วยนอก)</h3>
+                <span class="vpd-prov-tag" id="sevScopeTag">ระดับจังหวัด</span>
+            </div>
+            <div class="vpd-donut-body">
+                <div class="vpd-donut-canvas-wrap">
+                    <canvas id="severityChart"></canvas>
+                    <div class="vpd-donut-center" id="severityCenter"><strong>0%</strong><span>IPD</span></div>
+                </div>
+                <div class="vpd-donut-legend" id="severityLegend"></div>
+            </div>
+        </div>
+        <div class="chart-card vpd-donut-card">
+            <div class="vpd-card-head-row">
+                <h3>👥 สัดส่วนเพศผู้ป่วย (ชาย vs หญิง)</h3>
+                <span class="vpd-prov-tag" id="sexScopeTag">ระดับจังหวัด</span>
+            </div>
+            <div class="vpd-donut-body">
+                <div class="vpd-donut-canvas-wrap">
+                    <canvas id="sexChart"></canvas>
+                    <div class="vpd-donut-center" id="sexCenter"><strong>1 : 1</strong><span>ช : ญ</span></div>
+                </div>
+                <div class="vpd-donut-legend" id="sexLegend"></div>
             </div>
         </div>
     </div>
@@ -1471,6 +2201,17 @@
                 <a class="gap-link" id="gapDashLink" href="dashboard.html">เปิดแดชบอร์ดวัคซีน ↗</a>
             </h3>
             <p class="gap-sub" id="gapSub">กำลังโหลดข้อมูลเปรียบเทียบความครอบคลุมวัคซีน...</p>
+            <div class="vpd-quadrant-wrap" id="vpdQuadrantWrap" style="display:none;">
+                <div class="vpd-quad-legend">
+                    <span class="vpd-q-pill q-danger">🔴 อันตราย (วัคซีนต่ำ + ป่วยสูง)</span>
+                    <span class="vpd-q-pill q-watch">🟠 เฝ้าระวัง (วัคซีนสูง + ป่วยสูง)</span>
+                    <span class="vpd-q-pill q-silent">🟡 เสี่ยงเงียบ (วัคซีนต่ำ + ป่วยต่ำ/0)</span>
+                    <span class="vpd-q-pill q-safe">🟢 ปลอดภัย (วัคซีนผ่านเกณฑ์ + ป่วยต่ำ)</span>
+                </div>
+                <div class="vpd-quad-canvas-box">
+                    <canvas id="immunityScatterChart"></canvas>
+                </div>
+            </div>
             <div class="gap-grid" id="gapGrid"></div>
         </div>
     </div>
@@ -1502,7 +2243,7 @@
             </table>
         </div>
     </div>
-    <div class="version-footer" id="versionFooter">VPD Surveillance Dashboard เวอร์ชัน v2.3.1 · อัพเดทล่าสุด 16 ธ.ค. 2569 · สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์</div>
+    <div class="version-footer" id="versionFooter">VPD Surveillance Dashboard เวอร์ชัน v2.5.4 · อัพเดทล่าสุด 16 ธ.ค. 2569 · สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์</div>
 </div>
 
 <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">▲</button>
@@ -1776,15 +2517,56 @@ window.setSpotMode = function(mode) {
     if (bp) bp.classList.toggle('active', mode === 'person');
     if (bc) bc.classList.toggle('active', mode === 'choropleth');
     if (bd) bd.classList.toggle('active', mode === 'district');
-    if (bcl) bcl.style.display = mode === 'person' ? '' : 'none';
+    if (bcl) {
+        const isPerson = (mode === 'person');
+        bcl.disabled = !isPerson;
+        bcl.style.display = '';
+        bcl.classList.toggle('is-disabled', !isPerson);
+        bcl.classList.toggle('active', isPerson && clusterOnly);
+        bcl.title = isPerson
+            ? 'กรองเฉพาะหมู่บ้านที่มีผู้ป่วย ≥ 2 ราย'
+            : 'ใช้ได้เฉพาะโหมด 1 จุด = 1 ราย';
+    }
     renderSpotMap();
 };
 
 window.toggleClusterOnly = function() {
-    clusterOnly = !clusterOnly;
+    if (spotMode !== 'person') {
+        setSpotMode('person');
+        clusterOnly = true;
+    } else {
+        clusterOnly = !clusterOnly;
+    }
     const bcl = document.getElementById('btnClusterOnly');
     if (bcl) bcl.classList.toggle('active', clusterOnly);
     renderSpotMap();
+};
+
+window.resetVpdMapView = function() {
+    const hadFilter = (selectedDistrict !== 'ทั้งหมด') || clusterOnly;
+    selectedDistrict = 'ทั้งหมด';
+    clusterOnly = false;
+    const bcl = document.getElementById('btnClusterOnly');
+    if (bcl) bcl.classList.remove('active');
+    if (spotMapInst) spotMapInst.closePopup();
+    renderAll();
+    setTimeout(() => {
+        if (spotMapInst && boundaryLayer && boundaryLayer.getBounds && boundaryLayer.getBounds().isValid()) {
+            spotMapInst.fitBounds(boundaryLayer.getBounds(), { padding: [18, 18], animate: true });
+        }
+    }, 100);
+    if (typeof showVpdToast === 'function') {
+        showVpdToast(hadFilter ? '🔄 กลับสู่ภาพรวมทั้งจังหวัดและล้างตัวกรองแล้ว' : '🗺️ จัดกึ่งกลางแผนที่ภาพรวมทั้งจังหวัดแล้ว');
+    }
+};
+
+window.selectDisease = function(diseaseKey) {
+    if (!diseaseKey) return;
+    selectedDisease = diseaseKey;
+    selectedDistrict = 'ทั้งหมด';
+    renderAll();
+    const mapCard = document.querySelector('.map-card');
+    if (mapCard) mapCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
 function resolveVillageCoord(district, tambon, mooStr) {
@@ -2035,29 +2817,44 @@ function renderWeeklyChart() {
     for (let i = wCurRaw.length - 1; i >= 0; i--) {
         if ((wCurRaw[i] || 0) > 0) { lastNonZero = i; break; }
     }
-    const wCur = (selectedYear === curThYear && lastNonZero >= 0)
+    const toCum = (arr, stopIdx = -1) => {
+        let acc = 0;
+        return arr.map((v, i) => {
+            if (stopIdx >= 0 && i > stopIdx) return null;
+            if (v == null) return null;
+            acc += Number(v) || 0;
+            return acc;
+        });
+    };
+    const isCum = (typeof weeklyMode !== 'undefined' && weeklyMode === 'cumulative');
+    const wCurSingle = (selectedYear === curThYear && lastNonZero >= 0)
         ? wCurRaw.map((v, i) => (i <= lastNonZero ? v : null))
         : wCurRaw;
-    const wMed = dis?.median5 || [];
-    const wPrev = dis?.prevYearWeekly || [];
-    const labels = Array.from({length: Math.max(wCurRaw.length, wMed.length, 52)}, (_, i) => 'W' + (i + 1));
+    const wCur = isCum ? toCum(wCurRaw, (selectedYear === curThYear && lastNonZero >= 0) ? lastNonZero : -1) : wCurSingle;
+    const wMedRaw = dis?.median5 || [];
+    const wPrevRaw = dis?.prevYearWeekly || [];
+    const wMed = isCum ? toCum(wMedRaw) : wMedRaw;
+    const wPrev = isCum ? toCum(wPrevRaw) : wPrevRaw;
+    const labels = Array.from({length: Math.max(wCurRaw.length, wMedRaw.length, 52)}, (_, i) => 'W' + (i + 1));
 
     const meta = DISEASE_META[selectedDisease] || DISEASE_META['all_vpd'];
-    document.getElementById('weeklyTitle').textContent =
-        `📈 แนวโน้มผู้ป่วยรายสัปดาห์ เทียบปีก่อนและค่ามัธยฐาน 5 ปี · ${meta.short}`;
-    document.getElementById('weeklySub').textContent =
-        `ข้อมูลระดับจังหวัดกาฬสินธุ์ (สัปดาห์ที่ 1–${labels.length}) · เส้นประคือค่ามัธยฐาน 5 ปีย้อนหลัง`;
+    document.getElementById('weeklyTitle').textContent = isCum
+        ? `📈 เส้นผู้ป่วยสะสมรายสัปดาห์ (Cumulative Epi Curve) · ${meta.short}`
+        : `📈 แนวโน้มผู้ป่วยรายสัปดาห์ เทียบปีก่อนและค่ามัธยฐาน 5 ปี · ${meta.short}`;
+    document.getElementById('weeklySub').textContent = isCum
+        ? `ยอดผู้ป่วยสะสมตั้งแต่สัปดาห์ที่ 1–${labels.length} (ระดับจังหวัด) เทียบปีก่อนและสะสมมัธยฐาน 5 ปี`
+        : `ข้อมูลระดับจังหวัดกาฬสินธุ์ (สัปดาห์ที่ 1–${labels.length}) · เส้นประคือค่ามัธยฐาน 5 ปีย้อนหลัง`;
 
     // แจ้งเตือนอัตโนมัติเทียบค่ามัธยฐาน 5 ปี
     const alertEl = document.getElementById('medianAlertPill');
     if (alertEl) {
-        if (lastNonZero >= 0 && wMed.some(v => v > 0)) {
+        if (lastNonZero >= 0 && wMedRaw.some(v => v > 0)) {
             const curVal = wCurRaw[lastNonZero] || 0;
-            const medVal = wMed[lastNonZero] || 0;
+            const medVal = wMedRaw[lastNonZero] || 0;
             const diff = curVal - medVal;
             let over4 = 0;
             for (let k = Math.max(0, lastNonZero - 3); k <= lastNonZero; k++) {
-                if ((wCurRaw[k] || 0) > (wMed[k] || 0)) over4++;
+                if ((wCurRaw[k] || 0) > (wMedRaw[k] || 0)) over4++;
             }
             if (diff > 0) {
                 alertEl.className = 'median-alert-pill alert-high';
@@ -2137,18 +2934,31 @@ function renderCharts() {
 
     // 1. Area Bar Chart (18 อำเภอ หรือ ตำบลในอำเภอที่เลือก)
     if (areaChartInst) { areaChartInst.destroy(); areaChartInst = null; }
+    const isRate = (typeof areaMetricMode !== 'undefined' && areaMetricMode === 'rate');
     let labels = [], vals = [];
     if (selectedDistrict === 'ทั้งหมด') {
-        document.getElementById('areaChartTitle').textContent = '📊 จำนวนผู้ป่วยรายอำเภอ (18 อำเภอ จ.กาฬสินธุ์)';
-        const sorted = [...dists].sort((a,b) => b.cases - a.cases);
-        labels = sorted.map(x => x.district);
-        vals = sorted.map(x => x.cases);
+        document.getElementById('areaChartTitle').textContent = isRate
+            ? '📊 อัตราป่วยต่อประชากรแสนคน รายอำเภอ (Attack Rate / 100k)'
+            : '📊 จำนวนผู้ป่วยรายอำเภอ (18 อำเภอ จ.กาฬสินธุ์)';
+        const rows = dists.filter(x => x.district !== 'ไม่ระบุ').map(x => {
+            const pop = KALASIN_POP[x.district] || 0;
+            const rate = pop > 0 ? (x.cases / pop * 100000) : 0;
+            return { label: x.district, val: isRate ? Number(rate.toFixed(2)) : x.cases };
+        }).sort((a, b) => b.val - a.val);
+        labels = rows.map(r => r.label);
+        vals = rows.map(r => r.val);
     } else {
-        document.getElementById('areaChartTitle').textContent = `🏘️ จำนวนผู้ป่วยรายตำบล (อำเภอ${selectedDistrict})`;
+        document.getElementById('areaChartTitle').textContent = isRate
+            ? `🏘️ อัตราป่วยต่อประชากรแสนคน รายตำบล (อำเภอ${selectedDistrict})`
+            : `🏘️ จำนวนผู้ป่วยรายตำบล (อำเภอ${selectedDistrict})`;
         const info = dists.find(x => x.district === selectedDistrict);
-        const sortedT = [...(info?.tambons || [])].sort((a,b) => b.cases - a.cases);
-        labels = sortedT.map(x => 'ต.' + x.name);
-        vals = sortedT.map(x => x.cases);
+        const rowsT = (info?.tambons || []).map(x => {
+            const tp = typeof KALASIN_TAMBON_POP !== 'undefined' ? (KALASIN_TAMBON_POP[`${selectedDistrict}|${x.name}`] || 0) : 0;
+            const rate = tp > 0 ? (x.cases / tp * 100000) : 0;
+            return { label: 'ต.' + x.name, val: isRate ? Number(rate.toFixed(2)) : x.cases };
+        }).sort((a, b) => b.val - a.val);
+        labels = rowsT.map(r => r.label);
+        vals = rowsT.map(r => r.val);
     }
 
     const wrap = document.getElementById('areaCanvasWrap');
@@ -2157,11 +2967,14 @@ function renderCharts() {
         wrap.style.height = dynH + 'px';
     }
 
+    const maxAreaV = Math.max(...vals, 1);
     const areaCtx = document.getElementById('areaChart').getContext('2d');
     const areaGrads = vals.map(v => {
         const g = areaCtx.createLinearGradient(0, 0, 320, 0);
-        if (v > 30) { g.addColorStop(0, '#9f1239'); g.addColorStop(1, '#f43f5e'); }
-        else if (v > 10) { g.addColorStop(0, '#c2410c'); g.addColorStop(1, '#fb923c'); }
+        const hi = isRate ? (v > maxAreaV * 0.65) : (v > 30);
+        const med = isRate ? (v > maxAreaV * 0.35) : (v > 10);
+        if (hi) { g.addColorStop(0, '#9f1239'); g.addColorStop(1, '#f43f5e'); }
+        else if (med) { g.addColorStop(0, '#c2410c'); g.addColorStop(1, '#fb923c'); }
         else if (v > 0) { g.addColorStop(0, '#d97706'); g.addColorStop(1, '#fbbf24'); }
         else { g.addColorStop(0, '#cbd5e1'); g.addColorStop(1, '#e2e8f0'); }
         return g;
@@ -2172,7 +2985,7 @@ function renderCharts() {
         data: {
             labels,
             datasets: [{
-                label: 'จำนวนผู้ป่วย (ราย)',
+                label: isRate ? 'อัตราป่วยต่อแสน' : 'จำนวนผู้ป่วย (ราย)',
                 data: vals,
                 backgroundColor: areaGrads,
                 borderRadius: { topRight: 999, bottomRight: 999, topLeft: 4, bottomLeft: 4 },
@@ -2195,7 +3008,7 @@ function renderCharts() {
                 datalabels: {
                     anchor: 'end', align: 'end', color: '#334155',
                     font: { family: "'Prompt'", size: 11, weight: 700 },
-                    formatter: v => v > 0 ? v.toLocaleString() : ''
+                    formatter: v => v > 0 ? (isRate ? v.toFixed(1) + '/แสน' : v.toLocaleString()) : ''
                 }
             },
             scales: {
@@ -2289,14 +3102,35 @@ function renderInsights() {
     }
 }
 
+function getFullDistrictTambons(districtName, reportedTambons) {
+    const map = {};
+    (reportedTambons || []).forEach(t => {
+        map[t.name] = { ...t };
+    });
+    if (typeof KALASIN_TAMBON_POP !== 'undefined') {
+        const prefix = districtName + '|';
+        Object.keys(KALASIN_TAMBON_POP).forEach(k => {
+            if (k.startsWith(prefix)) {
+                const tName = k.slice(prefix.length);
+                if (!map[tName]) {
+                    map[tName] = { name: tName, cases: 0, deaths: 0, villages: {} };
+                }
+            }
+        });
+    }
+    return Object.values(map);
+}
+
 function renderTable() {
     const dis = diseaseObj() || { cases: 0 };
     const provTot = dis.cases || 0;
     let rows = getDistrictSummary(dis).map(d => {
         const pop = KALASIN_POP[d.district];
+        const allTambons = getFullDistrictTambons(d.district, d.tambons);
         return {
             ...d,
-            activeTambons: d.tambons.filter(t => t.cases > 0).length,
+            tambons: allTambons,
+            activeTambons: allTambons.filter(t => t.cases > 0).length,
             rate: pop ? (d.cases / pop * 100000) : null,
             share: provTot > 0 ? (d.cases / provTot * 100) : 0
         };
@@ -2333,14 +3167,21 @@ function renderTable() {
     rows.forEach((d, idx) => {
         const autoExpand = (selectedDistrict !== 'ทั้งหมด') || (kw && d.tambons.some(t => t.name.toLowerCase().includes(kw)));
         const tr = document.createElement('tr');
-        tr.className = 'mu';
+        tr.className = 'mu' + (autoExpand ? ' is-open' : '');
+        tr.title = `คลิกเพื่อ${autoExpand ? 'ซ่อน' : 'แสดง'}รายชื่อตำบลใน อ.${d.district}`;
+        const clsName = `dist_${idx}`;
+        tr.onclick = (e) => {
+            if (e.target && e.target.closest && e.target.closest('button, a')) return;
+            const btn = tr.querySelector('.eb');
+            togRow(clsName, btn, tr);
+        };
         const ratePct = d.rate !== null ? Math.min(100, (d.rate / maxRate) * 100).toFixed(1) : 0;
         const rateHtml = d.rate !== null
             ? `<div class="rate-cell"><span class="rate-val">${d.rate.toFixed(2)}</span><div class="rate-bar-track"><div class="rate-bar-fill" style="width:${ratePct}%"></div></div></div>`
             : '—';
         tr.innerHTML = `
-            <td><button class="eb${autoExpand ? ' ex' : ''}" onclick="togRow('dist_${idx}', this)" type="button">${autoExpand ? '−' : '+'}</button></td>
-            <td>อ.${d.district}</td>
+            <td><button class="eb${autoExpand ? ' ex' : ''}" onclick="event.stopPropagation(); togRow('${clsName}', this)" type="button" aria-label="ขยายดูรายตำบล อ.${d.district}">${autoExpand ? '−' : '+'}</button></td>
+            <td><span class="tbl-dist-cell"><span>อ.${d.district}</span><button type="button" class="tbl-map-jump" onclick="event.stopPropagation(); selectDistrict('${d.district}')" title="กรองดู อ.${d.district} บนแผนที่และกราฟ">🗺️ ดูแผนที่</button></span></td>
             <td>${d.activeTambons} / ${d.tambons.length} ตำบล</td>
             <td><span class="badge ${getCaseClass(d.cases)}">${d.cases.toLocaleString()} ราย</span></td>
             <td>${rateHtml}</td>
@@ -2349,20 +3190,44 @@ function renderTable() {
         `;
         tb.appendChild(tr);
 
-        const sortedTambons = [...d.tambons].sort((a,b) => b.cases - a.cases || a.name.localeCompare(b.name, 'th'));
+        const sortedTambons = [...d.tambons].sort((a, b) => b.cases - a.cases || a.name.localeCompare(b.name, 'th'));
+        const maxTRate = Math.max(...sortedTambons.map(t => {
+            const tp = typeof KALASIN_TAMBON_POP !== 'undefined' ? KALASIN_TAMBON_POP[`${d.district}|${t.name}`] : null;
+            return tp ? (t.cases / tp * 100000) : 0;
+        }), 1);
+
         sortedTambons.forEach(t => {
             if (kw && !d.district.toLowerCase().includes(kw) && !t.name.toLowerCase().includes(kw)) return;
             const sr = document.createElement('tr');
-            sr.className = `sr dist_${idx}${autoExpand ? ' show' : ''}`;
+            sr.className = `sr ${clsName}${autoExpand ? ' show' : ''}`;
             const tShare = provTot > 0 ? (t.cases / provTot * 100).toFixed(1) : '0.0';
             const tPop = typeof KALASIN_TAMBON_POP !== 'undefined' ? KALASIN_TAMBON_POP[`${d.district}|${t.name}`] : null;
             const tRate = tPop ? (t.cases / tPop * 100000) : null;
-            const tRateHtml = tRate !== null ? `<span class="rate-val" style="font-size:12px;">${tRate.toFixed(2)}</span>` : '—';
+            const tRatePct = tRate !== null ? Math.min(100, (tRate / maxTRate) * 100).toFixed(1) : 0;
+            const tRateHtml = tRate !== null
+                ? `<div class="rate-cell"><span class="rate-val" style="font-size:12px;">${tRate.toFixed(2)}</span><div class="rate-bar-track" style="height:4px;"><div class="rate-bar-fill" style="width:${tRatePct}%"></div></div></div>`
+                : '—';
+
+            // Village chips (when village counts exist in this tambon)
+            const vEntries = Object.entries(t.villages || {})
+                .filter(([m, c]) => Number(m) > 0 && c > 0)
+                .sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]));
+            let vilHtml = '';
+            if (vEntries.length) {
+                vilHtml = '<div class="tbl-vil-wrap">' + vEntries.slice(0, 8).map(([mStr, c]) => {
+                    const coord = resolveVillageCoord(d.district, t.name, mStr);
+                    const vn = coord.vname ? (coord.vname.startsWith('บ้าน') ? coord.vname : `บ้าน${coord.vname}`) : `หมู่ ${mStr}`;
+                    const lbl = `${vn} ม.${mStr} ต.${t.name} อ.${d.district}`.replace(/'/g, '');
+                    const isCl = c >= 2;
+                    return `<button type="button" class="tbl-vil-chip${isCl ? ' is-cluster' : ''}" onclick="zoomToVpdCluster(${coord.lat},${coord.lon},'${d.district}','${lbl}',${c})" title="คลิกเพื่อซูมดูพิกัด ${lbl}">${isCl ? '🎯 ' : ''}ม.${mStr} (${c})</button>`;
+                }).join('') + (vEntries.length > 8 ? `<span style="font-size:10.5px;color:#94a3b8;">+${vEntries.length - 8} หมู่</span>` : '') + '</div>';
+            }
+
             sr.innerHTML = `
                 <td></td>
-                <td>↳ ต.${t.name}</td>
+                <td><div>↳ ต.${t.name}</div>${vilHtml}</td>
                 <td>${tPop ? `${tPop.toLocaleString()} คน` : 'ตำบล'}</td>
-                <td><span class="badge ${getCaseClass(t.cases)}">${t.cases.toLocaleString()}</span></td>
+                <td><span class="badge ${getCaseClass(t.cases)}">${t.cases.toLocaleString()} ราย</span></td>
                 <td>${tRateHtml}</td>
                 <td>${tShare}%</td>
                 <td>${(t.deaths || 0).toLocaleString()}</td>
@@ -2373,13 +3238,15 @@ function renderTable() {
 
     const countEl = document.getElementById('searchResultCount');
     if (countEl) {
-        countEl.textContent = kw ? `พบ ${rows.length} อำเภอ` : `แสดง ${rows.length} อำเภอ`;
+        countEl.textContent = kw ? `พบ ${rows.length} อำเภอ (คลิกแถวเพื่อดูรายตำบล)` : `แสดง ${rows.length} อำเภอ (คลิกแถวเพื่อดูรายตำบล)`;
     }
 }
 
-window.togRow = function(cls, btn) {
-    const expanded = btn.classList.toggle('ex');
-    btn.textContent = expanded ? '−' : '+';
+window.togRow = function(cls, btn, rowEl) {
+    const tr = rowEl || (btn && btn.closest ? btn.closest('tr') : null);
+    const expanded = btn ? btn.classList.toggle('ex') : !(tr && tr.classList.contains('is-open'));
+    if (btn) btn.textContent = expanded ? '−' : '+';
+    if (tr) tr.classList.toggle('is-open', expanded);
     document.querySelectorAll('.' + cls).forEach(r => r.classList.toggle('show', expanded));
 };
 
@@ -2541,7 +3408,7 @@ function renderSpotMap() {
                     if (!name) return;
                     layer.bindTooltip(`อ.${name}`, { sticky: true, direction: 'top' });
                     layer.on('click', () => {
-                        if (spotMode !== 'person') selectDistrict(name);
+                        selectDistrict(name);
                     });
                     layer.on('mouseover', () => {
                         if (selectedDistrict === 'ทั้งหมด') highlightVpdMapDistrict(name);
@@ -2555,6 +3422,10 @@ function renderSpotMap() {
         window.vpdTambonLayer = L.layerGroup().addTo(spotMapInst);
         window.vpdTambonLabelLayer = L.layerGroup().addTo(spotMapInst);
         spotLayerGroup = L.layerGroup().addTo(spotMapInst);
+        spotMapInst.on('zoomend', () => {
+            const mEl = document.getElementById('vpdSpotMap');
+            if (mEl) mEl.classList.toggle('hide-zero-tambon', spotMapInst.getZoom() < 12);
+        });
     } else {
         spotMapInst.closePopup();
         spotLayerGroup.clearLayers();
@@ -2605,9 +3476,6 @@ function renderSpotMap() {
             if (!name) return;
             const info = distInfoMap[name] || { cases: 0, deaths: 0 };
             const r = rateByDist[name] || 0;
-            const geoBar = document.getElementById('geoCompletenessBar');
-    if (geoBar) geoBar.style.display = 'none';
-
     if (spotMode === 'choropleth') {
                 layer.bindTooltip(`อ.${name}: ${r.toFixed(2)}/แสน (${info.cases} ราย)`, { sticky: true, direction: 'top' });
                 layer.bindPopup(
@@ -2616,7 +3484,7 @@ function renderSpotMap() {
                     `อัตราป่วย: <b>${r.toFixed(2)}</b> ต่อประชากรแสนคน<br>` +
                     `ผู้ป่วยสะสม: <b>${info.cases.toLocaleString()} ราย</b> (เสียชีวิต ${info.deaths} ราย)` +
                     `</div>`,
-                    { autoPan: false }
+                    { autoPan: true, autoPanPadding: [24, 24] }
                 );
             } else {
                 layer.unbindPopup();
@@ -2626,9 +3494,6 @@ function renderSpotMap() {
         boundaryLayer.setStyle(f => {
             const name = f?.properties?.name;
             const isSel = selectedDistrict !== 'ทั้งหมด' && name === selectedDistrict;
-            const geoBar = document.getElementById('geoCompletenessBar');
-    if (geoBar) geoBar.style.display = 'none';
-
     if (spotMode === 'choropleth') {
                 return {
                     color: isSel ? '#4c0519' : '#334155',
@@ -2649,9 +3514,6 @@ function renderSpotMap() {
     }
 
     if (choroLegend) {
-        const geoBar = document.getElementById('geoCompletenessBar');
-    if (geoBar) geoBar.style.display = 'none';
-
     if (spotMode === 'choropleth') {
             choroLegend.style.display = 'flex';
             const q1 = (maxRate * 0.25).toFixed(1);
@@ -2664,41 +3526,107 @@ function renderSpotMap() {
                 `<span class="choro-item"><i class="choro-swatch" style="background:#fb923c"></i>${q1}–${q2}</span>` +
                 `<span class="choro-item"><i class="choro-swatch" style="background:#f43f5e"></i>${q2}–${q3}</span>` +
                 `<span class="choro-item"><i class="choro-swatch" style="background:#9f1239"></i>&gt;${q3}</span>`;
+        } else if (spotMode === 'person') {
+            choroLegend.style.display = 'flex';
+            choroLegend.innerHTML =
+                `<span style="font-weight:700;">คำอธิบาย:</span>` +
+                `<span class="choro-item"><i class="spot-legend-dot" style="background:#be123c;border:1px solid #fff;box-shadow:0 0 0 1px #fda4af;"></i>ผู้ป่วย 1 ราย</span>` +
+                `<span class="choro-item"><i class="spot-legend-cluster"></i>คลัสเตอร์หมู่บ้าน (≥2 ราย)</span>` +
+                `<span class="choro-item" style="color:#64748b;">(กดที่จุดเพื่อดูชื่อหมู่บ้าน/ตำบล)</span>`;
         } else {
-            choroLegend.style.display = 'none';
+            choroLegend.style.display = 'flex';
+            choroLegend.innerHTML =
+                `<span style="font-weight:700;">จำนวนผู้ป่วย/อำเภอ:</span>` +
+                `<span class="choro-item"><i class="spot-legend-dot" style="background:#10b981;"></i>0 ราย</span>` +
+                `<span class="choro-item"><i class="spot-legend-dot" style="background:#f59e0b;"></i>1–10 ราย</span>` +
+                `<span class="choro-item"><i class="spot-legend-dot" style="background:#ea580c;"></i>11–30 ราย</span>` +
+                `<span class="choro-item"><i class="spot-legend-dot" style="background:#be123c;"></i>&gt;30 ราย</span>`;
         }
     }
 
     const geoBar = document.getElementById('geoCompletenessBar');
     if (geoBar) geoBar.style.display = 'none';
 
+    const resetBtn = document.getElementById('btnMapResetView');
+    if (resetBtn) {
+        const isFiltered = (selectedDistrict !== 'ทั้งหมด') || clusterOnly;
+        resetBtn.textContent = selectedDistrict !== 'ทั้งหมด' ? '↩️ กลับภาพรวมจังหวัด' : '🔄 รีเซ็ตมุมมอง';
+        resetBtn.classList.toggle('active', isFiltered);
+    }
+    const chipsEl = document.getElementById('mapDistrictChips');
+    if (chipsEl) { chipsEl.style.display = 'none'; chipsEl.innerHTML = ''; }
+
     if (spotMode === 'choropleth') {
         document.getElementById('spotMapTitle').textContent =
             `🗺️ แผนที่อัตราป่วยต่อประชากรแสนคน (18 อำเภอ) · ${meta.short}` +
             (selectedDistrict !== 'ทั้งหมด' ? ` — อ.${selectedDistrict}` : '');
         const sub = document.getElementById('spotMapSub');
-        if (sub) sub.textContent = 'ระบายสีเข้ม–อ่อนตามอัตราป่วย/แสน (ประชากร ปค. 2568) · แตะที่อำเภอเพื่อดูรายละเอียด';
-        dists.forEach(d => {
-            const coords = KALASIN_COORDS[d.district];
-            if (!coords) return;
-            boundsPts.push(coords);
-            const r = rateByDist[d.district] || 0;
-            const isSel = selectedDistrict === d.district;
-            if (isSel || (window.innerWidth > 768 && r > 0 && r >= maxRate * 0.45)) {
-                const lbl = L.circleMarker(coords, { radius: 0, opacity: 0, fillOpacity: 0 });
-                lbl.bindTooltip(`${d.district} (${r.toFixed(1)})`, {
-                    permanent: true, direction: 'center', className: 'spot-label'
-                });
-                lbl.addTo(spotLayerGroup);
-            }
-        });
+        if (sub) sub.textContent = 'ระบายสีเข้ม–อ่อนตามอัตราป่วย/แสน (ประชากร ปค. 2568) · ชี้หรือคลิกอำเภอ/ป้ายด้านล่างเพื่อดูรายละเอียด';
+        const sortedByRate = [...dists].filter(d => KALASIN_COORDS[d.district]).sort((a, b) => (rateByDist[b.district] || 0) - (rateByDist[a.district] || 0));
+        const VPD_LABEL_NUDGE = {
+            'เมืองกาฬสินธุ์': [0.012, -0.015], 'กมลาไสย': [-0.008, 0.006],
+            'ฆ้องชัย': [-0.014, -0.018], 'ร่องคำ': [-0.012, 0.018],
+            'เขาวง': [0.010, -0.008], 'นาคู': [0.014, 0.012],
+            'คำม่วง': [0.012, 0.008], 'สามชัย': [-0.008, -0.010]
+        };
+        if (selectedDistrict === 'ทั้งหมด') {
+            sortedByRate.forEach(d => {
+                const coords = KALASIN_COORDS[d.district];
+                if (!coords) return;
+                boundsPts.push(coords);
+                const r = rateByDist[d.district] || 0;
+                const isDarkBg = d.cases > 0 && r > maxRate * 0.50;
+                const nd = VPD_LABEL_NUDGE[d.district] || [0, 0];
+                const shortName = (d.district === 'เมืองกาฬสินธุ์' && window.innerWidth <= 768) ? 'เมืองฯ' : d.district;
+                L.marker([coords[0] + nd[0], coords[1] + nd[1]], {
+                    interactive: false,
+                    icon: L.divIcon({
+                        className: 'map-choro-rate-wrap',
+                        html: `<span class="map-choro-rate ${isDarkBg ? 'dark' : 'light'}">${shortName}<span class="cr-val">${r > 0 ? r.toFixed(0) : '0'}</span></span>`,
+                        iconSize: [0, 0]
+                    })
+                }).addTo(spotLayerGroup);
+            });
+        }
+        // Interactive ranking chips below map (shows all 18 districts cleanly without map clutter)
+        if (chipsEl) {
+            chipsEl.style.display = 'flex';
+            chipsEl.innerHTML = sortedByRate.map(d => {
+                const r = rateByDist[d.district] || 0;
+                const col = getChoroColor(d.district);
+                const isSel = selectedDistrict === d.district;
+                const dotCol = d.cases === 0 ? '#10b981' : (r <= maxRate * 0.25 ? '#eab308' : col);
+                return `<button type="button" class="map-dist-chip${isSel ? ' active' : ''}" data-dist="${d.district}" style="--c-accent:${dotCol};">` +
+                    `<span class="map-dist-chip-dot"></span>` +
+                    `<span>${d.district}</span>` +
+                    `<span class="map-dist-chip-val">${r.toFixed(1)}/แสน (${d.cases})</span>` +
+                `</button>`;
+            }).join('');
+            chipsEl.querySelectorAll('.map-dist-chip').forEach(btn => {
+                const dn = btn.getAttribute('data-dist');
+                btn.onclick = () => selectDistrict(selectedDistrict === dn ? 'ทั้งหมด' : dn);
+                btn.onmouseenter = () => {
+                    if (!boundaryLayer) return;
+                    boundaryLayer.eachLayer(ly => {
+                        if (ly.feature?.properties?.name === dn) ly.openTooltip();
+                    });
+                };
+                btn.onmouseleave = () => {
+                    if (!boundaryLayer) return;
+                    boundaryLayer.eachLayer(ly => {
+                        if (ly.feature?.properties?.name === dn) ly.closeTooltip();
+                    });
+                };
+            });
+        }
     } else if (spotMode === 'person') {
         let totalDots = 0;
         let clusterSites = 0;
         const geoStats = { village: 0, tambon: 0, district: 0 };
         const targetDists = selectedDistrict === 'ทั้งหมด' ? dists : dists.filter(d => d.district === selectedDistrict);
         const isZoomed = selectedDistrict !== 'ทั้งหมด';
-        const dotRadius = isZoomed ? 5.5 : 4.2;
+        const dotRadius = isZoomed ? 4.8 : 3.2;
+        const clusterSitesList = [];
 
         targetDists.forEach(d => {
             (d.tambons || []).forEach(t => {
@@ -2717,17 +3645,14 @@ function renderSpotMap() {
 
                     if (cnt >= 2 && mooNum > 0) {
                         clusterSites++;
+                        clusterSitesList.push({ lat: base.lat, lon: base.lon, cnt });
                         L.circleMarker([base.lat, base.lon], {
-                            radius: dotRadius + 7,
+                            radius: isZoomed ? dotRadius + 5 : dotRadius + 3.8,
                             color: '#d97706',
-                            weight: 1.2,
+                            weight: isZoomed ? 1.6 : 1.2,
                             fillColor: '#fbbf24',
-                            fillOpacity: 0.25,
+                            fillOpacity: isZoomed ? 0.18 : 0.14,
                             interactive: false
-                        }).addTo(spotLayerGroup);
-                        L.marker([base.lat, base.lon], {
-                            interactive: false,
-                            icon: L.divIcon({ className: 'vpd-pulse-beacon-wrap', html: '<span class="vpd-pulse-beacon"></span>', iconSize: [0, 0] })
                         }).addTo(spotLayerGroup);
                     }
 
@@ -2752,19 +3677,45 @@ function renderSpotMap() {
                             fillColor: (cnt >= 2 && mooNum > 0) ? '#9f1239' : '#be123c',
                             fillOpacity: 0.90
                         });
+                        const safeLoc = locText.replace(/'/g, '');
+                        const safeDis = (meta.short || '').replace(/'/g, '');
                         dot.bindPopup(
-                            `<div style="font-family:'Prompt',sans-serif;font-size:12.5px;line-height:1.5;">` +
-                            `<strong style="color:#be123c;">ผู้ป่วย 1 ราย</strong> (${meta.short})<br>` +
+                            `<div style="font-family:'Prompt',sans-serif;font-size:12.5px;line-height:1.5;min-width:210px;">` +
+                            `<strong style="color:#be123c;">${cnt >= 2 && mooNum > 0 ? '🎯 คลัสเตอร์เฝ้าระวัง' : 'ผู้ป่วย 1 ราย'}</strong> (${meta.short})<br>` +
                             `📍 ${locText}<br>` +
-                            `<span style="color:#64748b;font-size:11.5px;">รวมในหมู่/จุดนี้: ${cnt.toLocaleString()} ราย${cnt >= 2 && mooNum > 0 ? ' 🎯 (คลัสเตอร์)' : ''}</span>` +
-                            `</div>`,
-                            { autoPan: false }
+                            `<span style="color:#64748b;font-size:11.5px;">รวมในหมู่/จุดนี้: <b>${cnt.toLocaleString()} ราย</b></span>` +
+                            `<div class="vpd-pop-actions">` +
+                            `<a class="vpd-pop-btn primary" href="https://www.google.com/maps?q=${base.lat.toFixed(6)},${base.lon.toFixed(6)}" target="_blank" rel="noopener">🧭 Google Maps</a>` +
+                            `<button type="button" class="vpd-pop-btn" onclick="copyVpdSpotForLine('${safeLoc}','${safeDis}',${cnt},${base.lat.toFixed(6)},${base.lon.toFixed(6)})">📋 คัดลอก LINE</button>` +
+                            `</div></div>`,
+                            { autoPan: true, autoPanPadding: [24, 24] }
                         );
                         dot.addTo(spotLayerGroup);
                     }
                 });
             });
         });
+
+        // เติมวงเรดาร์กะพริบเฉพาะจุดคลัสเตอร์เด่น (ภาพรวมจังหวัดสูงสุด 5 จุด / ซูมรายอำเภอทุกจุด) ไม่ให้รกแผนที่
+        const beaconTargets = isZoomed
+            ? clusterSitesList
+            : clusterSitesList.slice().sort((a, b) => b.cnt - a.cnt).slice(0, 5);
+        beaconTargets.forEach(bt => {
+            L.marker([bt.lat, bt.lon], {
+                interactive: false,
+                icon: L.divIcon({ className: 'vpd-pulse-beacon-wrap', html: '<span class="vpd-pulse-beacon"></span>', iconSize: [0, 0] })
+            }).addTo(spotLayerGroup);
+        });
+        // แสดงชื่ออำเภอทั้ง 18 อำเภอในมุมมองภาพรวมจังหวัด (ทั้งเดสก์ท็อปและมือถือ)
+        if (!isZoomed) {
+            Object.entries(KALASIN_COORDS).forEach(([dn, dc]) => {
+                const shortName = (dn === 'เมืองกาฬสินธุ์' && window.innerWidth <= 768) ? 'เมืองฯ' : dn;
+                L.marker(dc, {
+                    interactive: false,
+                    icon: L.divIcon({ className: 'map-dist-subtle-wrap', html: `<span class="map-dist-subtle">${shortName}</span>`, iconSize: [0, 0] })
+                }).addTo(spotLayerGroup);
+            });
+        }
 
         document.getElementById('spotMapTitle').textContent =
             `🗺️ Spot Map รายหมู่บ้าน (1 จุด = 1 ราย) · ${meta.short}` +
@@ -2777,7 +3728,7 @@ function renderSpotMap() {
                     : 'ไม่พบหมู่บ้านที่มีผู้ป่วย ≥ 2 รายในพื้นที่/โรคนี้';
             } else {
                 sub.textContent = totalDots > 0
-                    ? `แสดง ${totalDots.toLocaleString()} จุด (พบคลัสเตอร์ ≥2 ราย จำนวน ${clusterSites} หมู่บ้าน · วงเหลือง) · แตะที่จุดเพื่อดูชื่อหมู่บ้าน`
+                    ? `แสดง ${totalDots.toLocaleString()} จุด (คลัสเตอร์ ≥2 ราย ${clusterSites} หมู่บ้าน · วงกะพริบ = Top 5) · แตะที่จุดเพื่อดูชื่อหมู่บ้าน`
                     : 'ไม่พบผู้ป่วยในพื้นที่และโรคที่เลือก';
             }
         }
@@ -2795,23 +3746,28 @@ function renderSpotMap() {
             `🗺️ Spot Map สรุปรายอำเภอ (18 อำเภอ) · ${meta.short}` +
             (selectedDistrict !== 'ทั้งหมด' ? ` — อ.${selectedDistrict}` : '');
         const sub = document.getElementById('spotMapSub');
-        if (sub) sub.textContent = 'ขนาดและสีจุดแปรผันตามจำนวนผู้ป่วยสะสมรายอำเภอ · แตะที่จุดเพื่อเจาะลึกระดับตำบล';
+        if (sub) sub.textContent = 'ตัวเลขกลางวงแสดงจำนวนผู้ป่วยสะสมรายอำเภอ · แตะวงกลมหรือป้ายด้านล่างเพื่อเจาะลึกระดับตำบล';
 
-        dists.forEach(d => {
+        const sortedByCases = [...dists].filter(d => KALASIN_COORDS[d.district]).sort((a, b) => b.cases - a.cases);
+        const markerByDist = {};
+
+        // Draw smaller bubbles first? No: draw largest first so smaller bubbles remain clickable on top!
+        sortedByCases.forEach(d => {
             const coords = KALASIN_COORDS[d.district];
             if (!coords) return;
             boundsPts.push(coords);
             const c = d.cases;
             const isSel = selectedDistrict === d.district;
             const color = c > 30 ? '#be123c' : c > 10 ? '#ea580c' : c > 0 ? '#f59e0b' : '#10b981';
-            const radius = c === 0 ? 7 : Math.round(9 + (Math.sqrt(c) / Math.sqrt(maxCases)) * 20);
+            // Refined compact bubble radius so neighboring districts never bury each other
+            const radius = c === 0 ? 7.5 : Math.round(9.5 + (Math.sqrt(c) / Math.sqrt(maxCases)) * 10.5);
 
             const marker = L.circleMarker(coords, {
-                radius: isSel ? Math.max(radius + 4, 16) : radius,
-                color: isSel ? '#4c0519' : '#ffffff',
-                weight: isSel ? 3 : 2,
+                radius: isSel ? radius + 3 : radius,
+                color: isSel ? '#0f172a' : '#ffffff',
+                weight: isSel ? 2.5 : 1.8,
                 fillColor: color,
-                fillOpacity: selectedDistrict === 'ทั้งหมด' || isSel ? 0.85 : 0.35
+                fillOpacity: selectedDistrict === 'ทั้งหมด' || isSel ? 0.90 : 0.30
             });
 
             const topTambons = [...d.tambons]
@@ -2827,15 +3783,13 @@ function renderSpotMap() {
                 `ผู้ป่วยสะสม: <b style="color:${color};">${c.toLocaleString()} ราย</b> (เสียชีวิต ${d.deaths} ราย)` +
                 (topTambons ? `<hr style="margin:6px 0;border:0;border-top:1px dashed #cbd5e1;"><b>ตำบลที่พบสูงสุด:</b><br>${topTambons}` : '') +
                 `</div>`,
-                { autoPan: false }
+                { autoPan: true, autoPanPadding: [24, 24] }
             );
 
-            const showPermanent = isSel || (window.innerWidth > 768 && c > 0 && c >= maxCases * 0.35);
-            marker.bindTooltip(`${d.district} (${c})`, {
-                permanent: showPermanent,
+            marker.bindTooltip(`อ.${d.district}: ${c.toLocaleString()} ราย`, {
+                permanent: false,
                 direction: 'top',
-                offset: [0, -Math.min(radius, 12)],
-                className: 'spot-label'
+                offset: [0, -radius]
             });
 
             marker.on('click', () => {
@@ -2843,8 +3797,57 @@ function renderSpotMap() {
             });
 
             marker.addTo(spotLayerGroup);
+            markerByDist[d.district] = marker;
+
+            // Put crisp white case count number centered INSIDE bubble + clean district name right below
+            if (selectedDistrict === 'ทั้งหมด' || isSel) {
+                if (c > 0) {
+                    const fs = radius >= 17 ? 11 : radius >= 13 ? 10 : 8.5;
+                    L.marker(coords, {
+                        interactive: false,
+                        icon: L.divIcon({
+                            className: 'map-bubble-num-wrap',
+                            html: `<span class="map-bubble-num" style="font-size:${fs}px;">${c}</span>`,
+                            iconSize: [0, 0]
+                        })
+                    }).addTo(spotLayerGroup);
+                }
+                if (selectedDistrict === 'ทั้งหมด') {
+                    const shortName = (d.district === 'เมืองกาฬสินธุ์' && window.innerWidth <= 768) ? 'เมืองฯ' : d.district;
+                    L.marker(coords, {
+                        interactive: false,
+                        icon: L.divIcon({
+                            className: 'map-bubble-num-wrap',
+                            html: `<span class="map-dist-under-bubble" style="margin-top:${radius + 3}px;">${shortName}</span>`,
+                            iconSize: [0, 0]
+                        })
+                    }).addTo(spotLayerGroup);
+                }
+            }
+
             if (isSel) marker.openPopup();
         });
+
+        // Interactive 18-district ranking chips below map
+        if (chipsEl) {
+            chipsEl.style.display = 'flex';
+            chipsEl.innerHTML = sortedByCases.map(d => {
+                const c = d.cases;
+                const col = c > 30 ? '#be123c' : c > 10 ? '#ea580c' : c > 0 ? '#f59e0b' : '#10b981';
+                const isSel = selectedDistrict === d.district;
+                return `<button type="button" class="map-dist-chip${isSel ? ' active' : ''}" data-dist="${d.district}" style="--c-accent:${col};">` +
+                    `<span class="map-dist-chip-dot"></span>` +
+                    `<span>${d.district}</span>` +
+                    `<span class="map-dist-chip-val">${c.toLocaleString()} ราย</span>` +
+                `</button>`;
+            }).join('');
+            chipsEl.querySelectorAll('.map-dist-chip').forEach(btn => {
+                const dn = btn.getAttribute('data-dist');
+                btn.onclick = () => selectDistrict(selectedDistrict === dn ? 'ทั้งหมด' : dn);
+                btn.onmouseenter = () => { if (markerByDist[dn]) markerByDist[dn].openTooltip(); };
+                btn.onmouseleave = () => { if (markerByDist[dn]) markerByDist[dn].closeTooltip(); };
+            });
+        }
     }
 
     // VPD Part 2: 134-Tambon Vector Drill-Down when a District is Selected
@@ -2887,7 +3890,7 @@ function renderSpotMap() {
                         `ผู้ป่วยสะสม: <b>${tObj.cases.toLocaleString()} ราย</b> (เสียชีวิต ${tObj.deaths || 0} ราย)<br>` +
                         (tPop ? `ประชากร: ${tPop.toLocaleString()} คน · อัตราป่วย: <b>${tRate}/แสน</b>` : '') +
                         `</div>`,
-                        { autoPan: false }
+                        { autoPan: true, autoPanPadding: [24, 24] }
                     );
                     try {
                         const c = layer.getBounds().getCenter();
@@ -2903,8 +3906,14 @@ function renderSpotMap() {
         }
     }
 
-    setTimeout(() => {
+    clearTimeout(window._vpdMapFitTimer);
+    window._vpdMapFitTimer = setTimeout(() => {
+        if (!spotMapInst) return;
         spotMapInst.invalidateSize();
+        if (window._vpdSkipNextFit) {
+            window._vpdSkipNextFit = false;
+            return;
+        }
         if (selectedDistrict !== 'ทั้งหมด' && selectedDistBounds && selectedDistBounds.isValid()) {
             spotMapInst.fitBounds(selectedDistBounds, { padding: [22, 22], animate: true });
         } else if (selectedDistrict !== 'ทั้งหมด' && KALASIN_COORDS[selectedDistrict]) {
@@ -2916,6 +3925,8 @@ function renderSpotMap() {
         } else {
             spotMapInst.setView([16.58, 103.64], 9, { animate: true });
         }
+        const mEl = document.getElementById('vpdSpotMap');
+        if (mEl) mEl.classList.toggle('hide-zero-tambon', spotMapInst.getZoom() < 12);
     }, 80);
 }
 
@@ -3096,7 +4107,9 @@ function renderAll() {
     renderSpotMap();
     renderCharts();
     renderInsights();
+    renderPersonSeverityCharts();
     renderImmunityGap();
+    renderImmunityScatterChart();
     renderTable();
     renderProactiveSurveillanceHub();
 }
@@ -3113,19 +4126,104 @@ function vpdShowToast(msg) {
     window._vpdToastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-window.zoomToVpdCluster = function (lat, lon, district, label) {
-    if (selectedDistrict !== district) selectDistrict(district);
-    if (typeof setSpotMode === 'function') setSpotMode('person');
+window.copyVpdSpotForLine = function (locText, diseaseShort, cnt, lat, lon) {
+    const mapUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+    const msg = `🚨 แจ้งพิกัดเฝ้าระวังโรค ${diseaseShort} (ปี พ.ศ. ${selectedYear})\n📍 พื้นที่: ${locText}\n👥 จำนวนผู้ป่วยในจุดนี้: ${cnt} ราย\n🧭 พิกัด Google Maps: ${mapUrl}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showVpdToast('📋 คัดลอกพิกัดสำหรับส่ง LINE แล้ว')).catch(() => showVpdToast('คัดลอกไม่สำเร็จ กรุณาลองใหม่'));
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = msg; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showVpdToast('📋 คัดลอกพิกัดสำหรับส่ง LINE แล้ว'); } catch (_) {}
+        document.body.removeChild(ta);
+    }
+};
+
+window.toggleVpdMapFullscreen = function () {
+    const card = document.querySelector('.map-card');
+    const btn = document.getElementById('btnMapFullscreen');
+    if (!card) return;
+    const isFs = card.classList.toggle('vpd-map-fullscreen');
+    document.body.style.overflow = isFs ? 'hidden' : '';
+    if (btn) {
+        btn.classList.toggle('active', isFs);
+        btn.textContent = isFs ? '✕ ออกจากเต็มจอ' : '⛶ เต็มจอ';
+    }
+    setTimeout(() => {
+        if (!spotMapInst) return;
+        spotMapInst.invalidateSize();
+        if (selectedDistrict === 'ทั้งหมด' && boundaryLayer && boundaryLayer.getBounds && boundaryLayer.getBounds().isValid()) {
+            spotMapInst.fitBounds(boundaryLayer.getBounds(), { padding: [18, 18], animate: true });
+        } else if (selectedDistrict !== 'ทั้งหมด') {
+            renderSpotMap();
+        }
+    }, 140);
+};
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        const card = document.querySelector('.map-card.vpd-map-fullscreen');
+        if (card) window.toggleVpdMapFullscreen();
+    }
+});
+
+window.exportVpdMapPng = function () {
+    const card = document.querySelector('.map-card');
+    if (!card) return;
+    if (typeof html2canvas === 'undefined') {
+        showVpdToast('กำลังโหลดเครื่องมือบันทึกภาพ กรุณาลองอีกครั้ง');
+        return;
+    }
+    showVpdToast('📸 กำลังสร้างภาพแผนที่...');
+    document.body.classList.add('is-capturing');
+    html2canvas(card, { scale: 2, useCORS: true, backgroundColor: '#ffffff' }).then(canvas => {
+        const meta = DISEASE_META[selectedDisease] || DISEASE_META['all_vpd'];
+        const a = document.createElement('a');
+        a.download = `VPD_Map_${selectedYear}_${meta.short}_${selectedDistrict}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showVpdToast('✅ บันทึกภาพแผนที่ PNG เรียบร้อยแล้ว');
+    }).catch(() => {
+        showVpdToast('⚠️ ไม่สามารถบันทึกภาพได้ในขณะนี้');
+    }).finally(() => {
+        document.body.classList.remove('is-capturing');
+    });
+};
+
+window.zoomToVpdCluster = function (lat, lon, district, label, cases) {
+    window._vpdSkipNextFit = true;
+    clearTimeout(window._vpdMapFitTimer);
+    if (selectedDistrict !== district) {
+        selectedDistrict = district;
+        renderAll();
+    }
+    if (spotMode !== 'person' && typeof setSpotMode === 'function') {
+        window._vpdSkipNextFit = true;
+        setSpotMode('person');
+    }
+    clearTimeout(window._vpdMapFitTimer);
     setTimeout(() => {
         const mapEl = document.getElementById('vpdSpotMap');
         if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (spotMapInst && lat && lon) {
+            spotMapInst.invalidateSize();
             spotMapInst.setView([lat, lon], 13, { animate: true });
-            L.popup().setLatLng([lat, lon])
-                .setContent(`<div style="font-family:'Prompt',sans-serif;font-size:12.5px;"><strong style="color:#be123c;">🎯 คลัสเตอร์เฝ้าระวัง</strong><br>${label}</div>`)
+            const meta = DISEASE_META[selectedDisease] || DISEASE_META['all_vpd'];
+            const safeLoc = String(label || '').replace(/'/g, '');
+            const safeDis = String(meta.short || '').replace(/'/g, '');
+            L.popup({ autoPan: true, autoPanPadding: [24, 24] }).setLatLng([lat, lon])
+                .setContent(
+                    `<div style="font-family:'Prompt',sans-serif;font-size:12.5px;line-height:1.5;min-width:210px;">` +
+                    `<strong style="color:#be123c;">🎯 คลัสเตอร์เฝ้าระวัง (${Number(cases) || 2} ราย)</strong><br>📍 ${label}` +
+                    `<div class="vpd-pop-actions">` +
+                    `<a class="vpd-pop-btn primary" href="https://www.google.com/maps?q=${Number(lat).toFixed(6)},${Number(lon).toFixed(6)}" target="_blank" rel="noopener">🧭 Google Maps</a>` +
+                    `<button type="button" class="vpd-pop-btn" onclick="copyVpdSpotForLine('${safeLoc}','${safeDis}',${Number(cases) || 2},${Number(lat).toFixed(6)},${Number(lon).toFixed(6)})">📋 คัดลอก LINE</button>` +
+                    `</div></div>`
+                )
                 .openOn(spotMapInst);
+            if (mapEl) mapEl.classList.remove('hide-zero-tambon');
         }
-    }, 180);
+    }, 160);
 };
 
 function getVpdClusters(dis) {
@@ -3210,7 +4308,7 @@ function renderProactiveSurveillanceHub() {
     });
     overDiseases.sort((a, b) => b.diff - a.diff);
     obChips.innerHTML = overDiseases.length
-        ? overDiseases.slice(0, 6).map(x => `<span class="vph-chip" onclick="selectDisease('${x.key.replace(/'/g, "\'")}')">🚨 ${x.short} <b>+${x.diff.toFixed(0)}</b></span>`).join('')
+        ? overDiseases.slice(0, 6).map(x => `<span class="vph-chip" onclick="selectDisease('${x.key.replace(/'/g, '')}')">🚨 ${x.short} <b>+${x.diff.toFixed(0)}</b></span>`).join('')
         : '<span class="vph-chip ok"><b>✓ ไม่มีโรคที่เกินมัธยฐานในสัปดาห์ล่าสุด</b></span>';
 
     // --- Card 2: Active Cluster Radar ---
@@ -3223,7 +4321,7 @@ function renderProactiveSurveillanceHub() {
         ? `<span style="color:#be123c;">พบ ${clusters.length} หมู่บ้าน</span> <span style="font-size:13px;font-weight:600;color:#64748b;">(รวม ${totalClusterCases.toLocaleString()} ราย ในคลัสเตอร์ ≥2 ราย)</span>`
         : `<span style="color:#059669;">✅ ไม่พบคลัสเตอร์ระดับหมู่บ้าน</span>`;
     document.getElementById('vphClusterChips').innerHTML = clusters.length
-        ? clusters.slice(0, 6).map(c => `<span class="vph-chip" onclick="zoomToVpdCluster(${c.lat},${c.lon},'${c.district}','${c.label.replace(/'/g, "\'")}')">📍 ${c.label} <b>${c.cases} ราย</b></span>`).join('')
+        ? clusters.slice(0, 6).map(c => `<span class="vph-chip" onclick="zoomToVpdCluster(${c.lat},${c.lon},'${c.district}','${c.label.replace(/'/g, "\'")}',${c.cases})">📍 ${c.label} <b>${c.cases} ราย</b></span>`).join('')
         : '<span class="vph-chip ok"><b>✓ การกระจายแบบประปราย ไม่พบกลุ่มก้อน ≥2 ราย</b></span>';
 
     // --- Card 3: High-Risk Age Alert ---
@@ -3815,7 +4913,7 @@ window.renderVpdQuickSearch = function () {
 
 
 // ===== VPD Part 3: Formal Versioning System (APP_VERSION / #versionBadge / #versionFooter) =====
-const APP_VERSION = 'v2.3.1';
+const APP_VERSION = 'v2.5.4';
 const APP_UPDATED_TH = '16 ธ.ค. 2569';
 (function initVpdVersionUI() {
     const badge = document.getElementById('versionBadge');
@@ -3837,10 +4935,671 @@ const APP_UPDATED_TH = '16 ธ.ค. 2569';
     }
 })();
 
+
+// ===== VPD v2.5.4: 4 Complete Epidemiological Charts (Cumulative Epi Curve, Attack Rate, IPD/OPD & Sex Donuts, Immunity Gap Quadrant) =====
+let weeklyMode = 'weekly';
+let areaMetricMode = 'cases';
+let severityChartInst = null;
+let sexChartInst = null;
+let immunityScatterInst = null;
+
+window.setWeeklyMode = function (mode) {
+    weeklyMode = mode;
+    document.getElementById('btnWeeklySingle')?.classList.toggle('active', mode === 'weekly');
+    document.getElementById('btnWeeklyCum')?.classList.toggle('active', mode === 'cumulative');
+    renderWeeklyChart();
+};
+
+window.setAreaMetricMode = function (mode) {
+    areaMetricMode = mode;
+    document.getElementById('btnAreaCases')?.classList.toggle('active', mode === 'cases');
+    document.getElementById('btnAreaRate')?.classList.toggle('active', mode === 'rate');
+    renderCharts();
+};
+
+function renderPersonSeverityCharts() {
+    const dis = diseaseObj() || { ipd: 0, opd: 0, male: 0, female: 0, cases: 0 };
+    const scopeTxt = selectedDistrict === 'ทั้งหมด' ? 'ทั้งจังหวัดกาฬสินธุ์' : 'ข้อมูลระดับจังหวัด (ภาพรวม)';
+    const sevTag = document.getElementById('sevScopeTag');
+    const sexTag = document.getElementById('sexScopeTag');
+    if (sevTag) sevTag.textContent = scopeTxt;
+    if (sexTag) sexTag.textContent = scopeTxt;
+
+    // 1. Severity Donut (IPD vs OPD)
+    if (severityChartInst) { severityChartInst.destroy(); severityChartInst = null; }
+    const ipd = dis.ipd || 0;
+    const opd = dis.opd || 0;
+    const deptTot = ipd + opd;
+    const ipdPct = deptTot > 0 ? (ipd / deptTot * 100) : 0;
+    const opdPct = deptTot > 0 ? (opd / deptTot * 100) : 0;
+    const sevCenter = document.getElementById('severityCenter');
+    if (sevCenter) sevCenter.innerHTML = `<strong>${ipdPct.toFixed(1)}%</strong><span>ผู้ป่วยใน IPD</span>`;
+    const sevLeg = document.getElementById('severityLegend');
+    if (sevLeg) {
+        sevLeg.innerHTML = deptTot > 0
+            ? `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#be123c;"></i>ผู้ป่วยใน (IPD · นอน รพ.)</span><span class="vpd-dl-val" style="color:#be123c;">${ipd.toLocaleString()} ราย (${ipdPct.toFixed(1)}%)</span></div>` +
+              `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#38bdf8;"></i>ผู้ป่วยนอก (OPD)</span><span class="vpd-dl-val" style="color:#0284c7;">${opd.toLocaleString()} ราย (${opdPct.toFixed(1)}%)</span></div>` +
+              `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#94a3b8;"></i>รวมทราบแผนกรักษา</span><span class="vpd-dl-val">${deptTot.toLocaleString()} ราย</span></div>`
+            : '<div style="color:#64748b;font-size:12.5px;">ยังไม่มีรายงานผู้ป่วยในโรคนี้</div>';
+    }
+    const sevCanvas = document.getElementById('severityChart');
+    if (sevCanvas) {
+        severityChartInst = new Chart(sevCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['ผู้ป่วยใน (IPD)', 'ผู้ป่วยนอก (OPD)'],
+                datasets: [{
+                    data: deptTot > 0 ? [ipd, opd] : [0, 1],
+                    backgroundColor: deptTot > 0 ? ['#be123c', '#38bdf8'] : ['#e2e8f0', '#e2e8f0'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '66%',
+                plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: deptTot > 0 } }
+            }
+        });
+    }
+
+    // 2. Sex Donut (Male vs Female)
+    if (sexChartInst) { sexChartInst.destroy(); sexChartInst = null; }
+    const male = dis.male || 0;
+    const female = dis.female || 0;
+    const sexTot = male + female;
+    const mPct = sexTot > 0 ? (male / sexTot * 100) : 0;
+    const fPct = sexTot > 0 ? (female / sexTot * 100) : 0;
+    const ratioTxt = (male > 0 && female > 0) ? `1 : ${(female / male).toFixed(2)}` : (sexTot > 0 ? `${male} : ${female}` : '—');
+    const sexCenter = document.getElementById('sexCenter');
+    if (sexCenter) sexCenter.innerHTML = `<strong>${ratioTxt}</strong><span>ชาย : หญิง</span>`;
+    const sexLeg = document.getElementById('sexLegend');
+    if (sexLeg) {
+        sexLeg.innerHTML = sexTot > 0
+            ? `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#2563eb;"></i>เพศชาย</span><span class="vpd-dl-val" style="color:#1d4ed8;">${male.toLocaleString()} ราย (${mPct.toFixed(1)}%)</span></div>` +
+              `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#ec4899;"></i>เพศหญิง</span><span class="vpd-dl-val" style="color:#be185d;">${female.toLocaleString()} ราย (${fPct.toFixed(1)}%)</span></div>` +
+              `<div class="vpd-dl-row"><span class="vpd-dl-left"><i class="vpd-dl-dot" style="background:#94a3b8;"></i>รวมทราบเพศ</span><span class="vpd-dl-val">${sexTot.toLocaleString()} ราย</span></div>`
+            : '<div style="color:#64748b;font-size:12.5px;">ยังไม่มีรายงานผู้ป่วยในโรคนี้</div>';
+    }
+    const sexCanvas = document.getElementById('sexChart');
+    if (sexCanvas) {
+        sexChartInst = new Chart(sexCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['เพศชาย', 'เพศหญิง'],
+                datasets: [{
+                    data: sexTot > 0 ? [male, female] : [0, 1],
+                    backgroundColor: sexTot > 0 ? ['#2563eb', '#ec4899'] : ['#e2e8f0', '#e2e8f0'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '66%',
+                plugins: { legend: { display: false }, datalabels: { display: false }, tooltip: { enabled: sexTot > 0 } }
+            }
+        });
+    }
+}
+
+
+/* ===== KLS RISK MATRIX ENGINE v2.12.0 ===== */
+window.KlsRiskMatrix = (function() {
+    const _state = {};
+
+    function hexToRgba(hex, alpha) {
+        const h = (hex || '#64748b').replace('#', '');
+        const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function render(cfg) {
+        const canvas = document.getElementById(cfg.canvasId);
+        if (!canvas || typeof Chart === 'undefined') return null;
+
+        const key = cfg.canvasId;
+        if (!_state[key]) _state[key] = { activeQuad: null, hoverIdx: -1, chart: null };
+        const st = _state[key];
+
+        // Destroy previous instance
+        if (st.chart) { try { st.chart.destroy(); } catch (e) {} st.chart = null; }
+        if (cfg.prevChart) { try { cfg.prevChart.destroy(); } catch (e) {} }
+
+        const quadrants = cfg.quadrants || [];
+        const qMap = {};
+        quadrants.forEach((q, qi) => { qMap[q.id] = Object.assign({ order: qi }, q); });
+
+        // Sort points by quadrant priority, then higher y, then lower x -> assign crisp 1..N numbers
+        const pts = (cfg.points || []).slice().sort((a, b) => {
+            const qa = qMap[a.quad] ? qMap[a.quad].order : 99;
+            const qb = qMap[b.quad] ? qMap[b.quad].order : 99;
+            if (qa !== qb) return qa - qb;
+            if (b.y !== a.y) return b.y - a.y;
+            return a.x - b.x;
+        }).map((p, idx) => Object.assign({}, p, { num: idx + 1 }));
+
+        // Reset activeQuad if no points exist in it anymore
+        if (st.activeQuad && !pts.some(p => p.quad === st.activeQuad)) {
+            st.activeQuad = null;
+        }
+        st.hoverIdx = -1;
+
+        // Ensure UI containers exist around canvas
+        const host = canvas.parentElement;
+        if (host && !host.classList.contains('kls-rm-canvas-shell')) {
+            host.classList.add('kls-rm-canvas-shell');
+        }
+        const cardParent = host ? host.parentElement : null;
+
+        // Hide legacy static legend rows if present
+        if (cardParent) {
+            cardParent.querySelectorAll('.risk-legend-row, .vpd-quad-legend').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        let cardsEl = document.getElementById(key + '_qcards');
+        if (!cardsEl && cardParent && host) {
+            cardsEl = document.createElement('div');
+            cardsEl.id = key + '_qcards';
+            cardParent.insertBefore(cardsEl, host);
+        }
+        let filterBarEl = document.getElementById(key + '_fbar');
+        if (!filterBarEl && cardParent && host) {
+            filterBarEl = document.createElement('div');
+            filterBarEl.id = key + '_fbar';
+            filterBarEl.className = 'kls-rm-filter-bar';
+            cardParent.insertBefore(filterBarEl, host);
+        }
+        let dirEl = document.getElementById(key + '_dir');
+        if (!dirEl && cardParent && host) {
+            dirEl = document.createElement('div');
+            dirEl.id = key + '_dir';
+            dirEl.className = 'kls-rm-dir';
+            host.insertAdjacentElement('afterend', dirEl);
+        }
+
+        const unitWord = cfg.unitWord || 'อำเภอ';
+        const isNarrow = window.innerWidth < 640;
+
+        // Compute bounds with clean padding so bubbles never clip at edges
+        const xs = pts.map(p => p.x);
+        const ys = pts.map(p => p.y);
+        const xThr = cfg.xThreshold != null ? cfg.xThreshold : 95;
+        const yThr = cfg.yThreshold != null ? cfg.yThreshold : 0.5;
+        const minXRaw = xs.length ? Math.min(...xs, xThr - 5) : 70;
+        const maxXRaw = xs.length ? Math.max(...xs, xThr + 2) : 100;
+        const minX = cfg.minX != null ? cfg.minX : Math.max(0, Math.floor((minXRaw - 4) / 2) * 2);
+        const maxX = cfg.maxX != null ? cfg.maxX : Math.min(115, Math.ceil(Math.max(102, maxXRaw + 3.5)));
+        const maxYRaw = ys.length ? Math.max(...ys, yThr) : 5;
+        const maxY = cfg.maxY != null ? cfg.maxY : Math.max(3, Math.ceil(maxYRaw * 1.18 + (maxYRaw < 10 ? 1 : 0)));
+
+        const bgAndNumbersPlugin = {
+            id: 'klsRmCleanPlugin',
+            beforeDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x, y } } = chart;
+                if (!chartArea || !x || !y) return;
+                const { left, right, top, bottom } = chartArea;
+                const xCut = Math.max(left, Math.min(right, x.getPixelForValue(xThr)));
+                const yCut = Math.max(top, Math.min(bottom, y.getPixelForValue(yThr)));
+
+                ctx.save();
+                // 4 subtle pastel quadrant fills
+                const fills = cfg.quadrantFills || {
+                    tl: 'rgba(254, 226, 226, 0.36)',
+                    tr: 'rgba(219, 234, 254, 0.30)',
+                    bl: 'rgba(254, 243, 199, 0.30)',
+                    br: 'rgba(209, 250, 229, 0.32)'
+                };
+                if (xCut > left && yCut > top && fills.tl) {
+                    ctx.fillStyle = fills.tl;
+                    ctx.fillRect(left, top, xCut - left, yCut - top);
+                }
+                if (right > xCut && yCut > top && fills.tr) {
+                    ctx.fillStyle = fills.tr;
+                    ctx.fillRect(xCut, top, right - xCut, yCut - top);
+                }
+                if (xCut > left && bottom > yCut && fills.bl) {
+                    ctx.fillStyle = fills.bl;
+                    ctx.fillRect(left, yCut, xCut - left, bottom - yCut);
+                }
+                if (right > xCut && bottom > yCut && fills.br) {
+                    ctx.fillStyle = fills.br;
+                    ctx.fillRect(xCut, yCut, right - xCut, bottom - yCut);
+                }
+
+                // Subtle corner watermark labels inside quadrants (never collide with dots)
+                const wm = cfg.watermarks || {};
+                ctx.font = "700 10.5px 'Prompt', sans-serif";
+                ctx.textBaseline = 'top';
+                if (wm.tl && (xCut - left) > 64 && (yCut - top) > 28) {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = hexToRgba(wm.tl.color || '#e11d48', 0.62);
+                    ctx.fillText(wm.tl.text, left + 8, top + 7);
+                }
+                if (wm.tr && (right - xCut) > 64 && (yCut - top) > 28) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = hexToRgba(wm.tr.color || '#2563eb', 0.62);
+                    ctx.fillText(wm.tr.text, right - 8, top + 7);
+                }
+                ctx.textBaseline = 'bottom';
+                if (wm.bl && (xCut - left) > 64 && (bottom - yCut) > 26) {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = hexToRgba(wm.bl.color || '#d97706', 0.65);
+                    ctx.fillText(wm.bl.text, left + 8, bottom - 6);
+                }
+                if (wm.br && (right - xCut) > 64 && (bottom - yCut) > 26) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = hexToRgba(wm.br.color || '#059669', 0.65);
+                    ctx.fillText(wm.br.text, right - 8, bottom - 6);
+                }
+
+                // Crisp dashed reference lines
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 1.6;
+                if (xCut >= left && xCut <= right) {
+                    ctx.strokeStyle = cfg.xLineColor || '#059669';
+                    ctx.beginPath(); ctx.moveTo(xCut, top); ctx.lineTo(xCut, bottom); ctx.stroke();
+                    // Small threshold pill on top of vertical line
+                    ctx.setLineDash([]);
+                    const tag = cfg.xLineLabel || (xThr + '%');
+                    ctx.font = "700 10px 'Prompt', sans-serif";
+                    const tw = ctx.measureText(tag).width + 10;
+                    const tx = Math.max(left + tw / 2, Math.min(right - tw / 2, xCut));
+                    ctx.fillStyle = cfg.xLineColor || '#059669';
+                    ctx.beginPath();
+                    ctx.roundRect ? ctx.roundRect(tx - tw / 2, top - 16, tw, 15, 7) : ctx.rect(tx - tw / 2, top - 16, tw, 15);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(tag, tx, top - 8.5);
+                }
+                if (cfg.showYLine !== false && yCut >= top && yCut <= bottom) {
+                    ctx.setLineDash([5, 4]);
+                    ctx.strokeStyle = cfg.yLineColor || '#e11d48';
+                    ctx.beginPath(); ctx.moveTo(left, yCut); ctx.lineTo(right, yCut); ctx.stroke();
+                }
+                ctx.restore();
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                const meta = chart.getDatasetMeta(0);
+                if (!meta || !meta.data) return;
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Draw numbers inside every bubble; hovered or selected dot drawn last on top with halo
+                const drawBadge = (idx, isEmph) => {
+                    const el = meta.data[idx];
+                    const pt = pts[idx];
+                    if (!el || !pt || !isFinite(el.x) || !isFinite(el.y)) return;
+                    const dimmed = st.activeQuad && pt.quad !== st.activeQuad;
+                    const r = isEmph ? (isNarrow ? 12.5 : 13.5) : (isNarrow ? 9.5 : 10.5);
+
+                    ctx.save();
+                    ctx.globalAlpha = dimmed ? 0.16 : 1;
+                    if (isEmph) {
+                        // Outer pulsing/glow ring
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y, r + 5, 0, Math.PI * 2);
+                        ctx.fillStyle = hexToRgba(pt.color, 0.22);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.color;
+                        ctx.fill();
+                        ctx.lineWidth = 2.5;
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.stroke();
+                    }
+                    // Subtle glossy highlight arc on top half of bubble
+                    if (!dimmed) {
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y - r * 0.25, r * 0.62, Math.PI * 1.15, Math.PI * 1.85);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+                        ctx.lineWidth = 1.6;
+                        ctx.stroke();
+                    }
+                    // Crisp white number centered inside dot
+                    const fs = isEmph ? (pt.num >= 10 ? 10.5 : 11.5) : (pt.num >= 10 ? (isNarrow ? 8.5 : 9.2) : (isNarrow ? 9.5 : 10.2));
+                    ctx.font = `800 ${fs}px 'Prompt', sans-serif`;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(String(pt.num), el.x, el.y + 0.5);
+
+                    // On hover/active chip, draw a crisp floating callout pill right above that single dot
+                    if (isEmph && !dimmed) {
+                        const labelText = `${pt.num}. ${pt.label}`;
+                        ctx.font = "700 11px 'Prompt', sans-serif";
+                        const tw = ctx.measureText(labelText).width + 14;
+                        const th = 22;
+                        const ca = chart.chartArea;
+                        let bx = Math.max(ca.left + 4, Math.min(ca.right - tw - 4, el.x - tw / 2));
+                        let by = el.y - r - th - 6;
+                        if (by < ca.top + 2) by = el.y + r + 6;
+                        ctx.fillStyle = '#0f172a';
+                        ctx.beginPath();
+                        ctx.roundRect ? ctx.roundRect(bx, by, tw, th, 8) : ctx.rect(bx, by, tw, th);
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(labelText, bx + tw / 2, by + th / 2 + 0.5);
+                    }
+                    ctx.restore();
+                };
+
+                pts.forEach((pt, idx) => {
+                    const isEmph = (idx === st.hoverIdx) || !!pt.selected;
+                    if (!isEmph) drawBadge(idx, false);
+                });
+                pts.forEach((pt, idx) => {
+                    const isEmph = (idx === st.hoverIdx) || !!pt.selected;
+                    if (isEmph) drawBadge(idx, true);
+                });
+                ctx.restore();
+            }
+        };
+
+        function getDotStyle() {
+            return {
+                bg: pts.map(p => (st.activeQuad && p.quad !== st.activeQuad) ? hexToRgba(p.color, 0.14) : p.color),
+                border: pts.map((p, idx) => {
+                    if (idx === st.hoverIdx || p.selected) return '#0f172a';
+                    return (st.activeQuad && p.quad !== st.activeQuad) ? 'rgba(255,255,255,0.2)' : '#ffffff';
+                }),
+                bw: pts.map((p, idx) => (idx === st.hoverIdx || p.selected) ? 2.5 : 2),
+                rad: pts.map((p, idx) => {
+                    if (idx === st.hoverIdx || p.selected) return isNarrow ? 12.5 : 13.5;
+                    return isNarrow ? 9.5 : 10.5;
+                })
+            };
+        }
+
+        const initStyle = getDotStyle();
+        st.chart = new Chart(canvas.getContext('2d'), {
+            type: 'scatter',
+            plugins: [bgAndNumbersPlugin],
+            data: {
+                datasets: [{
+                    label: unitWord,
+                    data: pts,
+                    backgroundColor: initStyle.bg,
+                    borderColor: initStyle.border,
+                    borderWidth: initStyle.bw,
+                    pointRadius: initStyle.rad,
+                    pointHoverRadius: isNarrow ? 13 : 14
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 20, right: 16, left: 4, bottom: 4 } },
+                onClick: (_evt, elements) => {
+                    if (elements && elements.length > 0) {
+                        const pt = pts[elements[0].index];
+                        if (pt && typeof cfg.onSelect === 'function') cfg.onSelect(pt);
+                    }
+                },
+                onHover: (evt, elements) => {
+                    if (evt && evt.native && evt.native.target) {
+                        evt.native.target.style.cursor = (elements && elements.length) ? 'pointer' : 'default';
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.94)',
+                        titleFont: { family: "'Prompt', sans-serif", size: 12.5, weight: '700' },
+                        bodyFont: { family: "'Prompt', sans-serif", size: 11.5 },
+                        padding: 11,
+                        cornerRadius: 11,
+                        displayColors: true,
+                        callbacks: {
+                            title: items => {
+                                const pt = items[0] && pts[items[0].dataIndex];
+                                if (!pt) return '';
+                                const q = qMap[pt.quad];
+                                return `#${pt.num} ${pt.fullLabel || pt.label}` + (q ? ` · ${q.title}` : '');
+                            },
+                            label: ctx => {
+                                const pt = pts[ctx.dataIndex];
+                                if (!pt) return '';
+                                return typeof cfg.tooltipLines === 'function'
+                                    ? cfg.tooltipLines(pt)
+                                    : [`ความครอบคลุม: ${pt.x.toFixed(2)}%`, `ค่าแกน Y: ${pt.y}`];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        min: minX,
+                        max: maxX,
+                        grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                        title: {
+                            display: true,
+                            text: cfg.xTitle || 'ความครอบคลุมวัคซีน (%)',
+                            font: { family: "'Prompt', sans-serif", size: 11.5, weight: '600' },
+                            color: '#334155'
+                        },
+                        ticks: {
+                            callback: v => v + '%',
+                            font: { family: "'Prompt', sans-serif", size: 10.5 },
+                            color: '#64748b'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        suggestedMax: maxY,
+                        grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                        title: {
+                            display: true,
+                            text: cfg.yTitle || 'จำนวนผู้ป่วย (ราย)',
+                            font: { family: "'Prompt', sans-serif", size: 11.5, weight: '600' },
+                            color: '#334155'
+                        },
+                        ticks: Object.assign(
+                            { font: { family: "'Prompt', sans-serif", size: 10.5 }, color: '#64748b' },
+                            cfg.yStepSize ? { stepSize: cfg.yStepSize } : {}
+                        )
+                    }
+                }
+            }
+        });
+
+        function applyVisualState() {
+            if (!st.chart) return;
+            const ds = st.chart.data.datasets[0];
+            const s = getDotStyle();
+            ds.backgroundColor = s.bg;
+            ds.borderColor = s.border;
+            ds.borderWidth = s.bw;
+            ds.pointRadius = s.rad;
+            st.chart.update('none');
+        }
+
+        function renderCardsAndDirectory() {
+            if (cardsEl) {
+                cardsEl.className = 'kls-rm-quad-cards' + (quadrants.length === 3 ? ' cols-3' : '');
+                cardsEl.innerHTML = quadrants.map(q => {
+                    const cnt = pts.filter(p => p.quad === q.id).length;
+                    const isAct = st.activeQuad === q.id;
+                    const isDim = st.activeQuad && !isAct;
+                    return `<button type="button" class="kls-rm-qcard${isAct ? ' active' : ''}${isDim ? ' dimmed' : ''}" data-qid="${esc(q.id)}" style="--q-color:${q.color};--q-bg:${hexToRgba(q.color, 0.08)};--q-ring:${hexToRgba(q.color, 0.22)};">
+                        <div class="kls-rm-qcard-top">
+                            <span class="kls-rm-qcard-label"><span class="kls-rm-qcard-dot"></span>${esc(q.title)}</span>
+                            <span class="kls-rm-qcard-count">${cnt}<span>${esc(unitWord)}</span></span>
+                        </div>
+                        <div class="kls-rm-qcard-desc">${esc(q.desc)}</div>
+                    </button>`;
+                }).join('');
+
+                cardsEl.querySelectorAll('.kls-rm-qcard').forEach(btn => {
+                    btn.onclick = () => {
+                        const qid = btn.getAttribute('data-qid');
+                        st.activeQuad = (st.activeQuad === qid) ? null : qid;
+                        st.hoverIdx = -1;
+                        applyVisualState();
+                        renderCardsAndDirectory();
+                    };
+                });
+            }
+
+            if (filterBarEl) {
+                if (st.activeQuad && qMap[st.activeQuad]) {
+                    const aq = qMap[st.activeQuad];
+                    filterBarEl.innerHTML = `<span>กำลังกรองกลุ่ม <strong style="color:${aq.color}">${esc(aq.title)}</strong> (${pts.filter(p => p.quad === st.activeQuad).length} ${esc(unitWord)}) · ชี้หรือแตะป้ายหมายเลขด้านล่างเพื่อดูตำแหน่งบนกราฟ</span>
+                    <button type="button" class="kls-rm-reset-btn" id="${key}_resetBtn">↺ แสดงทุกกลุ่ม (${pts.length})</button>`;
+                    const rbtn = document.getElementById(key + '_resetBtn');
+                    if (rbtn) rbtn.onclick = () => { st.activeQuad = null; st.hoverIdx = -1; applyVisualState(); renderCardsAndDirectory(); };
+                } else {
+                    filterBarEl.innerHTML = `<span>💡 ตัวเลข <strong>1–${pts.length}</strong> บนจุดเรียงตามลำดับความเสี่ยง · กดการ์ดด้านบนเพื่อกรองกลุ่ม หรือชี้/คลิกป้ายด้านล่าง</span>`;
+                }
+            }
+
+            if (dirEl) {
+                const visibleQuads = quadrants.filter(q => (!st.activeQuad || st.activeQuad === q.id) && pts.some(p => p.quad === q.id));
+                dirEl.innerHTML = visibleQuads.map(q => {
+                    const qPts = pts.filter(p => p.quad === q.id);
+                    const chipsHtml = qPts.map(p => {
+                        const idx = p.num - 1;
+                        return `<button type="button" class="kls-rm-chip${p.selected ? ' selected' : ''}" data-idx="${idx}" style="--q-color:${q.color};--q-bg:${hexToRgba(q.color, 0.08)};--q-ring:${hexToRgba(q.color, 0.25)};">
+                            <span class="kls-rm-chip-num">${p.num}</span>
+                            <span>${esc(p.label)}</span>
+                            <span class="kls-rm-chip-meta">${esc(p.chipMeta || (p.x.toFixed(1) + '%'))}</span>
+                        </button>`;
+                    }).join('');
+                    return `<div class="kls-rm-group" style="--q-color:${q.color};">
+                        <div class="kls-rm-group-head">
+                            <span>● ${esc(q.title)} (${qPts.length} ${esc(unitWord)})</span>
+                            <span style="font-weight:500;color:#64748b;font-size:11px;">${esc(q.desc)}</span>
+                        </div>
+                        <div class="kls-rm-group-chips">${chipsHtml}</div>
+                    </div>`;
+                }).join('');
+
+                dirEl.querySelectorAll('.kls-rm-chip').forEach(ch => {
+                    const idx = Number(ch.getAttribute('data-idx'));
+                    ch.onmouseenter = () => {
+                        st.hoverIdx = idx;
+                        applyVisualState();
+                    };
+                    ch.onmouseleave = () => {
+                        if (st.hoverIdx === idx) { st.hoverIdx = -1; applyVisualState(); }
+                    };
+                    ch.onclick = () => {
+                        const pt = pts[idx];
+                        if (pt && typeof cfg.onSelect === 'function') cfg.onSelect(pt);
+                    };
+                });
+            }
+        }
+
+        renderCardsAndDirectory();
+        return st.chart;
+    }
+
+    return { render };
+})();
+
+
+function renderImmunityScatterChart() {
+    const wrap = document.getElementById('vpdQuadrantWrap');
+    const canvas = document.getElementById('immunityScatterChart');
+    if (immunityScatterInst) { try { immunityScatterInst.destroy(); } catch (e) {} immunityScatterInst = null; }
+    if (!wrap || !canvas || !window.KlsRiskMatrix) return;
+
+    const mapInfo = DISEASE_VAC_MAP[selectedDisease];
+    const vacObj = mapInfo && typeof VPD_VAC_REF !== 'undefined' ? VPD_VAC_REF[mapInfo.key] : null;
+    if (!mapInfo || !vacObj || !vacObj.districts) {
+        wrap.style.display = 'none';
+        return;
+    }
+
+    const dis = diseaseObj() || {};
+    const dists = getDistrictSummary(dis).filter(d => d.district !== 'ไม่ระบุ');
+    const rawPts = dists.map(d => {
+        const cov = vacObj.districts[d.district];
+        const pop = KALASIN_POP[d.district] || 0;
+        if (cov == null || !pop) return null;
+        const rate = Number((d.cases / pop * 100000).toFixed(2));
+        return { x: Number(cov.toFixed(2)), y: rate, district: d.district, cases: d.cases };
+    }).filter(Boolean);
+
+    if (!rawPts.length) {
+        wrap.style.display = 'none';
+        return;
+    }
+    wrap.style.display = '';
+
+    const thrX = mapInfo.threshold || 90;
+    const nonZeroRates = rawPts.filter(p => p.y > 0).map(p => p.y);
+    const avgRate = nonZeroRates.length ? (nonZeroRates.reduce((a, b) => a + b, 0) / nonZeroRates.length) : 1;
+
+    const pts = rawPts.map(p => {
+        let color = '#059669', quad = 'safe';
+        if (p.x < thrX && p.y >= avgRate) { color = '#be123c'; quad = 'danger'; }
+        else if (p.x >= thrX && p.y >= avgRate) { color = '#ea580c'; quad = 'watch'; }
+        else if (p.x < thrX && p.y < avgRate) { color = '#d97706'; quad = 'silent'; }
+        return Object.assign({}, p, {
+            color, quad,
+            label: p.district,
+            fullLabel: 'อ.' + p.district,
+            chipMeta: `${p.x.toFixed(1)}% · ${p.cases.toLocaleString()} ราย`,
+            selected: p.district === selectedDistrict
+        });
+    });
+
+    immunityScatterInst = window.KlsRiskMatrix.render({
+        canvasId: 'immunityScatterChart',
+        prevChart: immunityScatterInst,
+        points: pts,
+        unitWord: 'อำเภอ',
+        xThreshold: thrX,
+        yThreshold: avgRate,
+        xLineColor: '#be123c',
+        xLineLabel: `เกณฑ์ ${thrX}%`,
+        yLineColor: '#64748b',
+        xTitle: `% ความครอบคลุม ${vacObj.label} (เส้นประแดง = เกณฑ์ ${thrX}%)`,
+        yTitle: `อัตราป่วย/แสน (เส้นประเทา = เฉลี่ย ${avgRate.toFixed(1)})`,
+        quadrants: [
+            { id: 'danger', title: 'อันตราย',    desc: `<${thrX}% + ป่วย ≥ เฉลี่ย`, color: '#be123c' },
+            { id: 'watch',  title: 'เฝ้าระวัง',   desc: `≥${thrX}% + ป่วย ≥ เฉลี่ย`, color: '#ea580c' },
+            { id: 'silent', title: 'เสี่ยงเงียบ', desc: `<${thrX}% + ป่วยต่ำ/0`,     color: '#d97706' },
+            { id: 'safe',   title: 'ปลอดภัย',    desc: `≥${thrX}% + ป่วยต่ำ`,       color: '#059669' }
+        ],
+        quadrantFills: {
+            tl: 'rgba(254, 226, 226, 0.42)',
+            tr: 'rgba(255, 237, 213, 0.38)',
+            bl: 'rgba(254, 249, 195, 0.40)',
+            br: 'rgba(209, 250, 229, 0.40)'
+        },
+        watermarks: {
+            tl: { text: 'อันตราย (วัคซีนต่ำ + ป่วยสูง)', color: '#be123c' },
+            tr: { text: 'เฝ้าระวัง (วัคซีนสูง + ป่วยสูง)', color: '#ea580c' },
+            bl: { text: 'เสี่ยงเงียบ (วัคซีนต่ำ)', color: '#d97706' },
+            br: { text: 'ปลอดภัย', color: '#059669' }
+        },
+        onSelect: pt => { if (pt.district) selectDistrict(pt.district); },
+        tooltipLines: pt => [
+            `วัคซีน ${vacObj.label}: ${pt.x.toFixed(1)}% (เกณฑ์ ≥${thrX}%)`,
+            `อัตราป่วย: ${pt.y.toFixed(2)}/แสน (${pt.cases.toLocaleString()} ราย)`,
+            '👆 คลิกเพื่อเจาะลึกอำเภอนี้'
+        ]
+    });
+}
+
 renderAll();
 
 
-// ===== Motion & Micro-Interaction Pack (v2.3.1) =====
+// ===== Motion & Micro-Interaction Pack (v2.3.2) =====
 (function initDashboardMotionPack() {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3876,8 +5635,8 @@ renderAll();
         }, { passive: true });
     }
 
-    // 3. Smooth KPI Count-Up via MutationObserver (numeric KPI values only)
-    if (!reduceMotion) {
+    // 3. Smooth KPI Count-Up via MutationObserver (numeric KPI values only; skip if native animateCountValue exists)
+    if (!reduceMotion && typeof animateCountValue !== 'function') {
         const kpiRegex = /^([+-]?)([0-9][0-9,]*(?:\.[0-9]+)?)(%?\s*(?:ราย|คน|แห่ง)?)$/;
         document.querySelectorAll('.kpi-value').forEach(el => {
             let lastNum = 0;
@@ -3898,11 +5657,12 @@ renderAll();
                 const from = lastNum;
                 if (Math.abs(target - from) < 0.001) { lastNum = target; return; }
                 if (rafId) cancelAnimationFrame(rafId);
-                const t0 = performance.now();
+                let t0 = null;
                 const dur = 480;
                 animating = true;
                 function step(now) {
-                    const p = Math.min(1, (now - t0) / dur);
+                    if (t0 === null) t0 = now;
+                    const p = Math.max(0, Math.min(1, (now - t0) / dur));
                     const ease = 1 - Math.pow(1 - p, 3);
                     const cur = from + (target - from) * ease;
                     const formatted = decimals > 0
@@ -3995,6 +5755,432 @@ renderAll();
     }
 })();
 
+
+
+// ===== Executive 2-Act Presentation Mode (v2.3.3) =====
+(function initExecPresentationMode() {
+    const MODE = 'vpd';
+    const MAP_SEL = '#vpdSpotMap';
+    const HUB_SEL = '#proactiveSurveillanceHub';
+    const SPEEDS = [
+        { ms: 6000, label: '⏩ 6วิ (ช้า)' },
+        { ms: 4000, label: '⏩ 4วิ' },
+        { ms: 2500, label: '⏩ 2.5วิ (เร็ว)' }
+    ];
+    const SORTS = MODE === 'vpd'
+        ? [
+            { key: 'high', label: '🔀 มาก→น้อย' },
+            { key: 'th',   label: '🔀 ก–ฮ' }
+          ]
+        : [
+            { key: 'desc', label: '🔀 เด่น→เร่ง' },
+            { key: 'asc',  label: '🔀 เร่ง→เด่น' },
+            { key: 'th',   label: '🔀 ก–ฮ' }
+          ];
+
+    const state = {
+        active: false,
+        paused: false,
+        idx: 0,
+        steps: [],
+        speedIdx: 1,
+        sortIdx: 0,
+        showCard: true,
+        loop: false,
+        skipZero: false,
+        timer: null
+    };
+
+    function selectProv() {
+        if (MODE === 'flu' && typeof selectDistrictCard === 'function') {
+            selectDistrictCard('ภาพรวมทั้งจังหวัด', false);
+        } else if (MODE === 'vpd') {
+            if (typeof selectedDistrict !== 'undefined') selectedDistrict = 'ทั้งหมด';
+            if (typeof renderAll === 'function') renderAll();
+        } else if (typeof selectDistrict === 'function') {
+            selectDistrict('ทั้งหมด');
+        }
+    }
+
+    function selectDist(dName) {
+        if (MODE === 'flu' && typeof selectDistrictCard === 'function') {
+            selectDistrictCard(dName, false);
+        } else if (MODE === 'vpd') {
+            if (typeof selectedDistrict !== 'undefined') selectedDistrict = dName;
+            if (typeof renderAll === 'function') renderAll();
+        } else if (typeof selectDistrict === 'function') {
+            if (typeof selectedDistrict !== 'undefined' && selectedDistrict === dName) {
+                // already selected
+            } else {
+                selectDistrict(dName);
+            }
+        }
+    }
+
+    function collectSnapshot() {
+        if (MODE === 'vpd') {
+            const dis = (typeof diseaseObj === 'function' ? diseaseObj() : null) || { cases: 0, deaths: 0, rate: 0 };
+            const meta = (typeof DISEASE_META !== 'undefined' && typeof selectedDisease !== 'undefined' && DISEASE_META[selectedDisease])
+                ? DISEASE_META[selectedDisease] : { short: 'โรค VPD', label: 'โรคติดต่อที่ป้องกันได้ด้วยวัคซีน' };
+            const rawDists = (typeof getDistrictSummary === 'function' ? getDistrictSummary(dis) : []).filter(d => d.district !== 'ไม่ระบุ');
+            const clusters = typeof getVpdClusters === 'function' ? getVpdClusters(dis) : [];
+            const dists = rawDists.map(d => {
+                const pop = (typeof KALASIN_POP !== 'undefined' && KALASIN_POP[d.district]) ? KALASIN_POP[d.district] : 0;
+                const rate = pop ? (d.cases / pop * 100000) : 0;
+                const cCnt = clusters.filter(c => c.district === d.district).length;
+                const topT = [...(d.tambons || [])].filter(t => t.cases > 0).sort((a, b) => b.cases - a.cases)[0];
+                return {
+                    name: d.district,
+                    cases: d.cases || 0,
+                    deaths: d.deaths || 0,
+                    rate,
+                    clusters: cCnt,
+                    topTip: topT ? `ตำบลพบสูงสุด: ต.${topT.name} (${topT.cases.toLocaleString()} ราย)` : '🏅 ไม่พบผู้ป่วยในทุกตำบล (0 ราย)'
+                };
+            });
+            const zeroCnt = dists.filter(d => d.cases === 0).length;
+            const alertTxt = document.getElementById('medianAlertPill')?.textContent || '';
+            return {
+                isVpd: true,
+                title: `จังหวัดกาฬสินธุ์ · ${meta.short}`,
+                metric: `${(dis.cases || 0).toLocaleString()} ราย`,
+                sub: `อัตราป่วย ${dis.rate != null ? Number(dis.rate).toFixed(2) : '—'}/แสน · เสียชีวิต ${(dis.deaths || 0).toLocaleString()} ราย · ปลอดโรค ${zeroCnt}/18 อำเภอ`,
+                tip: clusters.length > 0
+                    ? `🎯 พบคลัสเตอร์ต้องสอบสวน ${clusters.length} หมู่บ้าน (≥2 ราย) ${alertTxt ? '· ' + alertTxt : ''}`
+                    : (alertTxt || 'ยังไม่พบคลัสเตอร์กลุ่มก้อน ≥2 ราย/หมู่บ้าน'),
+                dists
+            };
+        }
+
+        // Vaccine dashboards (MMR2, PCV, EPI, Flu)
+        let rows = [];
+        if (MODE === 'flu' && typeof ND !== 'undefined' && Array.isArray(ND)) {
+            rows = ND.map(n => {
+                const tgt = Math.round(n.tt || 0);
+                const cnt = Math.round(n.tv || 0);
+                const pct = tgt > 0 ? (cnt / tgt * 100) : 0;
+                const gap95 = Math.max(0, Math.ceil(tgt * 0.95) - cnt);
+                const worstU = [...(n.units || [])].filter(u => (u.tt || 0) > 0).sort((a, b) => (b.tt - b.tv) - (a.tt - a.tv))[0];
+                return {
+                    name: n.district, target: tgt, count: cnt, pct, gap95,
+                    topTip: gap95 > 0 && worstU
+                        ? `จุดเร่งเก็บตก: ${worstU.name || worstU.unit || ''} (ขาด ${Math.max(0, Math.round(worstU.tt - worstU.tv)).toLocaleString()} คน)`
+                        : '🌟 ผ่านเกณฑ์ความครอบคลุม ≥ 95% แล้ว'
+                };
+            });
+        } else if (typeof data !== 'undefined' && Array.isArray(data)) {
+            const map = {};
+            data.forEach(u => {
+                if (!u.district) return;
+                if (!map[u.district]) map[u.district] = { name: u.district, target: 0, count: 0, units: [] };
+                let cVal = 0;
+                if (MODE === 'mmr2') cVal = u.mmr2 || 0;
+                else if (MODE === 'pcv') cVal = (typeof isInspMode === 'function' && isInspMode()) ? (u.pcv_sum || 0) : ((typeof selectedIndicator !== 'undefined' && selectedIndicator === 1) ? (u.pcv2 || 0) : (u.pcv1 || 0));
+                else cVal = u.count || u.vaccinated || 0;
+                const tVal = u.target || 0;
+                map[u.district].target += tVal;
+                map[u.district].count += cVal;
+                map[u.district].units.push({ name: u.unit || u.name || '', gap: Math.max(0, tVal - cVal), pct: u.percent ?? (tVal > 0 ? cVal / tVal * 100 : null) });
+            });
+            rows = Object.values(map).map(d => {
+                const pct = d.target > 0 ? (d.count / d.target * 100) : 0;
+                const gap95 = Math.max(0, Math.ceil(d.target * 0.95) - d.count);
+                const worstU = d.units.filter(u => u.gap > 0).sort((a, b) => b.gap - a.gap)[0];
+                return {
+                    name: d.name, target: d.target, count: d.count, pct, gap95,
+                    topTip: gap95 > 0 && worstU
+                        ? `จุดเร่งเก็บตก: ${worstU.name} (ยังไม่ฉีด ${worstU.gap.toLocaleString()} คน)`
+                        : '🌟 ผ่านเกณฑ์ความครอบคลุม ≥ 95% แล้ว'
+                };
+            });
+        }
+        const totT = rows.reduce((s, r) => s + r.target, 0);
+        const totC = rows.reduce((s, r) => s + r.count, 0);
+        const provPct = totT > 0 ? (totC / totT * 100) : 0;
+        const pass95 = rows.filter(r => r.pct >= 95).length;
+        const provGap95 = Math.max(0, Math.ceil(totT * 0.95) - totC);
+        return {
+            isVpd: false,
+            title: 'ภาพรวมจังหวัดกาฬสินธุ์ (18 อำเภอ)',
+            metric: `${provPct.toFixed(2)}%`,
+            sub: `ฉีดแล้ว ${totC.toLocaleString()} / ${totT.toLocaleString()} คน · ผ่านเกณฑ์ ≥95% จำนวน ${pass95}/${rows.length} อำเภอ`,
+            tip: provGap95 > 0
+                ? `🎯 เป้าหมายจังหวัด 95%: ต้องเร่งเก็บตกอีก ${provGap95.toLocaleString()} คน`
+                : '🏅 ภาพรวมทั้งจังหวัดผ่านเกณฑ์เป้าหมาย ≥ 95% แล้ว!',
+            dists: rows
+        };
+    }
+
+    function buildSteps() {
+        const snap = collectSnapshot();
+        const sortKey = SORTS[state.sortIdx].key;
+        let dists = [...snap.dists];
+
+        // Rank reference (always sorted by headline metric for rank badge)
+        const rankOrder = [...snap.dists].sort((a, b) => snap.isVpd ? (b.cases - a.cases) : (b.pct - a.pct));
+        const rankMap = {};
+        rankOrder.forEach((d, i) => { rankMap[d.name] = i + 1; });
+
+        if (snap.isVpd && state.skipZero) {
+            const nonZero = dists.filter(d => d.cases > 0);
+            if (nonZero.length) dists = nonZero;
+        }
+
+        if (sortKey === 'high') dists.sort((a, b) => b.cases - a.cases || a.name.localeCompare(b.name, 'th'));
+        else if (sortKey === 'desc') dists.sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name, 'th'));
+        else if (sortKey === 'asc') dists.sort((a, b) => a.pct - b.pct || a.name.localeCompare(b.name, 'th'));
+        else dists.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+
+        const topD = rankOrder[0];
+        const lowD = rankOrder[rankOrder.length - 1];
+
+        const steps = [
+            {
+                act: 'overview',
+                subIdx: 1,
+                scrollSel: '.kpi-container',
+                hud: '🌐 ภาพรวมจังหวัด 1/3 · KPI',
+                phase: '🌐 ภาพรวมจังหวัด (1/3)',
+                stepMeta: 'KPI & เป้าหมายหลัก',
+                title: snap.title,
+                metric: snap.metric,
+                sub: snap.sub,
+                tip: snap.tip
+            },
+            {
+                act: 'overview',
+                subIdx: 2,
+                scrollSel: MAP_SEL,
+                hud: '🌐 ภาพรวมจังหวัด 2/3 · แผนที่',
+                phase: '🌐 ภาพรวมจังหวัด (2/3)',
+                stepMeta: 'แผนที่ 18 อำเภอ & จัดอันดับ',
+                title: 'การกระจายตัวระดับจังหวัด (18 อำเภอ)',
+                metric: topD ? (snap.isVpd ? `สูงสุด: อ.${topD.name} (${topD.cases} ราย)` : `อันดับ 1: อ.${topD.name} (${topD.pct.toFixed(1)}%)`) : snap.metric,
+                sub: lowD ? (snap.isVpd ? `อำเภอปลอดโรค 0 ราย: ${snap.dists.filter(x => x.cases === 0).length} อำเภอ` : `พื้นที่ต้องเร่งรัด: อ.${lowD.name} (${lowD.pct.toFixed(1)}%)`) : snap.sub,
+                tip: 'ระบบกำลังพาชมภาพรวมแผนที่จังหวัดก่อนเข้าสู่การเจาะลึกรายอำเภอและ 134 ตำบล'
+            },
+            {
+                act: 'overview',
+                subIdx: 3,
+                scrollSel: HUB_SEL,
+                hud: '🌐 ภาพรวมจังหวัด 3/3 · วิเคราะห์เชิงรุก',
+                phase: '🌐 ภาพรวมจังหวัด (3/3)',
+                stepMeta: 'ศูนย์วิเคราะห์เชิงรุก',
+                title: 'โจทย์สำคัญและมาตรการเชิงรุกระดับจังหวัด',
+                metric: snap.isVpd ? `${snap.dists.reduce((s, d) => s + d.clusters, 0)} คลัสเตอร์` : `${snap.dists.filter(d => d.pct < 90).length} อำเภอ < 90%`,
+                sub: snap.sub,
+                tip: 'ถัดไปจะเริ่มเจาะลึกทีละอำเภอ (1 → ' + dists.length + ') พร้อมแผนที่ขอบเขตตำบล'
+            }
+        ];
+
+        dists.forEach((d, i) => {
+            const rnk = rankMap[d.name] || (i + 1);
+            steps.push({
+                act: 'district',
+                distName: d.name,
+                scrollSel: MAP_SEL,
+                hud: `📍 อำเภอ ${i + 1}/${dists.length} · อ.${d.name}`,
+                phase: `📍 เจาะลึกอำเภอ (${i + 1}/${dists.length})`,
+                stepMeta: snap.isVpd ? `ลำดับผู้ป่วย #${rnk}` : `อันดับจังหวัด #${rnk}/18`,
+                title: `อำเภอ${d.name}`,
+                metric: snap.isVpd ? `${d.cases.toLocaleString()} ราย` : `${d.pct.toFixed(2)}%`,
+                sub: snap.isVpd
+                    ? `อัตราป่วย ${d.rate.toFixed(2)}/แสน · เสียชีวิต ${d.deaths} ราย · คลัสเตอร์ ${d.clusters} จุด`
+                    : `ฉีดแล้ว ${d.count.toLocaleString()} / ${d.target.toLocaleString()} คน · ${d.gap95 > 0 ? 'ขาดเป้า 95%: ' + d.gap95.toLocaleString() + ' คน' : '✓ ผ่านเกณฑ์ 95%'}`,
+                tip: d.topTip
+            });
+        });
+        return steps;
+    }
+
+    function scrollToTarget(sel) {
+        const el = document.querySelector(sel);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function restartProgress(durMs) {
+        const prog = document.getElementById('epHudProg');
+        if (!prog) return;
+        prog.classList.remove('running');
+        void prog.offsetWidth;
+        if (state.active && !state.paused) {
+            prog.style.setProperty('--ep-dur', (durMs / 1000).toFixed(2) + 's');
+            prog.classList.add('running');
+        }
+    }
+
+    function renderCurrentStep() {
+        if (!state.active || !state.steps.length) return;
+        const st = state.steps[state.idx];
+        if (!st) return;
+
+        if (st.act === 'overview') {
+            if (state.idx === 0) selectProv();
+        } else {
+            selectDist(st.distName);
+        }
+
+        document.getElementById('epHudStatus').textContent = st.hud;
+        document.getElementById('epPhasePill').textContent = st.phase;
+        document.getElementById('epStepMeta').textContent = st.stepMeta;
+        document.getElementById('epTitle').textContent = st.title;
+        document.getElementById('epMetric').textContent = st.metric;
+        document.getElementById('epSub').textContent = st.sub;
+        document.getElementById('epTip').textContent = st.tip;
+
+        setTimeout(() => scrollToTarget(st.scrollSel), 140);
+    }
+
+    function scheduleNext() {
+        clearTimeout(state.timer);
+        if (!state.active || state.paused) {
+            restartProgress(0);
+            return;
+        }
+        const st = state.steps[state.idx];
+        const baseMs = SPEEDS[state.speedIdx].ms;
+        const durMs = (st && st.act === 'overview') ? Math.round(baseMs * 1.35) : baseMs;
+        restartProgress(durMs);
+        state.timer = setTimeout(() => {
+            if (state.idx + 1 < state.steps.length) {
+                state.idx++;
+                renderCurrentStep();
+                scheduleNext();
+            } else if (state.loop) {
+                state.steps = buildSteps();
+                state.idx = 0;
+                renderCurrentStep();
+                scheduleNext();
+            } else {
+                selectProv();
+                state.paused = true;
+                document.getElementById('epBtnPause').textContent = '▶ เริ่มใหม่';
+                document.getElementById('epHudStatus').textContent = '✓ จบการนำเสนอครบทุกพื้นที่';
+                document.getElementById('epPhasePill').textContent = '✅ สรุปจบการนำเสนอ';
+                document.getElementById('epStepMeta').textContent = 'กลับสู่ภาพรวมจังหวัด';
+                document.getElementById('epTitle').textContent = 'นำเสนอครบทั้งจังหวัดและ 18 อำเภอแล้ว';
+                document.getElementById('epTip').textContent = 'กด ▶ เพื่อเริ่มนำเสนอใหม่ หรือกด ✕ จบ เพื่อปิดแถบควบคุม';
+                restartProgress(0);
+                setTimeout(() => scrollToTarget('.kpi-container'), 120);
+            }
+        }, durMs);
+    }
+
+    function hideLegacyTourHud() {
+        document.querySelectorAll('.tour-hud').forEach(el => {
+            el.classList.remove('active');
+            el.style.display = 'none';
+        });
+    }
+
+    window.ExecPres = {
+        start() {
+            hideLegacyTourHud();
+            state.steps = buildSteps();
+            if (!state.steps.length) return;
+            state.active = true;
+            state.paused = false;
+            state.idx = 0;
+            document.getElementById('execPresHud')?.classList.add('active');
+            const card = document.getElementById('execPresCard');
+            if (card) {
+                card.classList.add('active');
+                card.classList.toggle('hidden-by-user', !state.showCard);
+            }
+            document.getElementById('epBtnPause').textContent = '⏸ พัก';
+            document.getElementById('epBtnSort').textContent = SORTS[state.sortIdx].label;
+            document.getElementById('epBtnSpeed').textContent = SPEEDS[state.speedIdx].label;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        stop() {
+            clearTimeout(state.timer);
+            const wasActive = state.active;
+            state.active = false;
+            state.paused = false;
+            document.getElementById('execPresHud')?.classList.remove('active');
+            document.getElementById('execPresCard')?.classList.remove('active');
+            restartProgress(0);
+            if (wasActive) selectProv();
+        },
+        toggle() {
+            if (state.active) this.stop();
+            else this.start();
+        },
+        step(delta) {
+            if (!state.active || !state.steps.length) return;
+            state.idx = (state.idx + delta + state.steps.length) % state.steps.length;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        togglePause() {
+            if (!state.active) return;
+            if (state.paused && state.idx >= state.steps.length - 1 && !state.loop) {
+                this.start();
+                return;
+            }
+            state.paused = !state.paused;
+            document.getElementById('epBtnPause').textContent = state.paused ? '▶ เล่นต่อ' : '⏸ พัก';
+            scheduleNext();
+        },
+        jumpOverview() {
+            if (!state.active) return;
+            state.idx = 0;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        cycleSort() {
+            state.sortIdx = (state.sortIdx + 1) % SORTS.length;
+            document.getElementById('epBtnSort').textContent = SORTS[state.sortIdx].label;
+            if (state.active) {
+                state.steps = buildSteps();
+                state.idx = Math.min(state.idx, state.steps.length - 1);
+                renderCurrentStep();
+                scheduleNext();
+            }
+        },
+        cycleSpeed() {
+            state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+            document.getElementById('epBtnSpeed').textContent = SPEEDS[state.speedIdx].label;
+            if (state.active) scheduleNext();
+        },
+        toggleCard() {
+            state.showCard = !state.showCard;
+            document.getElementById('epBtnCard')?.classList.toggle('on', state.showCard);
+            document.getElementById('execPresCard')?.classList.toggle('hidden-by-user', !state.showCard);
+        },
+        toggleLoop() {
+            state.loop = !state.loop;
+            document.getElementById('epBtnLoop')?.classList.toggle('on', state.loop);
+        },
+        toggleSkipZero() {
+            state.skipZero = !state.skipZero;
+            document.getElementById('epBtnSkipZero')?.classList.toggle('on', state.skipZero);
+            if (state.active) {
+                state.steps = buildSteps();
+                state.idx = Math.min(state.idx, state.steps.length - 1);
+                renderCurrentStep();
+                scheduleNext();
+            }
+        }
+    };
+
+    // Bind existing tour trigger functions to the new 2-Act Executive Presentation Mode
+    window.toggleVpdAutoTour = function() { window.ExecPres.toggle(); };
+    window.stopVpdAutoTour = function() { window.ExecPres.stop(); };
+
+    // Keyboard controls while Presentation Mode is active
+    document.addEventListener('keydown', e => {
+        if (!state.active) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === ' ') { e.preventDefault(); window.ExecPres.togglePause(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); window.ExecPres.step(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); window.ExecPres.step(-1); }
+        else if (e.key === 'Escape') { e.preventDefault(); window.ExecPres.stop(); }
+    });
+})();
+
 </script>
 
 <!-- VPD Part 2: Side-by-Side District VS Modal -->
@@ -4044,6 +6230,33 @@ renderAll();
     <button type="button" class="stop" onclick="stopVpdAutoTour()">✕ จบทัวร์</button>
 </div>
 <button type="button" class="qs-fab" id="vpdQsFab" onclick="openVpdQuickSearch()" title="ค้นหาด่วน (Ctrl+K)">🔎 ค้นหาด่วน</button>
+
+
+<!-- Executive 2-Act Presentation Mode UI (v2.3.3) -->
+<div class="exec-pres-card" id="execPresCard" role="status" aria-live="polite">
+    <div class="ep-phase-row">
+        <span class="ep-phase-pill" id="epPhasePill">🌐 ภาพรวมจังหวัด</span>
+        <span id="epStepMeta">สเต็ป 1/3</span>
+    </div>
+    <div class="ep-title" id="epTitle">จังหวัดกาฬสินธุ์</div>
+    <div class="ep-metric" id="epMetric">-</div>
+    <div class="ep-sub" id="epSub">-</div>
+    <div class="ep-tip" id="epTip">-</div>
+</div>
+<div class="exec-pres-hud" id="execPresHud" role="region" aria-label="ควบคุมโหมดนำเสนอ">
+    <span class="ep-hud-status" id="epHudStatus">🎬 โหมดนำเสนอ</span>
+    <button type="button" onclick="window.ExecPres.step(-1)" title="ก่อนหน้า (←)">◀</button>
+    <button type="button" id="epBtnPause" onclick="window.ExecPres.togglePause()" title="พัก/เล่น (Space)">⏸ พัก</button>
+    <button type="button" onclick="window.ExecPres.step(1)" title="ถัดไป (→)">▶</button>
+    <button type="button" onclick="window.ExecPres.jumpOverview()" title="กลับไปภาพรวมจังหวัด">🌐 ภาพรวม</button>
+    <button type="button" id="epBtnSort" onclick="window.ExecPres.cycleSort()" title="เปลี่ยนลำดับอำเภอ">🔀 เด่น→เร่ง</button>
+    <button type="button" id="epBtnSpeed" onclick="window.ExecPres.cycleSpeed()" title="เปลี่ยนความเร็ว">⏩ 4วิ</button>
+    <button type="button" id="epBtnCard" class="on" onclick="window.ExecPres.toggleCard()" title="ซ่อน/แสดงป้ายสรุปผู้บรรยาย">💬 ป้ายสรุป</button>
+    <button type="button" id="epBtnLoop" onclick="window.ExecPres.toggleLoop()" title="วนลูปอัตโนมัติ">🔁 วนลูป</button>
+    <button type="button" id="epBtnSkipZero" onclick="window.ExecPres.toggleSkipZero()">🎯 ข้าม 0 ราย</button>
+    <button type="button" class="stop" onclick="window.ExecPres.stop()" title="จบโหมดนำเสนอ (Esc)">✕ จบ</button>
+    <div class="ep-hud-prog" id="epHudProg"></div>
+</div>
 
 </body>
 </html>

@@ -2271,7 +2271,7 @@
             .award-actions .btn-action { width: 100% !important; justify-content: center !important; padding: 10px 14px !important; font-size: 13px !important; }
         }
 
-        /* ===== Motion & Micro-Interaction Pack (v2.3.5) ===== */
+        /* ===== Motion & Micro-Interaction Pack (v2.3.6) ===== */
         /* 1. Ambient Header Aurora Glow (GPU-only transform/opacity) */
         .header { position: relative; overflow: hidden; }
         .header::before {
@@ -2403,6 +2403,316 @@
             }
         }
 
+
+        /* ===== Executive 2-Act Presentation Mode (v2.3.7) ===== */
+        .exec-pres-card {
+            position: fixed; top: 18px; right: 18px; z-index: 9995;
+            width: 330px; max-width: calc(100vw - 24px);
+            background: rgba(15, 23, 42, 0.93); color: #f8fafc;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-top: 4px solid #ec4899;
+            border-radius: 18px; padding: 14px 16px;
+            box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(10px);
+            display: none; flex-direction: column; gap: 6px;
+            font-family: 'Prompt', sans-serif;
+            animation: epCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .exec-pres-card.active { display: flex; }
+        .exec-pres-card.hidden-by-user { display: none !important; }
+        @keyframes epCardIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .ep-phase-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            font-size: 11px; font-weight: 700; color: #cbd5e1;
+        }
+        .ep-phase-pill {
+            background: rgba(255, 255, 255, 0.14); color: #ffffff;
+            padding: 2px 9px; border-radius: 999px; font-size: 11px;
+        }
+        .ep-title { font-size: 17px; font-weight: 800; color: #ffffff; line-height: 1.3; }
+        .ep-metric { font-size: 24px; font-weight: 800; color: #fde047; line-height: 1.2; }
+        .ep-sub { font-size: 12.5px; color: #e2e8f0; line-height: 1.45; }
+        .ep-tip {
+            margin-top: 4px; padding: 7px 10px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.10); border-left: 3px solid #ec4899;
+            font-size: 12px; color: #f1f5f9; line-height: 1.4;
+        }
+
+        .exec-pres-hud {
+            position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9996;
+            display: none; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px;
+            background: rgba(15, 23, 42, 0.94); color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 9px 14px 11px; border-radius: 999px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(10px);
+            font-family: 'Prompt', sans-serif; font-size: 12.5px; font-weight: 600;
+            max-width: calc(100vw - 20px); overflow: hidden;
+        }
+        .exec-pres-hud.active { display: inline-flex; }
+        .exec-pres-hud .ep-hud-status {
+            color: #fde047; font-weight: 700; padding: 0 6px; white-space: nowrap;
+        }
+        .exec-pres-hud button {
+            border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.12);
+            color: #ffffff; padding: 4px 10px; border-radius: 999px;
+            font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600;
+            cursor: pointer; transition: background 0.15s ease; white-space: nowrap;
+        }
+        .exec-pres-hud button:hover { background: rgba(255, 255, 255, 0.24); }
+        .exec-pres-hud button.on { background: #9333ea; border-color: #ec4899; }
+        .exec-pres-hud button.stop { background: #e11d48; border-color: #fb7185; }
+        .ep-hud-prog {
+            position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #fde047 0%, #ec4899 100%);
+            pointer-events: none;
+        }
+        .ep-hud-prog.running {
+            animation: epHudTick var(--ep-dur, 4s) linear forwards;
+        }
+        @keyframes epHudTick {
+            from { width: 0%; }
+            to   { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .exec-pres-card {
+                top: 8px; right: 8px; left: 8px; width: auto; max-width: none;
+                padding: 11px 13px; border-radius: 14px;
+            }
+            .ep-title { font-size: 15px; }
+            .ep-metric { font-size: 20px; }
+            .ep-sub, .ep-tip { font-size: 11.5px; }
+            .exec-pres-hud {
+                bottom: 8px; border-radius: 16px; padding: 8px 10px 10px; gap: 5px;
+                font-size: 11.5px;
+            }
+            .exec-pres-hud button { padding: 4px 8px; font-size: 11px; }
+        }
+        @media print {
+            .exec-pres-card, .exec-pres-hud { display: none !important; }
+        }
+
+
+/* ===== KLS RISK MATRIX v2.12.0 (Clean Numbered Bubbles + Filter Cards + Interactive Directory) ===== */
+.kls-rm-quad-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 14px;
+}
+.kls-rm-quad-cards.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.kls-rm-qcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    user-select: none;
+}
+.kls-rm-qcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
+    border-color: var(--q-color, #94a3b8);
+}
+.kls-rm-qcard.active {
+    background: var(--q-bg, #f8fafc);
+    border-color: var(--q-color, #2563eb);
+    box-shadow: 0 0 0 3px var(--q-ring, rgba(37, 99, 235, 0.16)), 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+.kls-rm-qcard.dimmed {
+    opacity: 0.48;
+}
+.kls-rm-qcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.kls-rm-qcard-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--q-color, #1e293b);
+    line-height: 1.25;
+}
+.kls-rm-qcard-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--q-color, #64748b);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--q-ring, rgba(100,116,139,0.16));
+}
+.kls-rm-qcard-count {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+}
+.kls-rm-qcard-count span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}
+.kls-rm-qcard-desc {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.3;
+}
+.kls-rm-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #475569;
+}
+.kls-rm-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Prompt', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.kls-rm-reset-btn:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+.kls-rm-canvas-shell {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 10px 10px 6px 6px;
+    box-sizing: border-box;
+}
+.kls-rm-dir {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.kls-rm-group {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+.kls-rm-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--q-color, #334155);
+}
+.kls-rm-group-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.kls-rm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 5px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #1e293b;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+    line-height: 1.2;
+}
+.kls-rm-chip:hover, .kls-rm-chip.hovered {
+    transform: translateY(-1px);
+    border-color: var(--q-color, #2563eb);
+    background: var(--q-bg, #eff6ff);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+.kls-rm-chip.selected {
+    border-color: var(--q-color, #2563eb);
+    background: var(--q-color, #2563eb);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--q-ring, rgba(37,99,235,0.28));
+}
+.kls-rm-chip-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--q-color, #64748b);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.kls-rm-chip.selected .kls-rm-chip-num {
+    background: #ffffff;
+    color: var(--q-color, #0f172a);
+}
+.kls-rm-chip-meta {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+.kls-rm-chip.selected .kls-rm-chip-meta {
+    color: rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 768px) {
+    .kls-rm-quad-cards, .kls-rm-quad-cards.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .kls-rm-qcard {
+        padding: 9px 10px;
+        border-radius: 12px;
+    }
+    .kls-rm-qcard-count { font-size: 16px; }
+    .kls-rm-qcard-label { font-size: 12px; }
+    .kls-rm-canvas-shell { height: 300px; padding: 6px 6px 4px 2px; }
+    .kls-rm-chip { font-size: 11.5px; padding: 4px 8px 4px 4px; }
+    .kls-rm-chip-num { min-width: 19px; height: 19px; font-size: 10.5px; }
+}
+
 </style></head>
 <body>
 
@@ -2412,7 +2722,7 @@
         <div>
             <h1><span class="header-icon" aria-hidden="true">🧒</span>แดชบอร์ดความครอบคลุมวัคซีน EPI ปกติ (22 เข็ม)</h1>
             <p id="subtitle">จังหวัดกาฬสินธุ์ | กำลังโหลดข้อมูล...</p>
-            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.5 · อัพเดท 16 ธ.ค. 2569</div>
+            <div class="header-chip" id="versionBadge">🔖 เวอร์ชัน v2.3.9 · อัพเดท 16 ธ.ค. 2569</div>
         </div>
         <div class="header-actions">
             <button type="button" class="btn-action btn-line" id="btnCopyLine" onclick="copyLineSummary()">
@@ -2737,7 +3047,7 @@
                 <span class="ph-title-icon" aria-hidden="true">🚀</span>
                 <div>
                     <h3>ศูนย์วิเคราะห์เชิงรุกครบมิติ (Proactive Intelligence · EPI)</h3>
-                    <p>จำลองเป้าเก็บตก 80/20 · อัตราเร่งรายเดือน · เทียบ 22 เข็มวัคซีน EPI · ตรวจคุณภาพข้อมูล HDC</p>
+                    <p>หน่วยบริการที่ขาดเยอะ ต้องเร่งติดตาม · อัตราเร่งรายเดือน · เทียบ 22 เข็มวัคซีน EPI · ตรวจคุณภาพข้อมูล HDC</p>
                 </div>
             </div>
             <span class="ph-scope-badge" id="phScopeBadge">📍 ภาพรวมทั้งจังหวัด</span>
@@ -2745,7 +3055,7 @@
         <div class="ph-grid">
             <div class="ph-card ph-pareto">
                 <div class="ph-card-head">
-                    <span class="ph-card-title">🎯 จำลองเก็บตก 80/20 (What-if)</span>
+                    <span class="ph-card-title">🎯 หน่วยบริการที่ขาดเยอะ ต้องเร่งติดตาม</span>
                     <div class="ph-sim-tabs" id="phSimTabs">
                         <button type="button" class="ph-sim-btn" data-topn="5" onclick="setProactiveTopN(5)">Top 5</button>
                         <button type="button" class="ph-sim-btn active" data-topn="10" onclick="setProactiveTopN(10)">Top 10</button>
@@ -2756,7 +3066,7 @@
             </div>
             <div class="ph-card ph-pace">
                 <div class="ph-card-head">
-                    <span class="ph-card-title">⏱️ อัตราเร่งที่ต้องทำเพื่อแตะ 95%</span>
+                    <span class="ph-card-title">⏱️ อัตราเร่งเพื่อสร้างภูมิคุ้มกันหมู่ (Herd immunity)</span>
                     <span class="ph-tag" id="phPaceTag">กำลังคำนวณ</span>
                 </div>
                 <div id="phPaceBody"></div>
@@ -2808,7 +3118,7 @@
         </div>
         <div class="pagination-container" id="paginationControls"></div>
     </div>
-    <div class="version-footer" id="versionFooter">EPI Dashboard เวอร์ชัน v2.3.5 · อัพเดทล่าสุด 16 ธ.ค. 2569</div>
+    <div class="version-footer" id="versionFooter">EPI Dashboard เวอร์ชัน v2.3.9 · อัพเดทล่าสุด 16 ธ.ค. 2569</div>
 </div>
 <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 
@@ -3577,7 +3887,7 @@
     let currentPage = 1;
     const rowsPerPage = 50;
 
-    const APP_VERSION = 'v2.3.5';
+    const APP_VERSION = 'v2.3.9';
     let prevYearForYoY = null;
     let riskMatrixChartInst = null;
     let districtChartInst = null;
@@ -6813,10 +7123,477 @@
         downloadLink.click(); document.body.removeChild(downloadLink);
     }
 
+
+/* ===== KLS RISK MATRIX ENGINE v2.12.0 ===== */
+window.KlsRiskMatrix = (function() {
+    const _state = {};
+
+    function hexToRgba(hex, alpha) {
+        const h = (hex || '#64748b').replace('#', '');
+        const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function render(cfg) {
+        const canvas = document.getElementById(cfg.canvasId);
+        if (!canvas || typeof Chart === 'undefined') return null;
+
+        const key = cfg.canvasId;
+        if (!_state[key]) _state[key] = { activeQuad: null, hoverIdx: -1, chart: null };
+        const st = _state[key];
+
+        // Destroy previous instance
+        if (st.chart) { try { st.chart.destroy(); } catch (e) {} st.chart = null; }
+        if (cfg.prevChart) { try { cfg.prevChart.destroy(); } catch (e) {} }
+
+        const quadrants = cfg.quadrants || [];
+        const qMap = {};
+        quadrants.forEach((q, qi) => { qMap[q.id] = Object.assign({ order: qi }, q); });
+
+        // Sort points by quadrant priority, then higher y, then lower x -> assign crisp 1..N numbers
+        const pts = (cfg.points || []).slice().sort((a, b) => {
+            const qa = qMap[a.quad] ? qMap[a.quad].order : 99;
+            const qb = qMap[b.quad] ? qMap[b.quad].order : 99;
+            if (qa !== qb) return qa - qb;
+            if (b.y !== a.y) return b.y - a.y;
+            return a.x - b.x;
+        }).map((p, idx) => Object.assign({}, p, { num: idx + 1 }));
+
+        // Reset activeQuad if no points exist in it anymore
+        if (st.activeQuad && !pts.some(p => p.quad === st.activeQuad)) {
+            st.activeQuad = null;
+        }
+        st.hoverIdx = -1;
+
+        // Ensure UI containers exist around canvas
+        const host = canvas.parentElement;
+        if (host && !host.classList.contains('kls-rm-canvas-shell')) {
+            host.classList.add('kls-rm-canvas-shell');
+        }
+        const cardParent = host ? host.parentElement : null;
+
+        // Hide legacy static legend rows if present
+        if (cardParent) {
+            cardParent.querySelectorAll('.risk-legend-row, .vpd-quad-legend').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        let cardsEl = document.getElementById(key + '_qcards');
+        if (!cardsEl && cardParent && host) {
+            cardsEl = document.createElement('div');
+            cardsEl.id = key + '_qcards';
+            cardParent.insertBefore(cardsEl, host);
+        }
+        let filterBarEl = document.getElementById(key + '_fbar');
+        if (!filterBarEl && cardParent && host) {
+            filterBarEl = document.createElement('div');
+            filterBarEl.id = key + '_fbar';
+            filterBarEl.className = 'kls-rm-filter-bar';
+            cardParent.insertBefore(filterBarEl, host);
+        }
+        let dirEl = document.getElementById(key + '_dir');
+        if (!dirEl && cardParent && host) {
+            dirEl = document.createElement('div');
+            dirEl.id = key + '_dir';
+            dirEl.className = 'kls-rm-dir';
+            host.insertAdjacentElement('afterend', dirEl);
+        }
+
+        const unitWord = cfg.unitWord || 'อำเภอ';
+        const isNarrow = window.innerWidth < 640;
+
+        // Compute bounds with clean padding so bubbles never clip at edges
+        const xs = pts.map(p => p.x);
+        const ys = pts.map(p => p.y);
+        const xThr = cfg.xThreshold != null ? cfg.xThreshold : 95;
+        const yThr = cfg.yThreshold != null ? cfg.yThreshold : 0.5;
+        const minXRaw = xs.length ? Math.min(...xs, xThr - 5) : 70;
+        const maxXRaw = xs.length ? Math.max(...xs, xThr + 2) : 100;
+        const minX = cfg.minX != null ? cfg.minX : Math.max(0, Math.floor((minXRaw - 4) / 2) * 2);
+        const maxX = cfg.maxX != null ? cfg.maxX : Math.min(115, Math.ceil(Math.max(102, maxXRaw + 3.5)));
+        const maxYRaw = ys.length ? Math.max(...ys, yThr) : 5;
+        const maxY = cfg.maxY != null ? cfg.maxY : Math.max(3, Math.ceil(maxYRaw * 1.18 + (maxYRaw < 10 ? 1 : 0)));
+
+        const bgAndNumbersPlugin = {
+            id: 'klsRmCleanPlugin',
+            beforeDatasetsDraw(chart) {
+                const { ctx, chartArea, scales: { x, y } } = chart;
+                if (!chartArea || !x || !y) return;
+                const { left, right, top, bottom } = chartArea;
+                const xCut = Math.max(left, Math.min(right, x.getPixelForValue(xThr)));
+                const yCut = Math.max(top, Math.min(bottom, y.getPixelForValue(yThr)));
+
+                ctx.save();
+                // 4 subtle pastel quadrant fills
+                const fills = cfg.quadrantFills || {
+                    tl: 'rgba(254, 226, 226, 0.36)',
+                    tr: 'rgba(219, 234, 254, 0.30)',
+                    bl: 'rgba(254, 243, 199, 0.30)',
+                    br: 'rgba(209, 250, 229, 0.32)'
+                };
+                if (xCut > left && yCut > top && fills.tl) {
+                    ctx.fillStyle = fills.tl;
+                    ctx.fillRect(left, top, xCut - left, yCut - top);
+                }
+                if (right > xCut && yCut > top && fills.tr) {
+                    ctx.fillStyle = fills.tr;
+                    ctx.fillRect(xCut, top, right - xCut, yCut - top);
+                }
+                if (xCut > left && bottom > yCut && fills.bl) {
+                    ctx.fillStyle = fills.bl;
+                    ctx.fillRect(left, yCut, xCut - left, bottom - yCut);
+                }
+                if (right > xCut && bottom > yCut && fills.br) {
+                    ctx.fillStyle = fills.br;
+                    ctx.fillRect(xCut, yCut, right - xCut, bottom - yCut);
+                }
+
+                // Subtle corner watermark labels inside quadrants (never collide with dots)
+                const wm = cfg.watermarks || {};
+                ctx.font = "700 10.5px 'Prompt', sans-serif";
+                ctx.textBaseline = 'top';
+                if (wm.tl && (xCut - left) > 64 && (yCut - top) > 28) {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = hexToRgba(wm.tl.color || '#e11d48', 0.62);
+                    ctx.fillText(wm.tl.text, left + 8, top + 7);
+                }
+                if (wm.tr && (right - xCut) > 64 && (yCut - top) > 28) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = hexToRgba(wm.tr.color || '#2563eb', 0.62);
+                    ctx.fillText(wm.tr.text, right - 8, top + 7);
+                }
+                ctx.textBaseline = 'bottom';
+                if (wm.bl && (xCut - left) > 64 && (bottom - yCut) > 26) {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = hexToRgba(wm.bl.color || '#d97706', 0.65);
+                    ctx.fillText(wm.bl.text, left + 8, bottom - 6);
+                }
+                if (wm.br && (right - xCut) > 64 && (bottom - yCut) > 26) {
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = hexToRgba(wm.br.color || '#059669', 0.65);
+                    ctx.fillText(wm.br.text, right - 8, bottom - 6);
+                }
+
+                // Crisp dashed reference lines
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 1.6;
+                if (xCut >= left && xCut <= right) {
+                    ctx.strokeStyle = cfg.xLineColor || '#059669';
+                    ctx.beginPath(); ctx.moveTo(xCut, top); ctx.lineTo(xCut, bottom); ctx.stroke();
+                    // Small threshold pill on top of vertical line
+                    ctx.setLineDash([]);
+                    const tag = cfg.xLineLabel || (xThr + '%');
+                    ctx.font = "700 10px 'Prompt', sans-serif";
+                    const tw = ctx.measureText(tag).width + 10;
+                    const tx = Math.max(left + tw / 2, Math.min(right - tw / 2, xCut));
+                    ctx.fillStyle = cfg.xLineColor || '#059669';
+                    ctx.beginPath();
+                    ctx.roundRect ? ctx.roundRect(tx - tw / 2, top - 16, tw, 15, 7) : ctx.rect(tx - tw / 2, top - 16, tw, 15);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(tag, tx, top - 8.5);
+                }
+                if (cfg.showYLine !== false && yCut >= top && yCut <= bottom) {
+                    ctx.setLineDash([5, 4]);
+                    ctx.strokeStyle = cfg.yLineColor || '#e11d48';
+                    ctx.beginPath(); ctx.moveTo(left, yCut); ctx.lineTo(right, yCut); ctx.stroke();
+                }
+                ctx.restore();
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                const meta = chart.getDatasetMeta(0);
+                if (!meta || !meta.data) return;
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Draw numbers inside every bubble; hovered or selected dot drawn last on top with halo
+                const drawBadge = (idx, isEmph) => {
+                    const el = meta.data[idx];
+                    const pt = pts[idx];
+                    if (!el || !pt || !isFinite(el.x) || !isFinite(el.y)) return;
+                    const dimmed = st.activeQuad && pt.quad !== st.activeQuad;
+                    const r = isEmph ? (isNarrow ? 12.5 : 13.5) : (isNarrow ? 9.5 : 10.5);
+
+                    ctx.save();
+                    ctx.globalAlpha = dimmed ? 0.16 : 1;
+                    if (isEmph) {
+                        // Outer pulsing/glow ring
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y, r + 5, 0, Math.PI * 2);
+                        ctx.fillStyle = hexToRgba(pt.color, 0.22);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.color;
+                        ctx.fill();
+                        ctx.lineWidth = 2.5;
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.stroke();
+                    }
+                    // Subtle glossy highlight arc on top half of bubble
+                    if (!dimmed) {
+                        ctx.beginPath();
+                        ctx.arc(el.x, el.y - r * 0.25, r * 0.62, Math.PI * 1.15, Math.PI * 1.85);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+                        ctx.lineWidth = 1.6;
+                        ctx.stroke();
+                    }
+                    // Crisp white number centered inside dot
+                    const fs = isEmph ? (pt.num >= 10 ? 10.5 : 11.5) : (pt.num >= 10 ? (isNarrow ? 8.5 : 9.2) : (isNarrow ? 9.5 : 10.2));
+                    ctx.font = `800 ${fs}px 'Prompt', sans-serif`;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(String(pt.num), el.x, el.y + 0.5);
+
+                    // On hover/active chip, draw a crisp floating callout pill right above that single dot
+                    if (isEmph && !dimmed) {
+                        const labelText = `${pt.num}. ${pt.label}`;
+                        ctx.font = "700 11px 'Prompt', sans-serif";
+                        const tw = ctx.measureText(labelText).width + 14;
+                        const th = 22;
+                        const ca = chart.chartArea;
+                        let bx = Math.max(ca.left + 4, Math.min(ca.right - tw - 4, el.x - tw / 2));
+                        let by = el.y - r - th - 6;
+                        if (by < ca.top + 2) by = el.y + r + 6;
+                        ctx.fillStyle = '#0f172a';
+                        ctx.beginPath();
+                        ctx.roundRect ? ctx.roundRect(bx, by, tw, th, 8) : ctx.rect(bx, by, tw, th);
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(labelText, bx + tw / 2, by + th / 2 + 0.5);
+                    }
+                    ctx.restore();
+                };
+
+                pts.forEach((pt, idx) => {
+                    const isEmph = (idx === st.hoverIdx) || !!pt.selected;
+                    if (!isEmph) drawBadge(idx, false);
+                });
+                pts.forEach((pt, idx) => {
+                    const isEmph = (idx === st.hoverIdx) || !!pt.selected;
+                    if (isEmph) drawBadge(idx, true);
+                });
+                ctx.restore();
+            }
+        };
+
+        function getDotStyle() {
+            return {
+                bg: pts.map(p => (st.activeQuad && p.quad !== st.activeQuad) ? hexToRgba(p.color, 0.14) : p.color),
+                border: pts.map((p, idx) => {
+                    if (idx === st.hoverIdx || p.selected) return '#0f172a';
+                    return (st.activeQuad && p.quad !== st.activeQuad) ? 'rgba(255,255,255,0.2)' : '#ffffff';
+                }),
+                bw: pts.map((p, idx) => (idx === st.hoverIdx || p.selected) ? 2.5 : 2),
+                rad: pts.map((p, idx) => {
+                    if (idx === st.hoverIdx || p.selected) return isNarrow ? 12.5 : 13.5;
+                    return isNarrow ? 9.5 : 10.5;
+                })
+            };
+        }
+
+        const initStyle = getDotStyle();
+        st.chart = new Chart(canvas.getContext('2d'), {
+            type: 'scatter',
+            plugins: [bgAndNumbersPlugin],
+            data: {
+                datasets: [{
+                    label: unitWord,
+                    data: pts,
+                    backgroundColor: initStyle.bg,
+                    borderColor: initStyle.border,
+                    borderWidth: initStyle.bw,
+                    pointRadius: initStyle.rad,
+                    pointHoverRadius: isNarrow ? 13 : 14
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 20, right: 16, left: 4, bottom: 4 } },
+                onClick: (_evt, elements) => {
+                    if (elements && elements.length > 0) {
+                        const pt = pts[elements[0].index];
+                        if (pt && typeof cfg.onSelect === 'function') cfg.onSelect(pt);
+                    }
+                },
+                onHover: (evt, elements) => {
+                    if (evt && evt.native && evt.native.target) {
+                        evt.native.target.style.cursor = (elements && elements.length) ? 'pointer' : 'default';
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.94)',
+                        titleFont: { family: "'Prompt', sans-serif", size: 12.5, weight: '700' },
+                        bodyFont: { family: "'Prompt', sans-serif", size: 11.5 },
+                        padding: 11,
+                        cornerRadius: 11,
+                        displayColors: true,
+                        callbacks: {
+                            title: items => {
+                                const pt = items[0] && pts[items[0].dataIndex];
+                                if (!pt) return '';
+                                const q = qMap[pt.quad];
+                                return `#${pt.num} ${pt.fullLabel || pt.label}` + (q ? ` · ${q.title}` : '');
+                            },
+                            label: ctx => {
+                                const pt = pts[ctx.dataIndex];
+                                if (!pt) return '';
+                                return typeof cfg.tooltipLines === 'function'
+                                    ? cfg.tooltipLines(pt)
+                                    : [`ความครอบคลุม: ${pt.x.toFixed(2)}%`, `ค่าแกน Y: ${pt.y}`];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        min: minX,
+                        max: maxX,
+                        grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                        title: {
+                            display: true,
+                            text: cfg.xTitle || 'ความครอบคลุมวัคซีน (%)',
+                            font: { family: "'Prompt', sans-serif", size: 11.5, weight: '600' },
+                            color: '#334155'
+                        },
+                        ticks: {
+                            callback: v => v + '%',
+                            font: { family: "'Prompt', sans-serif", size: 10.5 },
+                            color: '#64748b'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        suggestedMax: maxY,
+                        grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                        title: {
+                            display: true,
+                            text: cfg.yTitle || 'จำนวนผู้ป่วย (ราย)',
+                            font: { family: "'Prompt', sans-serif", size: 11.5, weight: '600' },
+                            color: '#334155'
+                        },
+                        ticks: Object.assign(
+                            { font: { family: "'Prompt', sans-serif", size: 10.5 }, color: '#64748b' },
+                            cfg.yStepSize ? { stepSize: cfg.yStepSize } : {}
+                        )
+                    }
+                }
+            }
+        });
+
+        function applyVisualState() {
+            if (!st.chart) return;
+            const ds = st.chart.data.datasets[0];
+            const s = getDotStyle();
+            ds.backgroundColor = s.bg;
+            ds.borderColor = s.border;
+            ds.borderWidth = s.bw;
+            ds.pointRadius = s.rad;
+            st.chart.update('none');
+        }
+
+        function renderCardsAndDirectory() {
+            if (cardsEl) {
+                cardsEl.className = 'kls-rm-quad-cards' + (quadrants.length === 3 ? ' cols-3' : '');
+                cardsEl.innerHTML = quadrants.map(q => {
+                    const cnt = pts.filter(p => p.quad === q.id).length;
+                    const isAct = st.activeQuad === q.id;
+                    const isDim = st.activeQuad && !isAct;
+                    return `<button type="button" class="kls-rm-qcard${isAct ? ' active' : ''}${isDim ? ' dimmed' : ''}" data-qid="${esc(q.id)}" style="--q-color:${q.color};--q-bg:${hexToRgba(q.color, 0.08)};--q-ring:${hexToRgba(q.color, 0.22)};">
+                        <div class="kls-rm-qcard-top">
+                            <span class="kls-rm-qcard-label"><span class="kls-rm-qcard-dot"></span>${esc(q.title)}</span>
+                            <span class="kls-rm-qcard-count">${cnt}<span>${esc(unitWord)}</span></span>
+                        </div>
+                        <div class="kls-rm-qcard-desc">${esc(q.desc)}</div>
+                    </button>`;
+                }).join('');
+
+                cardsEl.querySelectorAll('.kls-rm-qcard').forEach(btn => {
+                    btn.onclick = () => {
+                        const qid = btn.getAttribute('data-qid');
+                        st.activeQuad = (st.activeQuad === qid) ? null : qid;
+                        st.hoverIdx = -1;
+                        applyVisualState();
+                        renderCardsAndDirectory();
+                    };
+                });
+            }
+
+            if (filterBarEl) {
+                if (st.activeQuad && qMap[st.activeQuad]) {
+                    const aq = qMap[st.activeQuad];
+                    filterBarEl.innerHTML = `<span>กำลังกรองกลุ่ม <strong style="color:${aq.color}">${esc(aq.title)}</strong> (${pts.filter(p => p.quad === st.activeQuad).length} ${esc(unitWord)}) · ชี้หรือแตะป้ายหมายเลขด้านล่างเพื่อดูตำแหน่งบนกราฟ</span>
+                    <button type="button" class="kls-rm-reset-btn" id="${key}_resetBtn">↺ แสดงทุกกลุ่ม (${pts.length})</button>`;
+                    const rbtn = document.getElementById(key + '_resetBtn');
+                    if (rbtn) rbtn.onclick = () => { st.activeQuad = null; st.hoverIdx = -1; applyVisualState(); renderCardsAndDirectory(); };
+                } else {
+                    filterBarEl.innerHTML = `<span>💡 ตัวเลข <strong>1–${pts.length}</strong> บนจุดเรียงตามลำดับความเสี่ยง · กดการ์ดด้านบนเพื่อกรองกลุ่ม หรือชี้/คลิกป้ายด้านล่าง</span>`;
+                }
+            }
+
+            if (dirEl) {
+                const visibleQuads = quadrants.filter(q => (!st.activeQuad || st.activeQuad === q.id) && pts.some(p => p.quad === q.id));
+                dirEl.innerHTML = visibleQuads.map(q => {
+                    const qPts = pts.filter(p => p.quad === q.id);
+                    const chipsHtml = qPts.map(p => {
+                        const idx = p.num - 1;
+                        return `<button type="button" class="kls-rm-chip${p.selected ? ' selected' : ''}" data-idx="${idx}" style="--q-color:${q.color};--q-bg:${hexToRgba(q.color, 0.08)};--q-ring:${hexToRgba(q.color, 0.25)};">
+                            <span class="kls-rm-chip-num">${p.num}</span>
+                            <span>${esc(p.label)}</span>
+                            <span class="kls-rm-chip-meta">${esc(p.chipMeta || (p.x.toFixed(1) + '%'))}</span>
+                        </button>`;
+                    }).join('');
+                    return `<div class="kls-rm-group" style="--q-color:${q.color};">
+                        <div class="kls-rm-group-head">
+                            <span>● ${esc(q.title)} (${qPts.length} ${esc(unitWord)})</span>
+                            <span style="font-weight:500;color:#64748b;font-size:11px;">${esc(q.desc)}</span>
+                        </div>
+                        <div class="kls-rm-group-chips">${chipsHtml}</div>
+                    </div>`;
+                }).join('');
+
+                dirEl.querySelectorAll('.kls-rm-chip').forEach(ch => {
+                    const idx = Number(ch.getAttribute('data-idx'));
+                    ch.onmouseenter = () => {
+                        st.hoverIdx = idx;
+                        applyVisualState();
+                    };
+                    ch.onmouseleave = () => {
+                        if (st.hoverIdx === idx) { st.hoverIdx = -1; applyVisualState(); }
+                    };
+                    ch.onclick = () => {
+                        const pt = pts[idx];
+                        if (pt && typeof cfg.onSelect === 'function') cfg.onSelect(pt);
+                    };
+                });
+            }
+        }
+
+        renderCardsAndDirectory();
+        return st.chart;
+    }
+
+    return { render };
+})();
+
+
     function renderRiskMatrixChart() {
         const canvas = document.getElementById('riskMatrixChart');
         const subEl = document.getElementById('riskMatrixSub');
-        if (!canvas || typeof EPI_VPD_REF === 'undefined') return;
+        if (!canvas || typeof EPI_VPD_REF === 'undefined' || !window.KlsRiskMatrix) return;
         const vpdYr = (EPI_VPD_REF.years && EPI_VPD_REF.years[selectedYear])
             ? selectedYear
             : (EPI_VPD_REF.latestYear || Object.keys(EPI_VPD_REF.years || {})[0]);
@@ -6835,223 +7612,51 @@
             const s = scopePct(distAgg[d]);
             if (!s.has) return;
             const cases = vpdDists[d] || 0;
-            let color = '#059669';
-            if (s.pct < 95 && cases > 0) { color = '#e11d48'; highRiskCount++; }
-            else if (s.pct < 95 && cases === 0) { color = '#d97706'; }
-            else if (s.pct >= 95 && cases > 0) { color = '#2563eb'; }
-            points.push({ x: Number(s.pct.toFixed(2)), y: cases, district: d, color });
+            let color = '#059669', quad = 'safe';
+            if (s.pct < 95 && cases > 0) { color = '#e11d48'; quad = 'high'; highRiskCount++; }
+            else if (s.pct < 95 && cases === 0) { color = '#d97706'; quad = 'watch'; }
+            else if (s.pct >= 95 && cases > 0) { color = '#2563eb'; quad = 'track'; }
+            points.push({
+                x: Number(s.pct.toFixed(2)), y: cases, district: d, color, quad,
+                label: d, fullLabel: 'อ.' + d,
+                chipMeta: `${s.pct.toFixed(1)}% · ${cases.toLocaleString()} ราย`,
+                selected: d === selectedDistrict
+            });
         });
         if (subEl) {
-            subEl.textContent = `ข้อมูลโรค EPI-VPD ปี ${vpdYr || '-'} · พบอำเภอเสี่ยงสูง (<95% + มีผู้ป่วย) ${highRiskCount} อำเภอ · คลิกจุดบนกราฟเพื่อกรองอำเภอ`;
+            subEl.textContent = `ข้อมูลโรค EPI-VPD ปี ${vpdYr || '-'} · พบอำเภอเสี่ยงสูง (<95% + มีผู้ป่วย) ${highRiskCount} อำเภอ · คลิกจุดหรือป้ายด้านล่างเพื่อกรองอำเภอ`;
         }
-        if (riskMatrixChartInst) { riskMatrixChartInst.destroy(); riskMatrixChartInst = null; }
-        const maxY = Math.max(5, ...points.map(p => p.y)) + 2;
-        const minX = Math.max(0, Math.min(80, ...points.map(p => p.x)) - 3);
-        const quadrantPlugin = {
-            id: 'epiRiskQuadrant',
-            beforeDatasetsDraw(chart) {
-                const { ctx, chartArea, scales: { x, y } } = chart;
-                if (!chartArea) return;
-                const x95 = x.getPixelForValue(95);
-                const y05 = y.getPixelForValue(0.5);
-                ctx.save();
-                if (x95 > chartArea.left && y05 > chartArea.top) {
-                    ctx.fillStyle = 'rgba(225, 29, 72, 0.06)';
-                    ctx.fillRect(chartArea.left, chartArea.top, Math.min(x95, chartArea.right) - chartArea.left, Math.min(y05, chartArea.bottom) - chartArea.top);
-                }
-                ctx.setLineDash([5, 4]);
-                ctx.lineWidth = 1.5;
-                if (x95 >= chartArea.left && x95 <= chartArea.right) {
-                    ctx.strokeStyle = '#059669';
-                    ctx.beginPath(); ctx.moveTo(x95, chartArea.top); ctx.lineTo(x95, chartArea.bottom); ctx.stroke();
-                }
-                if (y05 >= chartArea.top && y05 <= chartArea.bottom) {
-                    ctx.strokeStyle = '#e11d48';
-                    ctx.beginPath(); ctx.moveTo(chartArea.left, y05); ctx.lineTo(chartArea.right, y05); ctx.stroke();
-                }
-                ctx.restore();
-            }
-        };
-        const smartLabelsPlugin = {
-            id: 'epiRiskSmartLabels',
-            afterDatasetsDraw(chart) {
-                const { ctx, chartArea } = chart;
-                const meta = chart.getDatasetMeta(0);
-                if (!chartArea || !meta || !meta.data || !meta.data.length) return;
-                ctx.save();
-                ctx.font = "700 10.5px 'Sarabun', sans-serif";
-                ctx.textBaseline = 'middle';
-                ctx.textAlign = 'center';
-
-                // Collect all dot hitboxes so labels never cover any dot
-                const dotBoxes = meta.data.map(el => ({
-                    x1: el.x - 10, y1: el.y - 10, x2: el.x + 10, y2: el.y + 10
-                }));
-                const placed = [];
-
-                const overlaps = (a, b, pad = 2) => !(
-                    a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2
-                );
-                const insideArea = (box) => (
-                    box.x1 >= chartArea.left + 2 &&
-                    box.x2 <= chartArea.right - 2 &&
-                    box.y1 >= chartArea.top + 2 &&
-                    box.y2 <= chartArea.bottom - 2
-                );
-
-                // Sort points so high-priority / higher-Y points claim top slots cleanly
-                const indices = points.map((_, i) => i)
-                    .filter(i => {
-                        const pt = points[i];
-                        return pt && (pt.y > 0 || pt.x < 95 || pt.district === selectedDistrict);
-                    })
-                    .sort((a, b) => {
-                        if (points[a].district === selectedDistrict) return -1;
-                        if (points[b].district === selectedDistrict) return 1;
-                        return (points[b].y - points[a].y) || (points[a].x - points[b].x);
-                    });
-
-                const th = 17;
-                indices.forEach((i, orderIdx) => {
-                    const pt = points[i];
-                    const el = meta.data[i];
-                    if (!el) return;
-                    const px = el.x, py = el.y;
-                    const text = pt.district;
-                    const tw = Math.ceil(ctx.measureText(text).width) + 10;
-                    const nearRight = (chartArea.right - px) < (tw + 18);
-
-                    // Build candidate center offsets (dx, dy)
-                    const candidates = [];
-                    if (!nearRight) {
-                        candidates.push([0, -18], [tw / 2 + 12, 0], [-(tw / 2 + 12), 0], [tw / 2 + 12, -16], [-(tw / 2 + 12), -16], [0, 18], [tw / 2 + 12, 16], [-(tw / 2 + 12), 16]);
-                    } else {
-                        candidates.push([-(tw / 2 + 12), 0], [-(tw / 2 + 12), -16], [-(tw / 2 + 12), 16], [0, -18], [0, 18], [-(tw / 2 + 26), -26], [-(tw / 2 + 26), 26]);
-                    }
-                    // Stepped ring fallback for dense clusters (e.g. multiple districts at 100%)
-                    const ySteps = [0, -19, 19, -38, 38, -57, 57, -76, 76];
-                    const xSteps = nearRight
-                        ? [-(tw / 2 + 16), -(tw / 2 + 54), -(tw / 2 + 94), -(tw / 2 + 134)]
-                        : [tw / 2 + 16, -(tw / 2 + 16), tw / 2 + 56, -(tw / 2 + 56), tw / 2 + 96, -(tw / 2 + 96)];
-                    for (const xs of xSteps) {
-                        for (const ys of ySteps) {
-                            candidates.push([xs, ys]);
-                        }
-                    }
-
-                    let bestBox = null;
-                    let bestScore = Infinity;
-
-                    for (const [dx, dy] of candidates) {
-                        const cx = px + dx;
-                        const cy = py + dy;
-                        const box = { x1: cx - tw / 2, y1: cy - th / 2, x2: cx + tw / 2, y2: cy + th / 2, cx, cy };
-                        if (!insideArea(box)) continue;
-                        const hitLabel = placed.some(b => overlaps(box, b, 3));
-                        if (hitLabel) continue;
-                        const hitDot = dotBoxes.some(db => overlaps(box, db, 2));
-                        if (!hitDot) {
-                            bestBox = box;
-                            break;
-                        }
-                        const dist = Math.hypot(dx, dy) + 200;
-                        if (dist < bestScore) { bestScore = dist; bestBox = box; }
-                    }
-
-                    if (!bestBox) {
-                        // Last-resort clamped fallback
-                        const cx = Math.max(chartArea.left + tw / 2 + 2, Math.min(chartArea.right - tw / 2 - 2, px - tw / 2 - 14));
-                        const cy = Math.max(chartArea.top + th / 2 + 2, Math.min(chartArea.bottom - th / 2 - 2, py - 18 - (orderIdx % 4) * 18));
-                        bestBox = { x1: cx - tw / 2, y1: cy - th / 2, x2: cx + tw / 2, y2: cy + th / 2, cx, cy };
-                    }
-                    placed.push(bestBox);
-
-                    // Draw subtle leader line if shifted away from dot
-                    const distFromDot = Math.hypot(bestBox.cx - px, bestBox.cy - py);
-                    if (distFromDot > 20) {
-                        ctx.save();
-                        ctx.strokeStyle = pt.color + '88';
-                        ctx.lineWidth = 1.1;
-                        ctx.beginPath();
-                        ctx.moveTo(px, py);
-                        const edgeX = bestBox.cx < px ? bestBox.x2 : (bestBox.cx > px ? bestBox.x1 : bestBox.cx);
-                        ctx.lineTo(edgeX, bestBox.cy);
-                        ctx.stroke();
-                        ctx.restore();
-                    }
-
-                    // Draw crisp white pill background + colored border + text
-                    const r = 6;
-                    const { x1, y1, x2, y2, cx, cy } = bestBox;
-                    ctx.beginPath();
-                    ctx.moveTo(x1 + r, y1);
-                    ctx.lineTo(x2 - r, y1);
-                    ctx.quadraticCurveTo(x2, y1, x2, y1 + r);
-                    ctx.lineTo(x2, y2 - r);
-                    ctx.quadraticCurveTo(x2, y2, x2 - r, y2);
-                    ctx.lineTo(x1 + r, y2);
-                    ctx.quadraticCurveTo(x1, y2, x1, y2 - r);
-                    ctx.lineTo(x1, y1 + r);
-                    ctx.quadraticCurveTo(x1, y1, x1 + r, y1);
-                    ctx.closePath();
-                    ctx.fillStyle = pt.district === selectedDistrict ? pt.color : 'rgba(255, 255, 255, 0.94)';
-                    ctx.fill();
-                    ctx.strokeStyle = pt.district === selectedDistrict ? pt.color : (pt.color + '66');
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
-                    ctx.fillStyle = pt.district === selectedDistrict ? '#ffffff' : pt.color;
-                    ctx.fillText(text, cx, cy + 0.5);
-                });
-                ctx.restore();
-            }
-        };
-
-        riskMatrixChartInst = new Chart(canvas.getContext('2d'), {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: 'อำเภอ',
-                    data: points,
-                    backgroundColor: points.map(p => p.color),
-                    borderColor: '#ffffff',
-                    borderWidth: 1.5,
-                    pointRadius: points.map(p => p.district === selectedDistrict ? 9 : 6.5),
-                    pointHoverRadius: 9
-                }]
+        const indLabel = rscoreMode ? 'R-Score' : ind().label;
+        riskMatrixChartInst = window.KlsRiskMatrix.render({
+            canvasId: 'riskMatrixChart',
+            prevChart: riskMatrixChartInst,
+            points,
+            unitWord: 'อำเภอ',
+            xThreshold: 95,
+            yThreshold: 0.5,
+            xLineColor: '#059669',
+            xLineLabel: 'เป้า 95%',
+            yLineColor: '#e11d48',
+            xTitle: `ความครอบคลุม ${indLabel} (%)`,
+            yTitle: 'ผู้ป่วยโรค EPI-VPD (ราย)',
+            quadrants: [
+                { id: 'high',  title: 'เสี่ยงสูง',   desc: '<95% + พบผู้ป่วย',  color: '#e11d48' },
+                { id: 'watch', title: 'เฝ้าระวัง',   desc: '<95% · 0 ราย',     color: '#d97706' },
+                { id: 'track', title: 'ติดตามโรค',  desc: '≥95% + พบผู้ป่วย', color: '#2563eb' },
+                { id: 'safe',  title: 'ปลอดภัย',    desc: '≥95% · 0 ราย',     color: '#059669' }
+            ],
+            watermarks: {
+                tl: { text: 'เสี่ยงสูง (<95% + ป่วย)', color: '#e11d48' },
+                tr: { text: 'ติดตามโรค (≥95% + ป่วย)', color: '#2563eb' },
+                bl: { text: 'เฝ้าระวัง (<95%)', color: '#d97706' },
+                br: { text: 'ปลอดภัย (≥95%)', color: '#059669' }
             },
-            plugins: [quadrantPlugin, smartLabelsPlugin],
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                layout: { padding: { top: 14, right: 18, left: 6, bottom: 4 } },
-                onClick: (_evt, elements) => {
-                    if (elements && elements.length > 0) {
-                        const pt = points[elements[0].index];
-                        if (pt && pt.district) selectDistrict(pt.district);
-                    }
-                },
-                plugins: {
-                    legend: { display: false },
-                    datalabels: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: ctx => {
-                                const pt = points[ctx.dataIndex];
-                                if (!pt) return '';
-                                return [
-                                    `อ.${pt.district}: ${rscoreMode ? 'R-Score' : ind().label} ${pt.x.toFixed(2)}%`,
-                                    `ผู้ป่วยโรค EPI-VPD: ${pt.y.toLocaleString()} ราย`
-                                ];
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { min: minX, max: 103, title: { display: true, text: `ความครอบคลุม ${rscoreMode ? 'R-Score' : ind().label} (%)` }, ticks: { callback: v => v + '%' } },
-                    y: { beginAtZero: true, suggestedMax: maxY, title: { display: true, text: 'ผู้ป่วยโรค EPI-VPD (ราย)' } }
-                }
-            }
+            onSelect: pt => { if (pt.district) selectDistrict(pt.district); },
+            tooltipLines: pt => [
+                `${indLabel}: ${pt.x.toFixed(2)}%`,
+                `ผู้ป่วยโรค EPI-VPD: ${pt.y.toLocaleString()} ราย`,
+                '👆 คลิกเพื่อเจาะลึกอำเภอนี้'
+            ]
         });
     }
 
@@ -7226,7 +7831,7 @@
                     paretoEl.innerHTML = `<div class="ph-big-sub" style="color:#047857;">🎉 ทุกหน่วยบริการมี R-Score ≥ 95% ครบแล้ว!</div>`;
                 } else {
                     const chips = topN.map((u, idx) => {
-                        const sn = u.unit.replace(/^รพ\.สต\.|^โรงพยาบาลส่งเสริมสุขภาพตำบล|^โรงพยาบาล/, '').replace(/^บ้าน/, 'บ.');
+                        const sn = u.unit.replace(/^โรงพยาบาลส่งเสริมสุขภาพตำบล\s*/, 'รพ.สต.').replace(/^รพ\.สต\.\s*บ้าน/, 'รพ.สต.').replace(/^บ้าน/, 'รพ.สต.');
                         const esc = String(u.unit).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<span class="ph-chip" onclick="openUnitModalByName('${esc}')" title="อันดับ ${idx + 1} · อ.${u.district} · R-Score ${u.percent.toFixed(1)}%"><span style="color:#6366f1;font-weight:800;margin-right:2px;">${idx + 1}.</span>${sn} <span class="ph-chip-val">${u.percent.toFixed(1)}%</span></span>`;
                     }).join('');
@@ -7254,7 +7859,7 @@
                     paretoEl.innerHTML = `<div class="ph-big-sub" style="color:#047857;">🎉 ทุกหน่วยบริการในขอบเขตนี้ผ่านเกณฑ์ 95% ครบแล้ว!</div>`;
                 } else {
                     const chips = topN.map((u, idx) => {
-                        const sn = u.unit.replace(/^รพ\.สต\.|^โรงพยาบาลส่งเสริมสุขภาพตำบล|^โรงพยาบาล/, '').replace(/^บ้าน/, 'บ.');
+                        const sn = u.unit.replace(/^โรงพยาบาลส่งเสริมสุขภาพตำบล\s*/, 'รพ.สต.').replace(/^รพ\.สต\.\s*บ้าน/, 'รพ.สต.').replace(/^บ้าน/, 'รพ.สต.');
                         const esc = String(u.unit).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<span class="ph-chip" onclick="openUnitModalByName('${esc}')" title="อันดับ ${idx + 1} · อ.${u.district} · คลิกดูรายไตรมาส ${u.unit}"><span style="color:#6366f1;font-weight:800;margin-right:2px;">${idx + 1}.</span>${sn} <span class="ph-chip-val">-${u._g95}</span></span>`;
                     }).join('');
@@ -7840,7 +8445,7 @@
     refreshAll();
 
 
-// ===== Motion & Micro-Interaction Pack (v2.3.5) =====
+// ===== Motion & Micro-Interaction Pack (v2.3.6) =====
 (function initDashboardMotionPack() {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -7876,8 +8481,8 @@
         }, { passive: true });
     }
 
-    // 3. Smooth KPI Count-Up via MutationObserver (numeric KPI values only)
-    if (!reduceMotion) {
+    // 3. Smooth KPI Count-Up via MutationObserver (numeric KPI values only; skip if native animateCountValue exists)
+    if (!reduceMotion && typeof animateCountValue !== 'function') {
         const kpiRegex = /^([+-]?)([0-9][0-9,]*(?:\.[0-9]+)?)(%?\s*(?:ราย|คน|แห่ง)?)$/;
         document.querySelectorAll('.kpi-value').forEach(el => {
             let lastNum = 0;
@@ -7898,11 +8503,12 @@
                 const from = lastNum;
                 if (Math.abs(target - from) < 0.001) { lastNum = target; return; }
                 if (rafId) cancelAnimationFrame(rafId);
-                const t0 = performance.now();
+                let t0 = null;
                 const dur = 480;
                 animating = true;
                 function step(now) {
-                    const p = Math.min(1, (now - t0) / dur);
+                    if (t0 === null) t0 = now;
+                    const p = Math.max(0, Math.min(1, (now - t0) / dur));
                     const ease = 1 - Math.pow(1 - p, 3);
                     const cur = from + (target - from) * ease;
                     const formatted = decimals > 0
@@ -7995,7 +8601,460 @@
     }
 })();
 
+
+
+// ===== Executive 2-Act Presentation Mode (v2.3.7) =====
+(function initExecPresentationMode() {
+    const MODE = 'epi';
+    const MAP_SEL = '#mapSection, #epiMap';
+    const HUB_SEL = '#proactiveHub';
+    const SPEEDS = [
+        { ms: 6000, label: '⏩ 6วิ (ช้า)' },
+        { ms: 4000, label: '⏩ 4วิ' },
+        { ms: 2500, label: '⏩ 2.5วิ (เร็ว)' }
+    ];
+    const SORTS = MODE === 'vpd'
+        ? [
+            { key: 'high', label: '🔀 มาก→น้อย' },
+            { key: 'th',   label: '🔀 ก–ฮ' }
+          ]
+        : [
+            { key: 'desc', label: '🔀 เด่น→เร่ง' },
+            { key: 'asc',  label: '🔀 เร่ง→เด่น' },
+            { key: 'th',   label: '🔀 ก–ฮ' }
+          ];
+
+    const state = {
+        active: false,
+        paused: false,
+        idx: 0,
+        steps: [],
+        speedIdx: 1,
+        sortIdx: 0,
+        showCard: true,
+        loop: false,
+        skipZero: false,
+        timer: null
+    };
+
+    function selectProv() {
+        if (MODE === 'flu' && typeof selectDistrictCard === 'function') {
+            selectDistrictCard('ภาพรวมทั้งจังหวัด', false);
+        } else if (MODE === 'vpd') {
+            if (typeof selectedDistrict !== 'undefined') selectedDistrict = 'ทั้งหมด';
+            if (typeof renderAll === 'function') renderAll();
+        } else if (typeof selectDistrict === 'function') {
+            selectDistrict('ทั้งหมด');
+        }
+    }
+
+    function selectDist(dName) {
+        if (MODE === 'flu' && typeof selectDistrictCard === 'function') {
+            selectDistrictCard(dName, false);
+        } else if (MODE === 'vpd') {
+            if (typeof selectedDistrict !== 'undefined') selectedDistrict = dName;
+            if (typeof renderAll === 'function') renderAll();
+        } else if (typeof selectDistrict === 'function') {
+            if (typeof selectedDistrict !== 'undefined' && selectedDistrict === dName) {
+                // already selected
+            } else {
+                selectDistrict(dName);
+            }
+        }
+    }
+
+    function collectSnapshot() {
+        if (MODE === 'vpd') {
+            const dis = (typeof diseaseObj === 'function' ? diseaseObj() : null) || { cases: 0, deaths: 0, rate: 0 };
+            const meta = (typeof DISEASE_META !== 'undefined' && typeof selectedDisease !== 'undefined' && DISEASE_META[selectedDisease])
+                ? DISEASE_META[selectedDisease] : { short: 'โรค VPD', label: 'โรคติดต่อที่ป้องกันได้ด้วยวัคซีน' };
+            const rawDists = (typeof getDistrictSummary === 'function' ? getDistrictSummary(dis) : []).filter(d => d.district !== 'ไม่ระบุ');
+            const clusters = typeof getVpdClusters === 'function' ? getVpdClusters(dis) : [];
+            const dists = rawDists.map(d => {
+                const pop = (typeof KALASIN_POP !== 'undefined' && KALASIN_POP[d.district]) ? KALASIN_POP[d.district] : 0;
+                const rate = pop ? (d.cases / pop * 100000) : 0;
+                const cCnt = clusters.filter(c => c.district === d.district).length;
+                const topT = [...(d.tambons || [])].filter(t => t.cases > 0).sort((a, b) => b.cases - a.cases)[0];
+                return {
+                    name: d.district,
+                    cases: d.cases || 0,
+                    deaths: d.deaths || 0,
+                    rate,
+                    clusters: cCnt,
+                    topTip: topT ? `ตำบลพบสูงสุด: ต.${topT.name} (${topT.cases.toLocaleString()} ราย)` : '🏅 ไม่พบผู้ป่วยในทุกตำบล (0 ราย)'
+                };
+            });
+            const zeroCnt = dists.filter(d => d.cases === 0).length;
+            const alertTxt = document.getElementById('medianAlertPill')?.textContent || '';
+            return {
+                isVpd: true,
+                title: `จังหวัดกาฬสินธุ์ · ${meta.short}`,
+                metric: `${(dis.cases || 0).toLocaleString()} ราย`,
+                sub: `อัตราป่วย ${dis.rate != null ? Number(dis.rate).toFixed(2) : '—'}/แสน · เสียชีวิต ${(dis.deaths || 0).toLocaleString()} ราย · ปลอดโรค ${zeroCnt}/18 อำเภอ`,
+                tip: clusters.length > 0
+                    ? `🎯 พบคลัสเตอร์ต้องสอบสวน ${clusters.length} หมู่บ้าน (≥2 ราย) ${alertTxt ? '· ' + alertTxt : ''}`
+                    : (alertTxt || 'ยังไม่พบคลัสเตอร์กลุ่มก้อน ≥2 ราย/หมู่บ้าน'),
+                dists
+            };
+        }
+
+        // Vaccine dashboards (MMR2, PCV, EPI, Flu)
+        let rows = [];
+        if (MODE === 'flu' && typeof ND !== 'undefined' && Array.isArray(ND)) {
+            rows = ND.map(n => {
+                const tgt = Math.round(n.tt || 0);
+                const cnt = Math.round(n.tv || 0);
+                const pct = tgt > 0 ? (cnt / tgt * 100) : 0;
+                const gap95 = Math.max(0, Math.ceil(tgt * 0.95) - cnt);
+                const worstU = [...(n.units || [])].filter(u => (u.tt || 0) > 0).sort((a, b) => (b.tt - b.tv) - (a.tt - a.tv))[0];
+                return {
+                    name: n.district, target: tgt, count: cnt, pct, gap95,
+                    topTip: gap95 > 0 && worstU
+                        ? `จุดเร่งเก็บตก: ${worstU.name || worstU.unit || ''} (ขาด ${Math.max(0, Math.round(worstU.tt - worstU.tv)).toLocaleString()} คน)`
+                        : '🌟 ผ่านเกณฑ์ความครอบคลุม ≥ 95% แล้ว'
+                };
+            });
+        } else if (typeof data !== 'undefined' && Array.isArray(data)) {
+            const map = {};
+            data.forEach(u => {
+                if (!u.district) return;
+                if (!map[u.district]) map[u.district] = { name: u.district, target: 0, count: 0, units: [] };
+                let cVal = 0;
+                if (MODE === 'mmr2') cVal = u.mmr2 || 0;
+                else if (MODE === 'pcv') cVal = (typeof isInspMode === 'function' && isInspMode()) ? (u.pcv_sum || 0) : ((typeof selectedIndicator !== 'undefined' && selectedIndicator === 1) ? (u.pcv2 || 0) : (u.pcv1 || 0));
+                else cVal = u.count || u.vaccinated || 0;
+                const tVal = u.target || 0;
+                map[u.district].target += tVal;
+                map[u.district].count += cVal;
+                map[u.district].units.push({ name: u.unit || u.name || '', gap: Math.max(0, tVal - cVal), pct: u.percent ?? (tVal > 0 ? cVal / tVal * 100 : null) });
+            });
+            rows = Object.values(map).map(d => {
+                const pct = d.target > 0 ? (d.count / d.target * 100) : 0;
+                const gap95 = Math.max(0, Math.ceil(d.target * 0.95) - d.count);
+                const worstU = d.units.filter(u => u.gap > 0).sort((a, b) => b.gap - a.gap)[0];
+                return {
+                    name: d.name, target: d.target, count: d.count, pct, gap95,
+                    topTip: gap95 > 0 && worstU
+                        ? `จุดเร่งเก็บตก: ${worstU.name} (ยังไม่ฉีด ${worstU.gap.toLocaleString()} คน)`
+                        : '🌟 ผ่านเกณฑ์ความครอบคลุม ≥ 95% แล้ว'
+                };
+            });
+        }
+        const totT = rows.reduce((s, r) => s + r.target, 0);
+        const totC = rows.reduce((s, r) => s + r.count, 0);
+        const provPct = totT > 0 ? (totC / totT * 100) : 0;
+        const pass95 = rows.filter(r => r.pct >= 95).length;
+        const provGap95 = Math.max(0, Math.ceil(totT * 0.95) - totC);
+        return {
+            isVpd: false,
+            title: 'ภาพรวมจังหวัดกาฬสินธุ์ (18 อำเภอ)',
+            metric: `${provPct.toFixed(2)}%`,
+            sub: `ฉีดแล้ว ${totC.toLocaleString()} / ${totT.toLocaleString()} คน · ผ่านเกณฑ์ ≥95% จำนวน ${pass95}/${rows.length} อำเภอ`,
+            tip: provGap95 > 0
+                ? `🎯 เป้าหมายจังหวัด 95%: ต้องเร่งเก็บตกอีก ${provGap95.toLocaleString()} คน`
+                : '🏅 ภาพรวมทั้งจังหวัดผ่านเกณฑ์เป้าหมาย ≥ 95% แล้ว!',
+            dists: rows
+        };
+    }
+
+    function buildSteps() {
+        const snap = collectSnapshot();
+        const sortKey = SORTS[state.sortIdx].key;
+        let dists = [...snap.dists];
+
+        // Rank reference (always sorted by headline metric for rank badge)
+        const rankOrder = [...snap.dists].sort((a, b) => snap.isVpd ? (b.cases - a.cases) : (b.pct - a.pct));
+        const rankMap = {};
+        rankOrder.forEach((d, i) => { rankMap[d.name] = i + 1; });
+
+        if (snap.isVpd && state.skipZero) {
+            const nonZero = dists.filter(d => d.cases > 0);
+            if (nonZero.length) dists = nonZero;
+        }
+
+        if (sortKey === 'high') dists.sort((a, b) => b.cases - a.cases || a.name.localeCompare(b.name, 'th'));
+        else if (sortKey === 'desc') dists.sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name, 'th'));
+        else if (sortKey === 'asc') dists.sort((a, b) => a.pct - b.pct || a.name.localeCompare(b.name, 'th'));
+        else dists.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+
+        const topD = rankOrder[0];
+        const lowD = rankOrder[rankOrder.length - 1];
+
+        const steps = [
+            {
+                act: 'overview',
+                subIdx: 1,
+                scrollSel: '.kpi-container',
+                hud: '🌐 ภาพรวมจังหวัด 1/3 · KPI',
+                phase: '🌐 ภาพรวมจังหวัด (1/3)',
+                stepMeta: 'KPI & เป้าหมายหลัก',
+                title: snap.title,
+                metric: snap.metric,
+                sub: snap.sub,
+                tip: snap.tip
+            },
+            {
+                act: 'overview',
+                subIdx: 2,
+                scrollSel: MAP_SEL,
+                hud: '🌐 ภาพรวมจังหวัด 2/3 · แผนที่',
+                phase: '🌐 ภาพรวมจังหวัด (2/3)',
+                stepMeta: 'แผนที่ 18 อำเภอ & จัดอันดับ',
+                title: 'การกระจายตัวระดับจังหวัด (18 อำเภอ)',
+                metric: topD ? (snap.isVpd ? `สูงสุด: อ.${topD.name} (${topD.cases} ราย)` : `อันดับ 1: อ.${topD.name} (${topD.pct.toFixed(1)}%)`) : snap.metric,
+                sub: lowD ? (snap.isVpd ? `อำเภอปลอดโรค 0 ราย: ${snap.dists.filter(x => x.cases === 0).length} อำเภอ` : `พื้นที่ต้องเร่งรัด: อ.${lowD.name} (${lowD.pct.toFixed(1)}%)`) : snap.sub,
+                tip: 'ระบบกำลังพาชมภาพรวมแผนที่จังหวัดก่อนเข้าสู่การเจาะลึกรายอำเภอและ 134 ตำบล'
+            },
+            {
+                act: 'overview',
+                subIdx: 3,
+                scrollSel: HUB_SEL,
+                hud: '🌐 ภาพรวมจังหวัด 3/3 · วิเคราะห์เชิงรุก',
+                phase: '🌐 ภาพรวมจังหวัด (3/3)',
+                stepMeta: 'ศูนย์วิเคราะห์เชิงรุก',
+                title: 'โจทย์สำคัญและมาตรการเชิงรุกระดับจังหวัด',
+                metric: snap.isVpd ? `${snap.dists.reduce((s, d) => s + d.clusters, 0)} คลัสเตอร์` : `${snap.dists.filter(d => d.pct < 90).length} อำเภอ < 90%`,
+                sub: snap.sub,
+                tip: 'ถัดไปจะเริ่มเจาะลึกทีละอำเภอ (1 → ' + dists.length + ') พร้อมแผนที่ขอบเขตตำบล'
+            }
+        ];
+
+        dists.forEach((d, i) => {
+            const rnk = rankMap[d.name] || (i + 1);
+            steps.push({
+                act: 'district',
+                distName: d.name,
+                scrollSel: MAP_SEL,
+                hud: `📍 อำเภอ ${i + 1}/${dists.length} · อ.${d.name}`,
+                phase: `📍 เจาะลึกอำเภอ (${i + 1}/${dists.length})`,
+                stepMeta: snap.isVpd ? `ลำดับผู้ป่วย #${rnk}` : `อันดับจังหวัด #${rnk}/18`,
+                title: `อำเภอ${d.name}`,
+                metric: snap.isVpd ? `${d.cases.toLocaleString()} ราย` : `${d.pct.toFixed(2)}%`,
+                sub: snap.isVpd
+                    ? `อัตราป่วย ${d.rate.toFixed(2)}/แสน · เสียชีวิต ${d.deaths} ราย · คลัสเตอร์ ${d.clusters} จุด`
+                    : `ฉีดแล้ว ${d.count.toLocaleString()} / ${d.target.toLocaleString()} คน · ${d.gap95 > 0 ? 'ขาดเป้า 95%: ' + d.gap95.toLocaleString() + ' คน' : '✓ ผ่านเกณฑ์ 95%'}`,
+                tip: d.topTip
+            });
+        });
+        return steps;
+    }
+
+    function scrollToTarget(sel) {
+        const el = document.querySelector(sel);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function restartProgress(durMs) {
+        const prog = document.getElementById('epHudProg');
+        if (!prog) return;
+        prog.classList.remove('running');
+        void prog.offsetWidth;
+        if (state.active && !state.paused) {
+            prog.style.setProperty('--ep-dur', (durMs / 1000).toFixed(2) + 's');
+            prog.classList.add('running');
+        }
+    }
+
+    function renderCurrentStep() {
+        if (!state.active || !state.steps.length) return;
+        const st = state.steps[state.idx];
+        if (!st) return;
+
+        if (st.act === 'overview') {
+            if (state.idx === 0) selectProv();
+        } else {
+            selectDist(st.distName);
+        }
+
+        document.getElementById('epHudStatus').textContent = st.hud;
+        document.getElementById('epPhasePill').textContent = st.phase;
+        document.getElementById('epStepMeta').textContent = st.stepMeta;
+        document.getElementById('epTitle').textContent = st.title;
+        document.getElementById('epMetric').textContent = st.metric;
+        document.getElementById('epSub').textContent = st.sub;
+        document.getElementById('epTip').textContent = st.tip;
+
+        setTimeout(() => scrollToTarget(st.scrollSel), 140);
+    }
+
+    function scheduleNext() {
+        clearTimeout(state.timer);
+        if (!state.active || state.paused) {
+            restartProgress(0);
+            return;
+        }
+        const st = state.steps[state.idx];
+        const baseMs = SPEEDS[state.speedIdx].ms;
+        const durMs = (st && st.act === 'overview') ? Math.round(baseMs * 1.35) : baseMs;
+        restartProgress(durMs);
+        state.timer = setTimeout(() => {
+            if (state.idx + 1 < state.steps.length) {
+                state.idx++;
+                renderCurrentStep();
+                scheduleNext();
+            } else if (state.loop) {
+                state.steps = buildSteps();
+                state.idx = 0;
+                renderCurrentStep();
+                scheduleNext();
+            } else {
+                selectProv();
+                state.paused = true;
+                document.getElementById('epBtnPause').textContent = '▶ เริ่มใหม่';
+                document.getElementById('epHudStatus').textContent = '✓ จบการนำเสนอครบทุกพื้นที่';
+                document.getElementById('epPhasePill').textContent = '✅ สรุปจบการนำเสนอ';
+                document.getElementById('epStepMeta').textContent = 'กลับสู่ภาพรวมจังหวัด';
+                document.getElementById('epTitle').textContent = 'นำเสนอครบทั้งจังหวัดและ 18 อำเภอแล้ว';
+                document.getElementById('epTip').textContent = 'กด ▶ เพื่อเริ่มนำเสนอใหม่ หรือกด ✕ จบ เพื่อปิดแถบควบคุม';
+                restartProgress(0);
+                setTimeout(() => scrollToTarget('.kpi-container'), 120);
+            }
+        }, durMs);
+    }
+
+    function hideLegacyTourHud() {
+        document.querySelectorAll('.tour-hud').forEach(el => {
+            el.classList.remove('active');
+            el.style.display = 'none';
+        });
+    }
+
+    window.ExecPres = {
+        start() {
+            hideLegacyTourHud();
+            state.steps = buildSteps();
+            if (!state.steps.length) return;
+            state.active = true;
+            state.paused = false;
+            state.idx = 0;
+            document.getElementById('execPresHud')?.classList.add('active');
+            const card = document.getElementById('execPresCard');
+            if (card) {
+                card.classList.add('active');
+                card.classList.toggle('hidden-by-user', !state.showCard);
+            }
+            document.getElementById('epBtnPause').textContent = '⏸ พัก';
+            document.getElementById('epBtnSort').textContent = SORTS[state.sortIdx].label;
+            document.getElementById('epBtnSpeed').textContent = SPEEDS[state.speedIdx].label;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        stop() {
+            clearTimeout(state.timer);
+            const wasActive = state.active;
+            state.active = false;
+            state.paused = false;
+            document.getElementById('execPresHud')?.classList.remove('active');
+            document.getElementById('execPresCard')?.classList.remove('active');
+            restartProgress(0);
+            if (wasActive) selectProv();
+        },
+        toggle() {
+            if (state.active) this.stop();
+            else this.start();
+        },
+        step(delta) {
+            if (!state.active || !state.steps.length) return;
+            state.idx = (state.idx + delta + state.steps.length) % state.steps.length;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        togglePause() {
+            if (!state.active) return;
+            if (state.paused && state.idx >= state.steps.length - 1 && !state.loop) {
+                this.start();
+                return;
+            }
+            state.paused = !state.paused;
+            document.getElementById('epBtnPause').textContent = state.paused ? '▶ เล่นต่อ' : '⏸ พัก';
+            scheduleNext();
+        },
+        jumpOverview() {
+            if (!state.active) return;
+            state.idx = 0;
+            renderCurrentStep();
+            scheduleNext();
+        },
+        cycleSort() {
+            state.sortIdx = (state.sortIdx + 1) % SORTS.length;
+            document.getElementById('epBtnSort').textContent = SORTS[state.sortIdx].label;
+            if (state.active) {
+                state.steps = buildSteps();
+                state.idx = Math.min(state.idx, state.steps.length - 1);
+                renderCurrentStep();
+                scheduleNext();
+            }
+        },
+        cycleSpeed() {
+            state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+            document.getElementById('epBtnSpeed').textContent = SPEEDS[state.speedIdx].label;
+            if (state.active) scheduleNext();
+        },
+        toggleCard() {
+            state.showCard = !state.showCard;
+            document.getElementById('epBtnCard')?.classList.toggle('on', state.showCard);
+            document.getElementById('execPresCard')?.classList.toggle('hidden-by-user', !state.showCard);
+        },
+        toggleLoop() {
+            state.loop = !state.loop;
+            document.getElementById('epBtnLoop')?.classList.toggle('on', state.loop);
+        },
+        toggleSkipZero() {
+            state.skipZero = !state.skipZero;
+            document.getElementById('epBtnSkipZero')?.classList.toggle('on', state.skipZero);
+            if (state.active) {
+                state.steps = buildSteps();
+                state.idx = Math.min(state.idx, state.steps.length - 1);
+                renderCurrentStep();
+                scheduleNext();
+            }
+        }
+    };
+
+    // Bind existing tour trigger functions to the new 2-Act Executive Presentation Mode
+    window.toggleAutoTour = function() { window.ExecPres.toggle(); };
+    window.stopAutoTour = function() { window.ExecPres.stop(); };
+
+    // Keyboard controls while Presentation Mode is active
+    document.addEventListener('keydown', e => {
+        if (!state.active) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === ' ') { e.preventDefault(); window.ExecPres.togglePause(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); window.ExecPres.step(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); window.ExecPres.step(-1); }
+        else if (e.key === 'Escape') { e.preventDefault(); window.ExecPres.stop(); }
+    });
+})();
+
 </script>
 <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน" title="กลับสู่ด้านบน" type="button">▲</button>
+
+<!-- Executive 2-Act Presentation Mode UI (v2.3.7) -->
+<div class="exec-pres-card" id="execPresCard" role="status" aria-live="polite">
+    <div class="ep-phase-row">
+        <span class="ep-phase-pill" id="epPhasePill">🌐 ภาพรวมจังหวัด</span>
+        <span id="epStepMeta">สเต็ป 1/3</span>
+    </div>
+    <div class="ep-title" id="epTitle">จังหวัดกาฬสินธุ์</div>
+    <div class="ep-metric" id="epMetric">-</div>
+    <div class="ep-sub" id="epSub">-</div>
+    <div class="ep-tip" id="epTip">-</div>
+</div>
+<div class="exec-pres-hud" id="execPresHud" role="region" aria-label="ควบคุมโหมดนำเสนอ">
+    <span class="ep-hud-status" id="epHudStatus">🎬 โหมดนำเสนอ</span>
+    <button type="button" onclick="window.ExecPres.step(-1)" title="ก่อนหน้า (←)">◀</button>
+    <button type="button" id="epBtnPause" onclick="window.ExecPres.togglePause()" title="พัก/เล่น (Space)">⏸ พัก</button>
+    <button type="button" onclick="window.ExecPres.step(1)" title="ถัดไป (→)">▶</button>
+    <button type="button" onclick="window.ExecPres.jumpOverview()" title="กลับไปภาพรวมจังหวัด">🌐 ภาพรวม</button>
+    <button type="button" id="epBtnSort" onclick="window.ExecPres.cycleSort()" title="เปลี่ยนลำดับอำเภอ">🔀 เด่น→เร่ง</button>
+    <button type="button" id="epBtnSpeed" onclick="window.ExecPres.cycleSpeed()" title="เปลี่ยนความเร็ว">⏩ 4วิ</button>
+    <button type="button" id="epBtnCard" class="on" onclick="window.ExecPres.toggleCard()" title="ซ่อน/แสดงป้ายสรุปผู้บรรยาย">💬 ป้ายสรุป</button>
+    <button type="button" id="epBtnLoop" onclick="window.ExecPres.toggleLoop()" title="วนลูปอัตโนมัติ">🔁 วนลูป</button>
+    
+    <button type="button" class="stop" onclick="window.ExecPres.stop()" title="จบโหมดนำเสนอ (Esc)">✕ จบ</button>
+    <div class="ep-hud-prog" id="epHudProg"></div>
+</div>
+
 </body>
 </html>
