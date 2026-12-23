@@ -1950,7 +1950,7 @@
         document.getElementById("copyVacExecLine").onclick = function(){
           const lines = [`📑 สรุปผู้บริหาร: ความครอบคลุมวัคซีน 4 ระบบ (จ.กาฬสินธุ์)`, `• ปีอ้างอิง: พ.ศ. ${curYear} | ผ่านเป้า ≥95%: ${passedCnt}/${rows.length} ระบบ | เฉลี่ย: ${avgPct.toFixed(1)}%`];
           rows.forEach((r, i) => lines.push(`${i + 1}. ${r.label} (${r.fy} · ${r.qLabel}): ${r.pct.toFixed(2)}% ${r.passed ? "✅ ผ่าน 95%" : `🎯 ขาด ${(95 - r.pct).toFixed(2)}%`}`));
-          lines.push(`🔗 =dino1`);
+          lines.push(`🔗 https://zole3501-kls.github.io/MMR2/index.html?v=dino2`);
           navigator.clipboard?.writeText(lines.join("\n"));
           this.textContent = "✅ คัดลอกแล้ว!";
           setTimeout(() => { this.textContent = "📋 คัดลอกสรุปส่ง LINE"; }, 1600);
@@ -2014,7 +2014,7 @@
           const lines = [`📑 สรุปผู้บริหาร: เฝ้าระวังโรคติดต่อ 9 กลุ่มโรค (จ.กาฬสินธุ์)`, `• ปี พ.ศ. ${curYear} | รวม ${totCases.toLocaleString()} ราย${totDiff !== null ? ` (${totDiff >= 0 ? '▲+' : '▼'}${totDiff.toFixed(1)}% เทียบปี ${prevYr})` : ""} | เสียชีวิต ${totDeaths} ราย (CFR ${cfr.toFixed(3)}%)`];
           rows.slice(0, 5).forEach((r, i) => lines.push(`${i + 1}. ${r.label}: ${r.cases.toLocaleString()} ราย (${r.rate.toFixed(1)}/แสน)${r.deaths > 0 ? ` · ตาย ${r.deaths}` : ""}`));
           if (deathGrps.length) lines.push(`🕊️ พบผู้เสียชีวิตใน: ${deathGrps.map(r => `${r.label} (${r.deaths})`).join(", ")}`);
-          lines.push(`🔗 =dino1`);
+          lines.push(`🔗 https://zole3501-kls.github.io/MMR2/index.html?v=dino2`);
           navigator.clipboard?.writeText(lines.join("\n"));
           this.textContent = "✅ คัดลอกแล้ว!";
           setTimeout(() => { this.textContent = "📋 คัดลอกสรุปส่ง LINE"; }, 1600);

@@ -1038,7 +1038,7 @@ window.copyLineSummary = async function() {
         `• ผู้เสียชีวิต: ${deathsCount.toLocaleString()} ราย`,
         alertTxt && !alertTxt.includes('ไม่มีค่ามัธยฐาน') ? `• แนวโน้ม: ${alertTxt}` : '',
         topLines,
-        `🔗 ดูแดชบอร์ด & Spot Map: =dino1`
+        `🔗 ดูแดชบอร์ด & Spot Map: https://zole3501-kls.github.io/MMR2/VPDdashboard.html?v=dino2`
     ].filter(Boolean).join('\n');
 
     try {
@@ -7698,7 +7698,7 @@ renderAll();
   }
 
   window.copyLineSummary = async function(btn){
-    const d = collectExecIntel(), lines = [`📑 สรุปผู้บริหาร: ${d.meta.label}`, `📌 ${d.scopeName} | ปี พ.ศ. ${selectedYear}`, `🕒 ${VPD_DATA.datecom || ""}`, `• ผู้ป่วยสะสม: ${d.cases.toLocaleString()} ราย (${d.rate.toFixed(2)} /แสน) | เสียชีวิต ${d.deaths} ราย (CFR ${d.cfr.toFixed(2)}%)`, `• IPD ${d.ipd.toLocaleString()} (${d.ipdPct.toFixed(1)}%) : OPD ${d.opd.toLocaleString()} | พบโรค ${d.affectedDists.length}/18 อำเภอ (${d.actTambons}/${d.totTambons} ต.)`, `• แนวโน้ม: ${d.wkTrendTxt} | คลัสเตอร์ ${d.clusters.length} จุด`, d.ageTop.length ? `• กลุ่มอายุเสี่ยง: ${d.ageTop.map(a => `${a.label} ${a.cnt} ราย (${a.pct}%)`).join(", ")}` : null, d.affectedDists.length ? `🚨 Top 5: ${d.affectedDists.slice(0, 5).map(r => `อ.${r.district} ${r.cases} (${r.rate.toFixed(1)}/แสน)`).join(", ")}` : "✅ ปลอดโรคทั้ง 18 อำเภอ", `🛡️ ${d.actionLine}`, `🔗 https://zole3501-kls.github.io/MMR2/${d.curFile}`].filter(Boolean);
+    const d = collectExecIntel(), lines = [`📑 สรุปผู้บริหาร: ${d.meta.label}`, `📌 ${d.scopeName} | ปี พ.ศ. ${selectedYear}`, `🕒 ${VPD_DATA.datecom || ""}`, `• ผู้ป่วยสะสม: ${d.cases.toLocaleString()} ราย (${d.rate.toFixed(2)} /แสน) | เสียชีวิต ${d.deaths} ราย (CFR ${d.cfr.toFixed(2)}%)`, `• IPD ${d.ipd.toLocaleString()} (${d.ipdPct.toFixed(1)}%) : OPD ${d.opd.toLocaleString()} | พบโรค ${d.affectedDists.length}/18 อำเภอ (${d.actTambons}/${d.totTambons} ต.)`, `• แนวโน้ม: ${d.wkTrendTxt} | คลัสเตอร์ ${d.clusters.length} จุด`, d.ageTop.length ? `• กลุ่มอายุเสี่ยง: ${d.ageTop.map(a => `${a.label} ${a.cnt} ราย (${a.pct}%)`).join(", ")}` : null, d.affectedDists.length ? `🚨 Top 5: ${d.affectedDists.slice(0, 5).map(r => `อ.${r.district} ${r.cases} (${r.rate.toFixed(1)}/แสน)`).join(", ")}` : "✅ ปลอดโรคทั้ง 18 อำเภอ", `🛡️ ${d.actionLine}`, `🔗 https://zole3501-kls.github.io/MMR2/${d.curFile}?v=dino2`].filter(Boolean);
     try { await navigator.clipboard.writeText(lines.join("\n")); } catch (_) {}
     if (typeof showVpdToast === "function") showVpdToast("✅ คัดลอกสรุปผู้บริหารสำหรับส่ง LINE แล้ว");
     if (btn && btn.tagName) { const o = btn.textContent; btn.textContent = "✅ คัดลอกแล้ว!"; setTimeout(() => { btn.textContent = o; }, 1600); }
