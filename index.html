@@ -1728,7 +1728,7 @@
 
         const updEl = document.getElementById("latestUpdateTxt");
         const updPill = document.getElementById("latestUpdatePill");
-        if (updEl) updEl.textContent = `ข้อมูลอัปเดตล่าสุด: พ.ศ. ${LATEST_YEAR}`;
+        if (updEl) updEl.textContent = S.datecom ? `ข้อมูลอัปเดตล่าสุด: ${S.datecom}` : `ข้อมูลอัปเดตล่าสุด: พ.ศ. ${LATEST_YEAR}`;
         if (updPill && S.datecom) updPill.title = `อัปเดตข้อมูลเมื่อ ${S.datecom}`;
         const pm = document.getElementById("popDateMeta");
         if (pm && S.datecom) pm.textContent = `อัปเดตล่าสุด: ${S.datecom} · Portal ${APP_VERSION}`;

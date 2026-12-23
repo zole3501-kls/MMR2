@@ -740,7 +740,7 @@
           yearBtnsHtml +
         `</div>` +
         `<div class="kls-gutil">` +
-          `<span class="kls-gupd-pill" title="${datecom.replace(/"/g,'&quot;')}">${SVG_ICONS.clock}<span>ข้อมูลอัปเดตล่าสุด: พ.ศ. ${latestYr}</span></span>` +
+          `<span class="kls-gupd-pill" title="${datecom.replace(/"/g,'&quot;')}">${SVG_ICONS.clock}<span>${datecom ? `ข้อมูลอัปเดตล่าสุด: ${datecom}` : `ข้อมูลอัปเดตล่าสุด: พ.ศ. ${latestYr}`}</span></span>` +
           `<button type="button" class="kls-gicon-btn" id="klsBellBtn" aria-label="การแจ้งเตือนเฝ้าระวัง" title="สรุปกลุ่มโรคเด่นประจำปี">${SVG_ICONS.bell}</button>` +
           `<button type="button" class="kls-gicon-btn" id="klsGearBtn" aria-label="เครื่องมือและตั้งค่า" title="เครื่องมือและส่งออกรายงาน">${SVG_ICONS.gear}</button>` +
           bellPopHtml + gearPopHtml +
