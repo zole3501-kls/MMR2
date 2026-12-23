@@ -24,8 +24,8 @@ if sys.stdout.encoding != 'utf-8':
 elif hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace', line_buffering=True)
 
-SCRIPT_VERSION = "v2.15.46"
-ASSET_VERSION = "2.15.46"
+SCRIPT_VERSION = "v2.15.47"
+ASSET_VERSION = "2.15.47"
 VPD_APP_VERSION = "v2.5.29"
 NEW_GROUP_VERSION = "v1.0.15"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

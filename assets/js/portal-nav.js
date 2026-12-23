@@ -112,7 +112,7 @@
   };
 
   window.KALASIN_PORTAL_REGISTRY = {
-    version: "2.15.46",
+    version: "2.15.47",
     home: { id: "home", label: "หน้าหลัก", short: "หน้าหลัก", href: "index.html" },
     groups: [
       {
@@ -323,7 +323,7 @@
         ".kls-glogo{width:38px;height:38px}" +
         ".kls-gbrand-title{font-size:15px}" +
         ".kls-gbrand-sub{font-size:10.8px}" +
-        ".kls-gupd-pill{display:none}" +
+        ".kls-gupd-pill{display:inline-flex;font-size:10.8px;padding:4px 10px;width:100%;justify-content:center;white-space:normal;text-align:center;order:4}" +
         ".kls-gyear-wrap{padding:7px 9px;gap:5px;border-radius:13px;justify-content:center;flex-wrap:wrap}" +
         ".kls-gyear-lbl{font-size:12px;width:100%;justify-content:center}" +
         ".kls-gyear-btn{font-size:11.8px;padding:5.5px 10px}" +
