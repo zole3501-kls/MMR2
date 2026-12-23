@@ -1,0 +1,504 @@
+{
+  "discoveredAt": "2026-12-20T20:14:09.681710+07:00",
+  "scriptVersion": "v2.15.0",
+  "totalDiseases": 62,
+  "kalasinActiveDiseases": [
+    "Acute diarrhea",
+    "Acute hepatitis A Virus",
+    "Acute hepatitis B Virus",
+    "Acute hepatitis C Virus",
+    "Acute hepatitis D virus",
+    "Amoebic Dysentery, Amoebiasis",
+    "Anogenital Herpes",
+    "Chancroid",
+    "Chikungunya fever",
+    "Condyloma Acuminata /Venereal Warts",
+    "Coronavirus disease 2019 (COVID-19),MISC from COVID-19",
+    "Dengue fever",
+    "Dengue haemorrhagic fever (DHF)",
+    "Dengue shock syndrome (DSS)",
+    "Diphtheria",
+    "Encephalitis",
+    "Enterovirus Fever",
+    "Fever of unknown origin (FUO)",
+    "Food poisoning",
+    "Gonorrhea",
+    "Hand foot and mouth disease",
+    "Influenza, (Flu)",
+    "Leptospirosis, Wei's disease",
+    "Liver fluke",
+    "Lymphogranuloma Venereum/Granuloma Inguinale",
+    "Measles",
+    "Measles with complication",
+    "Melioidosis",
+    "Mumps",
+    "Mushroom poisoning",
+    "Non-Gonococcal urethritis (NGU)",
+    "Paratyphoid fever",
+    "Pneumonia",
+    "Respiratory Syncytial Virus (RSV)",
+    "Scarlet fever",
+    "Scrub Typhus",
+    "Shigellosis dysentery, Bacillary dysentery",
+    "Streptococcus suis infection",
+    "Syphilis, Congenital syphilis",
+    "Typhoid fever",
+    "Unspecified meningitis",
+    "Varicella, Chickenpox",
+    "Viral conjunctivitis"
+  ],
+  "ddcGroups": {
+    "กลุ่มโรคติดต่อทางเพศสัมพันธ์": [
+      "Acute hepatitis B Virus",
+      "Acute hepatitis C Virus",
+      "Acute hepatitis D virus",
+      "Anogenital Herpes",
+      "Chancroid",
+      "Condyloma Acuminata /Venereal Warts",
+      "Gonorrhea",
+      "Lymphogranuloma Venereum/Granuloma Inguinale",
+      "Non-Gonococcal urethritis (NGU)",
+      "Syphilis, Congenital syphilis"
+    ],
+    "กลุ่มโรคติดเชื้อจากการสัมผัส": [
+      "Enterovirus Fever",
+      "Hand foot and mouth disease",
+      "Leprosy",
+      "Melioidosis",
+      "Viral conjunctivitis"
+    ],
+    "กลุ่มโรคติดเชื้อที่นำโดยแมลง": [
+      "Chikungunya fever",
+      "Dengue fever",
+      "Dengue haemorrhagic fever (DHF)",
+      "Dengue shock syndrome (DSS)",
+      "Leishmaniasis",
+      "Lymphatic Filariais",
+      "Malaria",
+      "Scrub Typhus",
+      "Zika virus disease"
+    ],
+    "กลุ่มโรคติดเชื้อที่ป้องกันได้ด้วยวัคซีน": [
+      "Congenital rubella syndrome",
+      "Diphtheria",
+      "Japanese B encephalitis, J.E.",
+      "Measles",
+      "Measles with complication",
+      "Mumps",
+      "Neonatal Tetanus",
+      "Pertussis",
+      "Rubella,  Rubella without complication",
+      "Tetanus",
+      "Varicella, Chickenpox"
+    ],
+    "กลุ่มโรคติดเชื้อระบบทางเดินหายใจ": [
+      "Coronavirus disease 2019 (COVID-19),MISC from COVID-19",
+      "Influenza, (Flu)",
+      "Legionnaires",
+      "Pneumonia",
+      "Respiratory Syncytial Virus (RSV)",
+      "Scarlet fever"
+    ],
+    "กลุ่มโรคติดเชื้อระบบประสาทส่วนกลาง": [
+      "Encephalitis",
+      "Meningococcal meningitis",
+      "Unspecified meningitis"
+    ],
+    "กลุ่มโรคระบบทางเดินอาหารและน้ำ": [
+      "Acute diarrhea",
+      "Acute hepatitis A Virus",
+      "Acute hepatitis E virus",
+      "Amoebic Dysentery, Amoebiasis",
+      "Cholera",
+      "Food poisoning",
+      "Liver fluke",
+      "Mushroom poisoning",
+      "Paratyphoid fever",
+      "Shigellosis dysentery, Bacillary dysentery",
+      "Typhoid fever"
+    ],
+    "กลุ่มโรคอื่นๆ": [
+      "Fever of unknown origin (FUO)"
+    ]
+  },
+  "portalGroups": {
+    "vpd": {
+      "href": "VPDdashboard.html",
+      "title": "โรคติดต่อที่ป้องกันได้ด้วยวัคซีน",
+      "count": 12,
+      "diseases": [
+        {
+          "en": "Congenital rubella syndrome",
+          "th": "หัดเยอรมันแต่กำเนิด (CRS)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Diphtheria",
+          "th": "คอตีบ (Diphtheria)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Japanese B encephalitis, J.E.",
+          "th": "ไข้สมองอักเสบเจอี (JE)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Measles",
+          "th": "หัด (Measles)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Measles with complication",
+          "th": "หัดที่มีภาวะแทรกซ้อน",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Mumps",
+          "th": "คางทูม (Mumps)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Neonatal Tetanus",
+          "th": "บาดทะยักในทารกแรกเกิด",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Pertussis",
+          "th": "ไอกรน (Pertussis)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Poliomyelitis",
+          "th": "โปลิโอ (Polio)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Rubella,  Rubella without complication",
+          "th": "หัดเยอรมัน (Rubella)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Tetanus",
+          "th": "บาดทะยัก (Tetanus)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Varicella, Chickenpox",
+          "th": "สุกใส / อีสุกอีใส (Chickenpox)",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "vector": {
+      "href": "Vectordashboard.html",
+      "title": "กลุ่มโรคติดเชื้อที่นำโดยแมลง",
+      "count": 9,
+      "diseases": [
+        {
+          "en": "Chikungunya fever",
+          "th": "ไข้ปวดข้อยุงลาย (Chikungunya)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Dengue fever",
+          "th": "ไข้เด็งกี (DF)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Dengue haemorrhagic fever (DHF)",
+          "th": "ไข้เด็งกี (DF)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Dengue shock syndrome (DSS)",
+          "th": "ไข้เลือดออกช็อก (DSS)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Leishmaniasis",
+          "th": "โรคลิชมาเนีย (Leishmaniasis)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Lymphatic Filariais",
+          "th": "Lymphatic Filariais",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Malaria",
+          "th": "มาลาเรีย / ไข้ป่า (Malaria)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Scrub Typhus",
+          "th": "สครับไทฟัส / ไข้รากสาดใหญ่",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Zika virus disease",
+          "th": "โรคติดเชื้อไวรัสซิกา (Zika)",
+          "activeInKalasin": false
+        }
+      ]
+    },
+    "zoonosis": {
+      "href": "Zoonosisdashboard.html",
+      "title": "กลุ่มโรคติดต่อจากสัตว์สู่คน",
+      "count": 6,
+      "diseases": [
+        {
+          "en": "Anthrax",
+          "th": "แอนแทรกซ์ (Anthrax)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Brucellosis",
+          "th": "บรูเซลโลสิส (Brucellosis)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Leptospirosis, Wei's disease",
+          "th": "เลปโตสไปโรซิส (ฉี่หนู)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Rabies, Hydrophobia",
+          "th": "พิษสุนัขบ้า (Rabies, Hydrophobia)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Streptococcus suis infection",
+          "th": "ไข้หูดับ (S. suis)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Trichinosis, Trichinellosis, Trichiniasis",
+          "th": "ทริคิโนสิส",
+          "activeInKalasin": false
+        }
+      ]
+    },
+    "food": {
+      "href": "FoodWaterdashboard.html",
+      "title": "กลุ่มโรคระบบทางเดินอาหารและน้ำ",
+      "count": 10,
+      "diseases": [
+        {
+          "en": "Acute hepatitis A Virus",
+          "th": "ไวรัสตับอักเสบเอ (HAV)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Acute hepatitis E virus",
+          "th": "ไวรัสตับอักเสบอี (HEV)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Amoebic Dysentery, Amoebiasis",
+          "th": "บิดอะมีบา",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Cholera",
+          "th": "อหิวาตกโรค (Cholera)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Food poisoning",
+          "th": "อาหารเป็นพิษ (Food Poisoning)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Liver fluke",
+          "th": "พยาธิใบไม้ตับ (Opisthorchiasis)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Mushroom poisoning",
+          "th": "พิษจากการรับประทานเห็ด",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Paratyphoid fever",
+          "th": "ไข้พาราไทฟอยด์ (Paratyphoid fever)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Shigellosis dysentery, Bacillary dysentery",
+          "th": "บิดชิเกลลา",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Typhoid fever",
+          "th": "ไข้ไทฟอยด์ (Typhoid fever)",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "resp": {
+      "href": "Respdashboard.html",
+      "title": "กลุ่มโรคติดเชื้อระบบทางเดินหายใจ",
+      "count": 6,
+      "diseases": [
+        {
+          "en": "Coronavirus disease 2019 (COVID-19),MISC from COVID-19",
+          "th": "โควิด-19",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Influenza, (Flu)",
+          "th": "ไข้หวัดใหญ่ (Influenza)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Legionnaires",
+          "th": "Legionnaires",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Pneumonia",
+          "th": "ปอดอักเสบ / ปอดบวม (Pneumonia)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Respiratory Syncytial Virus (RSV)",
+          "th": "โรคติดเชื้อไวรัส RSV",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Scarlet fever",
+          "th": "ไข้ดำแดง (Scarlet fever)",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "contact": {
+      "href": "Contactdashboard.html",
+      "title": "กลุ่มโรคติดเชื้อจากการสัมผัส",
+      "count": 4,
+      "diseases": [
+        {
+          "en": "Enterovirus Fever",
+          "th": "ติดเชื้อเอนเทอโรไวรัส (Enterovirus Fever)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Hand foot and mouth disease",
+          "th": "โรคมือ เท้า ปาก (HFMD)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Leprosy",
+          "th": "โรคเรื้อน (Leprosy)",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Melioidosis",
+          "th": "เมลิออยโดสิส / ไข้ดิน",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "sti": {
+      "href": "STIdashboard.html",
+      "title": "กลุ่มโรคติดต่อทางเพศสัมพันธ์",
+      "count": 10,
+      "diseases": [
+        {
+          "en": "Acute hepatitis B Virus",
+          "th": "ไวรัสตับอักเสบบี (HBV)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Acute hepatitis C Virus",
+          "th": "ไวรัสตับอักเสบซี (HCV)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Acute hepatitis D virus",
+          "th": "ไวรัสตับอักเสบดี (HDV)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Anogenital Herpes",
+          "th": "เริมที่อวัยวะเพศ (Anogenital Herpes)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Chancroid",
+          "th": "แผลริมอ่อน (Chancroid)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Condyloma Acuminata /Venereal Warts",
+          "th": "หูดหงอนไก่",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Gonorrhea",
+          "th": "หนองใน (Gonorrhea)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Lymphogranuloma Venereum/Granuloma Inguinale",
+          "th": "กามโรคต่อมน้ำเหลือง (LGV)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Non-Gonococcal urethritis (NGU)",
+          "th": "หนองในเทียม",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Syphilis, Congenital syphilis",
+          "th": "ซิฟิลิสแต่กำเนิด",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "cns": {
+      "href": "CNSdashboard.html",
+      "title": "กลุ่มโรคติดเชื้อระบบประสาทส่วนกลาง",
+      "count": 3,
+      "diseases": [
+        {
+          "en": "Encephalitis",
+          "th": "ไข้สมองอักเสบ (Encephalitis)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Meningococcal meningitis",
+          "th": "ไข้กาฬหลังแอ่น",
+          "activeInKalasin": false
+        },
+        {
+          "en": "Unspecified meningitis",
+          "th": "เยื่อหุ้มสมองอักเสบ (Unspecified meningitis)",
+          "activeInKalasin": true
+        }
+      ]
+    },
+    "syndromic": {
+      "href": "Syndromicdashboard.html",
+      "title": "การเฝ้าระวังกลุ่มอาการและโรคเฝ้าระวังอื่นๆ",
+      "count": 3,
+      "diseases": [
+        {
+          "en": "Acute diarrhea",
+          "th": "อุจจาระร่วงเฉียบพลัน (Acute Diarrhea)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Fever of unknown origin (FUO)",
+          "th": "Fever of unknown origin (FUO)",
+          "activeInKalasin": true
+        },
+        {
+          "en": "Viral conjunctivitis",
+          "th": "ตาแดงจากไวรัส (Viral conjunctivitis)",
+          "activeInKalasin": true
+        }
+      ]
+    }
+  }
+}

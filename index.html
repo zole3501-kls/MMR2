@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>ระบบเฝ้าระวังโรคติดต่อ | Infectious of Disease Control — จ.กาฬสินธุ์</title>
+  <meta name="description" content="ศูนย์รวมระบบความครอบคลุมวัคซีน 4 ระบบ และเฝ้าระวังโรคติดต่อ 9 กลุ่มโรค สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f7f9fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-pill: #eef2f7;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-light: #f1f5f9;
+      --track: #e8edf4;
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.035);
+      --shadow-card-hover: 0 12px 26px -10px rgba(15, 23, 42, 0.13);
+      --shadow-year: 0 3px 12px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg-canvas: #0b1120;
+      --surface: #151e31;
+      --surface-soft: #1e293b;
+      --surface-pill: #1e293b;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #293548;
+      --border-strong: #3b4b63;
+      --border-light: #1e293b;
+      --track: #263449;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-card-hover: 0 14px 28px rgba(0, 0, 0, 0.52);
+      --shadow-year: 0 4px 14px rgba(0, 0, 0, 0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; width: 100%; max-width: 100vw; }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(520px circle at 6% 14%, rgba(96, 165, 250, 0.13), transparent 62%),
+        radial-gradient(480px circle at 94% 18%, rgba(52, 211, 153, 0.12), transparent 62%),
+        radial-gradient(520px circle at 88% 88%, rgba(244, 114, 182, 0.10), transparent 64%),
+        radial-gradient(460px circle at 10% 86%, rgba(167, 139, 250, 0.10), transparent 62%);
+    }
+    body.dark::before {
+      background:
+        radial-gradient(520px circle at 6% 14%, rgba(59, 130, 246, 0.14), transparent 62%),
+        radial-gradient(480px circle at 94% 18%, rgba(16, 185, 129, 0.10), transparent 62%),
+        radial-gradient(520px circle at 88% 88%, rgba(236, 72, 153, 0.08), transparent 64%);
+    }
+
+    @keyframes klsFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes klsWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+    @keyframes klsTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* ===== CUTE MASCOT GREETING CHIPS & CORNER PEEK ===== */
+    .sec-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exec-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .exec-trigger-btn.vac {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      box-shadow: 0 5px 14px -4px rgba(37, 99, 235, 0.48);
+    }
+    .exec-trigger-btn.surv {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      box-shadow: 0 5px 14px -4px rgba(5, 150, 105, 0.48);
+    }
+    .exec-trigger-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* ===== EXECUTIVE SUMMARY MODALS (SEPARATE VACCINE & SURVEILLANCE) ===== */
+    .exec-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(5px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .exec-modal-backdrop.open { display: flex; }
+    .exec-modal-box {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 68px -12px rgba(15, 23, 42, 0.34);
+    }
+    .exec-modal-head {
+      padding: 16px 20px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .exec-modal-head.vac { background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%); }
+    .exec-modal-head.surv { background: linear-gradient(125deg, #064e3b 0%, #059669 55%, #0d9488 100%); }
+    .exec-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .exec-head-mascot {
+      width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.2);
+      padding: 3px; object-fit: contain; flex-shrink: 0;
+    }
+    .exec-modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+    .exec-modal-head p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+    .exec-close-btn {
+      width: 34px; height: 34px; border-radius: 999px; border: none;
+      background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 16px;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .exec-close-btn:hover { background: rgba(255, 255, 255, 0.34); }
+    .exec-modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .exec-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .exec-kpi {
+      border-radius: 14px;
+      padding: 11px 13px;
+      background: linear-gradient(155deg, #ffffff 0%, var(--ek-tint, #f8fafc) 100%);
+      border: 1.5px solid var(--ek-bd, #e2e8f0);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    body.dark .exec-kpi { background: var(--surface-soft); border-color: var(--border-strong); }
+    .exec-kpi .k { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .exec-kpi .v { font-size: 20px; font-weight: 800; color: var(--ek-col, var(--text-main)); line-height: 1.15; }
+    .exec-kpi .s { font-size: 10.6px; font-weight: 600; color: var(--text-sub); }
+    .exec-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exec-panel-title {
+      font-size: 13.2px; font-weight: 800; color: var(--text-main);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .exec-bars { display: flex; flex-direction: column; gap: 9px; position: relative; }
+    .exec-bar-item { display: flex; flex-direction: column; gap: 3px; }
+    .exec-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.2px; }
+    .exec-bar-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text-main); min-width: 0; }
+    .exec-bar-val { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
+    .exec-bar-track {
+      position: relative; height: 10px; border-radius: 999px; background: #e2e8f0; overflow: visible;
+    }
+    body.dark .exec-bar-track { background: #334155; }
+    .exec-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .exec-target-line {
+      position: absolute; top: -3px; bottom: -3px; left: 95%; width: 2px;
+      background: #e11d48; border-radius: 2px; z-index: 2;
+    }
+    .exec-yoy { font-size: 10.2px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+    .exec-yoy.up { background: #fee2e2; color: #be123c; }
+    .exec-yoy.down { background: #dcfce7; color: #047857; }
+    .exec-yoy.flat { background: #e2e8f0; color: #475569; }
+    .exec-tbl-wrap { overflow-x: auto; }
+    .exec-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .exec-tbl th, .exec-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .exec-tbl th { font-size: 11px; color: var(--text-muted); font-weight: 700; background: var(--surface); }
+    .exec-tbl td.num, .exec-tbl th.num { text-align: right; }
+    .exec-tbl a { color: #2563eb; font-weight: 700; text-decoration: none; }
+    .exec-tbl a:hover { text-decoration: underline; }
+    .exec-insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .exec-insight-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 11.8px; line-height: 1.45;
+    }
+    .exec-insight-box b { display: block; margin-bottom: 3px; font-size: 12px; color: var(--text-main); }
+    .exec-modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .exec-foot-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-left: auto; }
+    .exec-act-btn {
+      border: none; border-radius: 999px; padding: 7.5px 15px;
+      font-family: inherit; font-size: 12.2px; font-weight: 700; color: #ffffff;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .exec-act-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .exec-act-btn.line { background: linear-gradient(135deg, #06c755, #059669); }
+    .exec-act-btn.print { background: linear-gradient(135deg, #475569, #334155); }
+    .exec-act-btn.close { background: #e2e8f0; color: #1e293b; }
+    body.dark .exec-act-btn.close { background: #334155; color: #f8fafc; }
+
+    @media (max-width: 720px) {
+      .exec-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exec-insight-grid { grid-template-columns: 1fr; }
+      .exec-modal-head { padding: 13px 14px; }
+      .exec-modal-body { padding: 12px 14px; }
+      .exec-modal-foot { padding: 10px 14px; }
+      .exec-foot-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .exec-foot-actions .exec-act-btn.close { grid-column: 1 / -1; justify-content: center; }
+      .exec-act-btn { justify-content: center; }
+    }
+    @media print {
+      body.printing-portal-exec > *:not(.exec-modal-backdrop.open) { display: none !important; }
+      body.printing-portal-exec::before { display: none !important; }
+      body.printing-portal-exec .exec-modal-backdrop.open {
+        position: static !important; background: #ffffff !important; padding: 0 !important; display: block !important;
+      }
+      body.printing-portal-exec .exec-modal-box {
+        max-width: 100% !important; max-height: none !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important;
+      }
+      body.printing-portal-exec .exec-modal-foot,
+      body.printing-portal-exec .exec-close-btn { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+    .mascot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px 4px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 4px 14px -6px rgba(14, 165, 233, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      color: #0369a1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mascot-chip.pink {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+      border-color: #fbcfe8;
+      color: #be185d;
+      box-shadow: 0 4px 14px -6px rgba(236, 72, 153, 0.24);
+    }
+    body.dark .mascot-chip { background: rgba(30, 41, 59, 0.85); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+    body.dark .mascot-chip.pink { background: rgba(30, 41, 59, 0.85); border-color: rgba(244, 114, 182, 0.35); color: #f9a8d4; }
+    .mascot-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -6px rgba(14, 165, 233, 0.32); }
+    .mascot-chip:hover .mascot-mini { animation: klsWave 0.6s ease; }
+    .mascot-mini {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.14));
+      animation: klsFloat 3.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .mascot-mini.delay { animation-delay: 1.2s; }
+    .sparkle-dot {
+      display: inline-block;
+      animation: klsTwinkle 2.4s ease-in-out infinite;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .sparkle-dot.d2 { animation-delay: 0.9s; }
+    .dash-card.summary-tile {
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-mascot-peek {
+      position: absolute;
+      right: 4px;
+      bottom: -4px;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      opacity: 0.94;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.15));
+      animation: klsFloat 3.8s ease-in-out infinite;
+    }
+    .dash-card:hover .card-ico {
+      transform: scale(1.12) rotate(-6deg);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .vac-card:hover .vac-ring-emo {
+      transform: scale(1.18) rotate(-8deg);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .card-ico, .vac-ring-emo {
+      transition: transform 0.2s ease;
+    }
+    .cute-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.85) 0%, rgba(253, 242, 248, 0.85) 50%, rgba(236, 253, 245, 0.85) 100%);
+      border: 1px dashed #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    body.dark .cute-footer-bar { background: rgba(30, 41, 59, 0.6); border-color: #334155; color: #cbd5e1; }
+    .cute-footer-bar img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+      animation: klsFloat 3.2s ease-in-out infinite;
+    }
+    .vac-corner-deco {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 12px;
+      opacity: 0.18;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .card-corner-spark {
+      position: absolute;
+      right: 9px;
+      top: 9px;
+      font-size: 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .dash-card:hover .card-corner-spark { opacity: 0.85; transform: scale(1.2); }
+
+    /* ===== TOP 2-ROW CRISP HEADER ===== */
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      width: 100%;
+      background: var(--surface);
+      box-shadow: 0 1px 0 var(--border), 0 6px 24px -14px rgba(15, 23, 42, 0.16);
+    }
+    .header-row {
+      border-bottom: 1px solid var(--border-light);
+      background: var(--surface);
+    }
+    .chrome-inner {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+    .brand-txt { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* Center Floating Year Selector Pill Card */
+    .year-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px 5px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow-year);
+      flex-wrap: wrap;
+    }
+    .year-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+      padding-right: 2px;
+    }
+    .year-label svg { color: var(--text-muted); flex-shrink: 0; }
+    .year-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6.5px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .year-btn:hover { background: var(--surface-pill); border-color: var(--border-strong); }
+    .year-btn.active {
+      background: linear-gradient(135deg, #f05a28 0%, #dc4314 100%);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+      padding: 6.5px 17px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.34);
+    }
+    .year-btn.active:hover { filter: brightness(1.04); }
+    .year-btn.locked {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--text-muted);
+      padding: 4.5px 6px 4.5px 12px;
+    }
+    .year-btn.locked.active {
+      background: linear-gradient(135deg, #64748b, #475569);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(71, 85, 105, 0.25);
+    }
+    .year-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-pill);
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+    .year-btn.locked.active .year-tag { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    /* Right Status & Icons */
+    .header-util {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .upd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6.5px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12.2px;
+      font-weight: 500;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .upd-pill svg { color: var(--text-muted); flex-shrink: 0; }
+    .icon-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      position: relative;
+      padding: 0;
+    }
+    .icon-btn:hover { background: var(--surface-pill); color: var(--text-main); border-color: var(--border); }
+
+    .popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 310px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
+      padding: 12px;
+      z-index: 900;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .popover.open { display: flex; }
+    .pop-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding: 2px 6px 7px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: left;
+      transition: background 0.12s;
+    }
+    .pop-item:hover { background: var(--surface-soft); }
+    .pop-meta { font-size: 11.2px; color: var(--text-muted); padding: 4px 6px 0; line-height: 1.45; }
+
+    /* ===== PROMINENT ELEVATED ROW 2 TOOLBAR (Segmented Pill Rail) ===== */
+    .toolbar-row {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar-row .chrome-inner {
+      padding: 9px 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, var(--surface-soft) 0%, var(--surface-pill) 100%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.4px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .nav-tab[data-tab="home"] { color: #3730a3; background: rgba(238, 242, 255, 0.78); border-color: rgba(199, 210, 254, 0.65); }
+    .nav-tab[data-tab="home"]:hover { background: #e0e7ff; border-color: #a5b4fc; color: #312e81; transform: translateY(-1px); }
+    .nav-tab[data-tab="home"].active { background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #ffffff; border-color: transparent; box-shadow: 0 5px 14px -3px rgba(79, 70, 229, 0.45); }
+
+    .nav-tab[data-tab="surv"] { color: #047857; background: rgba(236, 253, 245, 0.85); border-color: rgba(167, 243, 208, 0.75); }
+    .nav-tab[data-tab="surv"]:hover { background: #d1fae5; border-color: #6ee7b7; color: #065f46; transform: translateY(-1px); }
+    .nav-tab[data-tab="surv"].active { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; border-color: transparent; box-shadow: 0 5px 14px -3px rgba(5, 150, 105, 0.45); }
+    .nav-tab[data-tab="surv"].active svg circle[fill="#22c55e"] { fill: #ffffff; stroke: #dcfce7; }
+    .nav-tab[data-tab="surv"].active svg path { stroke: #dcfce7; }
+    .nav-tab[data-tab="surv"].active svg circle[fill="#bbf7d0"] { fill: #6ee7b7; }
+
+    .nav-tab[data-tab="vac"] { color: #1d4ed8; background: rgba(239, 246, 255, 0.85); border-color: rgba(191, 219, 254, 0.75); }
+    .nav-tab[data-tab="vac"]:hover { background: #dbeafe; border-color: #93c5fd; color: #1e40af; transform: translateY(-1px); }
+    .nav-tab[data-tab="vac"].active { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); color: #ffffff; border-color: transparent; box-shadow: 0 5px 14px -3px rgba(37, 99, 235, 0.45); }
+
+    .nav-tab[data-tab="all"] { color: #6d28d9; background: rgba(245, 243, 255, 0.85); border-color: rgba(221, 214, 254, 0.8); }
+    .nav-tab[data-tab="all"]:hover { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; transform: translateY(-1px); }
+    .nav-tab[data-tab="all"].active { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); color: #ffffff; border-color: transparent; box-shadow: 0 5px 14px -3px rgba(124, 58, 237, 0.45); }
+
+    .nav-tab.active svg { color: #ffffff; }
+    body.dark .nav-tab:not(.active) { background: rgba(30, 41, 59, 0.78); border-color: var(--border-strong); color: var(--text-sub); }
+    body.dark .nav-tab[data-tab="home"]:not(.active) { color: #a5b4fc; }
+    body.dark .nav-tab[data-tab="surv"]:not(.active) { color: #6ee7b7; }
+    body.dark .nav-tab[data-tab="vac"]:not(.active) { color: #93c5fd; }
+    body.dark .nav-tab[data-tab="all"]:not(.active) { color: #c4b5fd; }
+
+    .nav-ctrls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .hot-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 7.5px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .hot-pill:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .hot-pill.active {
+      background: linear-gradient(90deg, #f59e0b 0%, #f97316 48%, #f43f5e 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 16px -2px rgba(249, 115, 22, 0.42);
+    }
+    .hot-pill.active:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .pill-btn:hover { background: var(--surface-soft); border-color: #94a3b8; }
+    .pill-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    body.dark .pill-btn.active { background: #3b82f6; border-color: #3b82f6; }
+
+    .search-wrap { position: relative; display: inline-flex; align-items: center; }
+    .search-wrap input {
+      width: 195px;
+      height: 36px;
+      padding: 0 30px 0 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .search-wrap input::placeholder { color: #94a3b8; }
+    .search-wrap input:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
+      width: 222px;
+    }
+    .search-ico {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      display: none;
+      padding: 2px 4px;
+    }
+
+    /* ===== MAIN CANVAS ===== */
+    .canvas-shell {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .nodata-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.dark .nodata-note { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; }
+    .nodata-note.show { display: flex; }
+    .nodata-back {
+      border: none;
+      background: linear-gradient(135deg, #f05a28, #dc4314);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sec-block { display: flex; flex-direction: column; gap: 13px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+    .sec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      font-size: 12.2px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .sec-pill b { color: var(--text-sub); font-weight: 700; }
+
+    /* ===== UNIFIED SOFT PASTEL TINT VACCINE CARDS (4 Columns, ~2.1:1 Ratio) ===== */
+    .cards-grid-vac {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .vac-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 16px 13px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #ffffff 0%, color-mix(in srgb, var(--nc, #2563eb) 5.5%, #ffffff) 60%, color-mix(in srgb, var(--nc, #2563eb) 9%, #ffffff) 100%);
+      border: 1.5px solid color-mix(in srgb, var(--nc, #2563eb) 22%, #e2e8f0);
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--nc, #2563eb) 28%, transparent), 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.16s ease;
+      min-height: 144px;
+      min-width: 0;
+    }
+    body.dark .vac-card {
+      background: linear-gradient(155deg, #172236 0%, color-mix(in srgb, var(--nc, #2563eb) 14%, #151e31) 100%);
+      border-color: color-mix(in srgb, var(--nc, #2563eb) 42%, #293548);
+    }
+    .vac-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--nc, #2563eb) 46%, #e2e8f0);
+      box-shadow: 0 14px 26px -10px color-mix(in srgb, var(--nc, #2563eb) 36%, transparent);
+    }
+    .vac-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-width: 0;
+    }
+    .vac-ring {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--nc, #2563eb) 32%, transparent);
+    }
+    body.dark .vac-ring { background: #0f172a; }
+    .vac-ring svg { width: 58px; height: 58px; transform: rotate(-90deg); display: block; }
+    .vac-ring-emo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      line-height: 1;
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    }
+    .vac-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .vac-titlerow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .vac-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vac-status {
+      font-size: 10.2px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vac-status.ok { background: #10b981; color: #ffffff; border: none; box-shadow: 0 2px 6px -1px rgba(16, 185, 129, 0.42); }
+    .vac-status.warn { background: #f59e0b; color: #ffffff; border: none; box-shadow: 0 2px 6px -1px rgba(245, 158, 11, 0.42); }
+    body.dark .vac-status.ok { background: #059669; color: #ffffff; }
+    body.dark .vac-status.warn { background: #d97706; color: #ffffff; }
+    .vac-metrow {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vac-pct {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--nc, #2563eb);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    body.dark .vac-pct { color: color-mix(in srgb, var(--nc, #2563eb) 80%, #ffffff); }
+    .vac-pct small { font-size: 13.5px; font-weight: 700; margin-left: 1px; }
+    .vac-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid color-mix(in srgb, var(--nc, #2563eb) 18%, #e2e8f0);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.dark .vac-tag { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.25); color: var(--text-sub); }
+    .vac-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, var(--nc, #2563eb) 15%, #f1f5f9);
+      font-size: 11.4px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    body.dark .vac-foot { border-top-color: rgba(148, 163, 184, 0.16); }
+    .vac-go {
+      color: var(--nc, #2563eb);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    body.dark .vac-go { color: color-mix(in srgb, var(--nc, #2563eb) 80%, #ffffff); }
+
+    /* ===== 5x2 SOFT PASTEL TINT DISEASE CARDS (~1.85:1 – 2:1 Balanced Ratio) ===== */
+    .cards-grid-surv {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .dash-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 14px 12px;
+      border-radius: 17px;
+      background: linear-gradient(155deg, #ffffff 0%, color-mix(in srgb, var(--nc, #2563eb) 6%, #ffffff) 60%, color-mix(in srgb, var(--nc, #2563eb) 10%, #ffffff) 100%);
+      border: 1.5px solid color-mix(in srgb, var(--nc, #2563eb) 22%, #e2e8f0);
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--nc, #2563eb) 26%, transparent), 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.16s ease;
+      min-height: 142px;
+      min-width: 0;
+    }
+    body.dark .dash-card {
+      background: linear-gradient(155deg, #172236 0%, color-mix(in srgb, var(--nc, #2563eb) 15%, #151e31) 100%);
+      border-color: color-mix(in srgb, var(--nc, #2563eb) 42%, #293548);
+    }
+    .dash-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--nc, #2563eb) 46%, #e2e8f0);
+      box-shadow: 0 14px 26px -10px color-mix(in srgb, var(--nc, #2563eb) 36%, transparent);
+    }
+    .dash-card.summary-tile {
+      --nc: #475569;
+      background: linear-gradient(155deg, #f8fafc 0%, #eef2f7 100%);
+      border: 1.5px dashed #cbd5e1;
+      cursor: default;
+    }
+    body.dark .dash-card.summary-tile {
+      background: linear-gradient(155deg, #1e293b 0%, #151e31 100%);
+      border-color: #3b4b63;
+    }
+    .dash-card.summary-tile:hover { transform: none; box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.12); border-color: #94a3b8; }
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+    }
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .card-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid color-mix(in srgb, var(--nc, #2563eb) 20%, #e2e8f0);
+      box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--nc, #2563eb) 26%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 19px;
+      line-height: 1;
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    }
+    body.dark .card-ico { background: rgba(15, 23, 42, 0.72); border-color: color-mix(in srgb, var(--nc, #2563eb) 40%, #334155); }
+    .card-title {
+      font-size: 13.4px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.24;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-rank {
+      font-size: 10.2px;
+      font-weight: 800;
+      color: var(--nc, #2563eb);
+      background: #ffffff;
+      border: 1px solid color-mix(in srgb, var(--nc, #2563eb) 24%, #e2e8f0);
+      padding: 1.5px 6.5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    body.dark .card-rank { background: rgba(15, 23, 42, 0.65); color: #f8fafc; border-color: color-mix(in srgb, var(--nc, #2563eb) 45%, #334155); }
+    .card-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      margin: 11px 0 8px;
+    }
+    .card-cases {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--nc, #2563eb);
+      line-height: 1.05;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    body.dark .card-cases { color: color-mix(in srgb, var(--nc, #2563eb) 80%, #ffffff); }
+    .card-cases small { font-size: 12px; font-weight: 700; margin-left: 2px; opacity: 0.85; }
+    .card-rate {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid color-mix(in srgb, var(--nc, #2563eb) 20%, #e2e8f0);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    body.dark .card-rate { background: rgba(15, 23, 42, 0.62); border-color: rgba(148, 163, 184, 0.28); color: #e2e8f0; }
+    .card-bar {
+      height: 5.5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid color-mix(in srgb, var(--nc, #2563eb) 14%, #e2e8f0);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      display: flex;
+    }
+    body.dark .card-bar { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.2); }
+    .card-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--nc2, var(--nc, #2563eb)), var(--nc, #2563eb));
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-seg { height: 100%; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.4px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+    .card-foot-emo {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      font-size: 12.5px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .card-foot-val { color: var(--text-sub); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Compact View Mode */
+    body.compact-mode .card-bar,
+    body.compact-mode .card-foot,
+    body.compact-mode .vac-foot { display: none; }
+    body.compact-mode .dash-card { min-height: auto; padding: 11px 13px; }
+    body.compact-mode .vac-card { min-height: auto; padding: 10px 13px; }
+    body.compact-mode .card-metrics { margin: 8px 0 0; }
+    body.compact-mode .card-cases { font-size: 18px; }
+
+    /* Minimal Footer */
+    .portal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Auto-Sync Schedule Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-close {
+      border: none;
+      background: var(--surface-pill);
+      color: var(--text-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .sync-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sync-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sync-time { font-size: 12px; font-weight: 700; color: #ea580c; }
+    .sync-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .sync-src { font-size: 11.2px; color: var(--text-muted); }
+
+    @media (max-width: 1200px) {
+      .chrome-inner { padding: 10px 16px; flex-wrap: wrap; gap: 10px; }
+      .year-selector { order: 3; width: 100%; justify-content: center; }
+      .cards-grid-surv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cards-grid-vac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash-card.summary-tile { grid-column: 1 / -1; min-height: auto; }
+    }
+    @media (max-width: 768px) {
+      .mascot-chip { font-size: 11px; padding: 3px 10px 3px 5px; }
+      .mascot-mini { width: 28px; height: 28px; }
+      .summary-mascot-peek { width: 44px; height: 44px; right: 2px; bottom: -2px; }
+      .top-chrome { position: relative; }
+      .chrome-inner, .toolbar-row .chrome-inner { padding: 9px 12px; gap: 8px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { font-size: 10.8px; }
+      .upd-pill { display: none; }
+      .year-selector { padding: 7px 9px; gap: 5px; border-radius: 13px; justify-content: center; flex-wrap: wrap; }
+      .year-label { font-size: 12px; width: 100%; justify-content: center; }
+      .year-btn { font-size: 11.8px; padding: 5.5px 10px; }
+      .year-btn.active { padding: 5.5px 12px; }
+      .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; width: 100%; padding: 3px; }
+      .nav-tab { padding: 6.5px 3px; font-size: 11px; justify-content: center; gap: 3px; }
+      .nav-ctrls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-left: 0; }
+      .hot-pill, .pill-btn { width: 100%; justify-content: center; padding: 6.5px 8px; font-size: 11.2px; }
+      .search-wrap { grid-column: 1 / 2; width: 100%; }
+      .search-wrap input, .search-wrap input:focus { width: 100%; }
+      #compactToggleBtn { grid-column: 2 / 3; }
+      .canvas-shell { padding: 14px 12px 26px; gap: 18px; }
+      .sec-title { font-size: 15.2px; }
+      .sec-pill { font-size: 11px; padding: 3.5px 10px; }
+      .cards-grid-surv, .cards-grid-vac { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .dash-card.summary-tile { grid-column: auto; min-height: 128px; }
+      .dash-card { padding: 11px 11px 10px; border-radius: 14px; min-height: 128px; }
+      .card-top-left { gap: 7px; }
+      .card-ico { width: 32px; height: 32px; border-radius: 9px; font-size: 16px; }
+      .card-title { font-size: 12px; }
+      .card-rank { display: none; }
+      .card-metrics { flex-direction: column; gap: 2px; margin: 8px 0 6px; }
+      .card-cases { font-size: 17px; }
+      .card-cases small { font-size: 11px; }
+      .card-rate, .card-foot { font-size: 10.2px; }
+      .vac-card { padding: 11px 11px 9px; min-height: auto; }
+      .vac-top { gap: 9px; }
+      .vac-ring, .vac-ring svg { width: 42px; height: 42px; }
+      .vac-ring-emo { font-size: 16px; }
+      .vac-name { font-size: 12.5px; }
+      .vac-pct { font-size: 18px; }
+      .vac-status, .vac-tag { display: none; }
+      .vac-foot { font-size: 10.2px; margin-top: 7px; padding-top: 6px; }
+      .sync-list { grid-template-columns: 1fr; }
+      .portal-foot { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 460px) {
+      .cards-grid-surv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .cards-grid-vac { grid-template-columns: 1fr; }
+      .vac-status, .vac-tag { display: inline-flex; }
+    }
+    @media (max-width: 340px) {
+      .cards-grid-surv { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style id="klsCardPaletteA">
+    /* Option A Tuned: Balanced ~3.5x Dual-Tone Pastel + 2px Border + Colored Glow + Continuous Hover Scale & Wiggle */
+    @keyframes klsCardHoverWiggle {
+      0%, 100% { transform: scale(1.035) translateY(-3px) rotate(0deg); }
+      25%      { transform: scale(1.035) translateY(-3px) rotate(-1.0deg); }
+      50%      { transform: scale(1.035) translateY(-4px) rotate(0.9deg); }
+      75%      { transform: scale(1.035) translateY(-3px) rotate(-0.6deg); }
+    }
+    .vac-card:nth-child(1) { --g1: #bfdbfe; --g2: #e6f0ff; --glow: #60a5fa; --bd: #3b82f6; --sh: rgba(37,99,235,.36); --ang: 135deg; --pos: 92% 14%; }
+    .vac-card:nth-child(2) { --g1: #a7f3d0; --g2: #e3fbf0; --glow: #34d399; --bd: #10b981; --sh: rgba(5,150,105,.36); --ang: 155deg; --pos: 85% 88%; }
+    .vac-card:nth-child(3) { --g1: #fed7aa; --g2: #fff1e2; --glow: #fb923c; --bd: #f97316; --sh: rgba(234,88,12,.36); --ang: 125deg; --pos: 95% 18%; }
+    .vac-card:nth-child(4) { --g1: #fde68a; --g2: #fef7db; --glow: #fbbf24; --bd: #f59e0b; --sh: rgba(217,119,6,.36); --ang: 160deg; --pos: 88% 82%; }
+    .dash-card:nth-child(1)  { --g1: #bae6fd; --g2: #e6f5ff; --glow: #38bdf8; --bd: #0284c7; --sh: rgba(2,132,199,.34); --ang: 135deg; --pos: 90% 15%; }
+    .dash-card:nth-child(2)  { --g1: #fef08a; --g2: #fefbe0; --glow: #facc15; --bd: #eab308; --sh: rgba(234,179,8,.34); --ang: 160deg; --pos: 15% 85%; }
+    .dash-card:nth-child(3)  { --g1: #a5f3fc; --g2: #e2fcfc; --glow: #22d3ee; --bd: #0891b2; --sh: rgba(8,145,178,.34); --ang: 120deg; --pos: 92% 85%; }
+    .dash-card:nth-child(4)  { --g1: #d9f99d; --g2: #f1fcdb; --glow: #a3e635; --bd: #65a30d; --sh: rgba(101,163,13,.34); --ang: 145deg; --pos: 88% 12%; }
+    .dash-card:nth-child(5)  { --g1: #e9d5ff; --g2: #f6eeff; --glow: #c084fc; --bd: #9333ea; --sh: rgba(147,51,234,.34); --ang: 170deg; --pos: 90% 80%; }
+    .dash-card:nth-child(6)  { --g1: #fed7aa; --g2: #feeae6; --glow: #fb7185; --bd: #ea580c; --sh: rgba(234,88,12,.34); --ang: 130deg; --pos: 92% 18%; }
+    .dash-card:nth-child(7)  { --g1: #c7d2fe; --g2: #eceeff; --glow: #818cf8; --bd: #4f46e5; --sh: rgba(79,70,229,.34); --ang: 150deg; --pos: 14% 16%; }
+    .dash-card:nth-child(8)  { --g1: #a7f3d0; --g2: #e4fbf1; --glow: #34d399; --bd: #059669; --sh: rgba(5,150,105,.34); --ang: 125deg; --pos: 90% 82%; }
+    .dash-card:nth-child(9)  { --g1: #fbcfe8; --g2: #ffeff5; --glow: #f472b6; --bd: #db2777; --sh: rgba(219,39,119,.34); --ang: 165deg; --pos: 88% 15%; }
+    .dash-card:nth-child(10) { --g1: #cbd5e1; --g2: #f1f5f9; --glow: #94a3b8; --bd: #64748b; --sh: rgba(51,65,85,.28); --ang: 140deg; --pos: 90% 85%; }
+    .vac-card, .dash-card {
+      background:
+        radial-gradient(circle at var(--pos, 90% 15%), color-mix(in srgb, var(--glow, #60a5fa) 34%, transparent) 0%, transparent 56%),
+        linear-gradient(var(--ang, 145deg), var(--g1, #bfdbfe) 0%, var(--g2, #e6f0ff) 58%, #ffffff 100%) !important;
+      border: 2px solid var(--bd, #3b82f6) !important;
+      box-shadow: 0 11px 24px -8px var(--sh, rgba(37,99,235,.36)), 0 2px 6px rgba(15,23,42,.05) !important;
+      transition: box-shadow .22s ease, border-color .22s ease, transform .22s cubic-bezier(.22,1,.36,1) !important;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .vac-card:hover, .dash-card:hover {
+        animation: klsCardHoverWiggle 0.9s ease-in-out infinite !important;
+        box-shadow: 0 16px 32px -8px var(--sh, rgba(37,99,235,.48)), 0 4px 12px rgba(15,23,42,.08) !important;
+        z-index: 4;
+      }
+    }
+    @media (hover: none) {
+      .vac-card:active, .dash-card:active {
+        transform: scale(0.98) !important;
+      }
+    }
+    button, a, .nav-tab, .year-btn, .hot-pill, .pill-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .exec-modal-body, .modal-box {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .portal-foot {
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 768px) {
+      #portalSearch { font-size: 16px !important; }
+      .exec-modal-box, .modal-box { max-height: 92dvh !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP 2-ROW CRISP WHITE CHROME -->
+  <header class="top-chrome">
+    <div class="header-row">
+      <div class="chrome-inner">
+        <a class="brand" href="index.html" title="สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์">
+          <img src="assets/moph-logo.png" alt="ตรากระทรวงสาธารณสุข" class="brand-logo" width="44" height="44" decoding="async" onerror="this.style.display='none'" />
+          <div class="brand-txt">
+            <h1 class="brand-title">ระบบเฝ้าระวังโรคติดต่อ</h1>
+            <p class="brand-sub">Infectious of Disease Control</p>
+          </div>
+        </a>
+
+        <div class="year-selector" id="yearSelector" role="group" aria-label="เลือกปี พ.ศ."></div>
+
+        <div class="header-util">
+          <span class="upd-pill" id="latestUpdatePill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span id="latestUpdateTxt">ข้อมูลอัปเดตล่าสุด: พ.ศ. 2569</span>
+          </span>
+          <button type="button" class="icon-btn" id="bellBtn" aria-label="การแจ้งเตือนเฝ้าระวัง" title="สรุปกลุ่มโรคเด่นประจำปี">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="gearBtn" aria-label="ตั้งค่าและเครื่องมือ" title="ตั้งค่าและตารางซิงก์อัตโนมัติ">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <div class="popover" id="bellPopover"></div>
+          <div class="popover" id="gearPopover">
+            <div class="pop-title"><span>⚙️ ตั้งค่าระบบพอร์ทัล</span></div>
+            <button type="button" class="pop-item" id="toggleDarkBtn"><span>🌙 สลับโหมดมืด / สว่าง</span><span id="darkStateTag">สว่าง</span></button>
+            <button type="button" class="pop-item" id="openSyncBtn"><span>⚡ ตารางซิงก์อัตโนมัติ (13 ระบบ)</span><span>→</span></button>
+            <div class="pop-meta" id="popDateMeta">สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์ · Portal v2.5.6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="chrome-inner">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" class="nav-tab active" data-tab="home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+            <span>หน้าหลัก</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="surv">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5.5" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/><circle cx="10.2" cy="10.6" r="1.1" fill="#bbf7d0"/><circle cx="14" cy="13.2" r="0.9" fill="#bbf7d0"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5" stroke="#16a34a" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="2.5" r="1.2" fill="#22c55e"/><circle cx="12" cy="21.5" r="1.2" fill="#22c55e"/><circle cx="2.5" cy="12" r="1.2" fill="#22c55e"/><circle cx="21.5" cy="12" r="1.2" fill="#22c55e"/></svg>
+            <span>กลุ่มโรค (9)</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="vac">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></svg>
+            <span>วัคซีน (4)</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+            <span>ทั้งหมด (13)</span>
+          </button>
+        </div>
+
+        <div class="nav-ctrls">
+          <button type="button" class="hot-pill active" id="sortHotBtn">
+            <span>🔥</span><span>เรียงตามยอดป่วยจริง</span>
+          </button>
+          <button type="button" class="pill-btn" id="sortDirBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="M3 16l4 4 4-4"/><path d="M17 20V4"/><path d="M13 8l4-4 4 4"/></svg>
+            <span id="sortDirTxt">เรียงผู้ป่วยมาก → น้อย</span>
+          </button>
+          <div class="search-wrap">
+            <span class="search-ico">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="portalSearch" placeholder="ค้นหาโรค..." autocomplete="off" />
+            <button type="button" class="search-clear" id="clearSearch">✕</button>
+          </div>
+          <button type="button" class="pill-btn" id="compactToggleBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
+            <span id="compactToggleTxt">แสดงผลแบบย่อ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CANVAS: VACCINES FIRST (4) -> SURVEILLANCE SECOND (9) -->
+  <main class="canvas-shell">
+    <div class="nodata-note" id="noDataNote">
+      <span id="noDataNoteTxt">ยังไม่มีข้อมูลรายงานโรคติดต่อสำหรับปีที่เลือก</span>
+      <button type="button" class="nodata-back" id="noDataBackBtn">กลับไปดูปี พ.ศ. 2569</button>
+    </div>
+
+    <section class="sec-block" id="secVaccine">
+      <div class="sec-head-row">
+        <div class="sec-head-left">
+          <h2 class="sec-title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></svg>
+            <span>ความครอบคลุมวัคซีน (4 ระบบ)</span>
+          </h2>
+          <span class="sec-pill">🎯 เป้าหมายมาตรฐาน <b>≥ 95%</b> • ข้อมูล HDC &amp; สปสช.</span>
+        </div>
+        <div class="sec-head-right">
+          <button type="button" class="exec-trigger-btn vac" id="openVacExecBtn">📑 สรุปผู้บริหาร (วัคซีน)</button>
+          <div class="mascot-chip" title="น้องขวดวัคซีนกาฬสินธุ์">
+            <img src="assets/mascot-vial.png" alt="มาสคอตขวดวัคซีน" class="mascot-mini" width="34" height="38" decoding="async" onerror="this.style.display='none'" />
+            <span>น้องวัคซีนพร้อมปกป้องทุกวัย!</span>
+            <span class="sparkle-dot">✨</span>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid-vac" id="vacCardsGrid"></div>
+    </section>
+
+    <section class="sec-block" id="secSurveillance">
+      <div class="sec-head-row">
+        <div class="sec-head-left">
+          <h2 class="sec-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5.5" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/><circle cx="10.2" cy="10.6" r="1.1" fill="#bbf7d0"/><circle cx="14" cy="13.2" r="0.9" fill="#bbf7d0"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5" stroke="#16a34a" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="2.5" r="1.2" fill="#22c55e"/><circle cx="12" cy="21.5" r="1.2" fill="#22c55e"/><circle cx="2.5" cy="12" r="1.2" fill="#22c55e"/><circle cx="21.5" cy="12" r="1.2" fill="#22c55e"/></svg>
+            <span>เฝ้าระวังโรคติดต่อ (9 กลุ่มโรค)</span>
+          </h2>
+          <span class="sec-pill" id="survSummaryPill">กำลังโหลดสรุปข้อมูล...</span>
+        </div>
+        <div class="sec-head-right">
+          <button type="button" class="exec-trigger-btn surv" id="openSurvExecBtn">📑 สรุปผู้บริหาร (9 กลุ่มโรค)</button>
+          <div class="mascot-chip pink" title="น้องพยาบาลเฝ้าระวังโรค">
+            <img src="assets/mascot-nurse.png" alt="มาสคอตพยาบาล" class="mascot-mini delay" width="34" height="56" decoding="async" onerror="this.style.display='none'" />
+            <span>ดูแลเฝ้าระวังครบทั้ง 9 กลุ่มโรคแล้วค่ะ</span>
+            <span class="sparkle-dot d2">💗</span>
+          </div>
+        </div>
+      </div>
+      <div class="cards-grid-surv" id="survCardsGrid"></div>
+    </section>
+
+    <div class="cute-footer-bar">
+      <img src="assets/mascot-nurse.png" alt="" width="38" height="63" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+      <span>สร้างภูมิคุ้มกัน เฝ้าระวังทันท่วงที เพื่อสุขภาพที่ดีกว่าของคนกาฬสินธุ์</span>
+      <span class="sparkle-dot">💖</span>
+      <img src="assets/mascot-vial.png" alt="" width="38" height="43" loading="lazy" decoding="async" style="animation-delay:1s" onerror="this.style.display='none'" />
+    </div>
+
+    <footer class="portal-foot">
+      <span>🏥 กลุ่มงานควบคุมโรคติดต่อ สำนักงานสาธารณสุขจังหวัดกาฬสินธุ์ · รายงาน 506 / DDC DVIS3 &amp; MOPH HDC</span>
+      <span id="portalVer">Portal v2.5.6 · 4 ระบบวัคซีน + 9 กลุ่มโรคเฝ้าระวัง ✨</span>
+    </footer>
+  </main>
+
+  <!-- EXECUTIVE SUMMARY MODAL 1: VACCINE COVERAGE (4 SYSTEMS) -->
+  <div class="exec-modal-backdrop" id="vacExecModal" role="dialog" aria-modal="true" aria-labelledby="vacExecTitle">
+    <div class="exec-modal-box">
+      <div class="exec-modal-head vac">
+        <div class="exec-head-left">
+          <img src="assets/mascot-vial.png" alt="" class="exec-head-mascot" onerror="this.style.display='none'" />
+          <div>
+            <h3 id="vacExecTitle">📑 สรุปข้อมูลผู้บริหาร · ความครอบคลุมวัคซีน (4 ระบบ)</h3>
+            <p id="vacExecSub">จังหวัดกาฬสินธุ์ · กำลังโหลด...</p>
+          </div>
+        </div>
+        <button type="button" class="exec-close-btn" data-close-exec="vacExecModal">✕</button>
+      </div>
+      <div class="exec-modal-body" id="vacExecBody"></div>
+      <div class="exec-modal-foot">
+        <span style="font-size:11.2px;color:var(--text-muted)">🏥 สสจ.กาฬสินธุ์ · ฐานข้อมูล MOPH HDC &amp; สปสช.</span>
+        <div class="exec-foot-actions">
+          <button type="button" class="exec-act-btn line" id="copyVacExecLine">📋 คัดลอกสรุปส่ง LINE</button>
+          <button type="button" class="exec-act-btn" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff" data-copy-img="vacExecModal">🖼️ คัดลอกรูปภาพ</button>
+          <button type="button" class="exec-act-btn print" data-print-exec="vacExecModal">🖨️ พิมพ์รายงาน / PDF</button>
+          <button type="button" class="exec-act-btn close" data-close-exec="vacExecModal">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY MODAL 2: COMMUNICABLE DISEASE SURVEILLANCE (9 GROUPS) -->
+  <div class="exec-modal-backdrop" id="survExecModal" role="dialog" aria-modal="true" aria-labelledby="survExecTitle">
+    <div class="exec-modal-box">
+      <div class="exec-modal-head surv">
+        <div class="exec-head-left">
+          <img src="assets/mascot-nurse.png" alt="" class="exec-head-mascot" onerror="this.style.display='none'" />
+          <div>
+            <h3 id="survExecTitle">📑 สรุปข้อมูลผู้บริหาร · เฝ้าระวังโรคติดต่อ (9 กลุ่มโรค)</h3>
+            <p id="survExecSub">จังหวัดกาฬสินธุ์ · กำลังโหลด...</p>
+          </div>
+        </div>
+        <button type="button" class="exec-close-btn" data-close-exec="survExecModal">✕</button>
+      </div>
+      <div class="exec-modal-body" id="survExecBody"></div>
+      <div class="exec-modal-foot">
+        <span style="font-size:11.2px;color:var(--text-muted)">🏥 สสจ.กาฬสินธุ์ · รายงาน 506 / DDC DVIS3</span>
+        <div class="exec-foot-actions">
+          <button type="button" class="exec-act-btn line" id="copySurvExecLine">📋 คัดลอกสรุปส่ง LINE</button>
+          <button type="button" class="exec-act-btn" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff" data-copy-img="survExecModal">🖼️ คัดลอกรูปภาพ</button>
+          <button type="button" class="exec-act-btn print" data-print-exec="survExecModal">🖨️ พิมพ์รายงาน / PDF</button>
+          <button type="button" class="exec-act-btn close" data-close-exec="survExecModal">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO-SYNC SCHEDULE MODAL -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-head">
+        <h3 id="syncModalTitle">⚡ ตารางดึงข้อมูลอัตโนมัติทุกวัน (ครบ 13 ระบบ)</h3>
+        <div style="display:inline-flex;align-items:center;gap:8px">
+          <button type="button" class="exec-act-btn" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;padding:5.5px 12px;font-size:11.5px" data-copy-img="syncModal">🖼️ คัดลอกรูปภาพ</button>
+          <button type="button" class="modal-close" id="closeSyncModal">✕</button>
+        </div>
+      </div>
+      <div class="sync-list">
+        <div class="sync-card" style="border-left-color:#2563eb">
+          <span class="sync-time">🕒 08:45 น. (ทุกวัน)</span>
+          <span class="sync-name">เฝ้าระวังโรคติดต่อครบทั้ง 9 กลุ่มโรค</span>
+          <span class="sync-src">DDC Tableau DVIS3 (18 อำเภอ / 134 ตำบล / หมู่บ้าน)</span>
+        </div>
+        <div class="sync-card" style="border-left-color:#059669">
+          <span class="sync-time">🕒 09:00 น. (รอบต้น)</span>
+          <span class="sync-name">ความครอบคลุมวัคซีน MMR2 &amp; PCV</span>
+          <span class="sync-src">MOPH HDC API (ผ่าน Thailand VPN)</span>
+        </div>
+        <div class="sync-card" style="border-left-color:#d95d1e">
+          <span class="sync-time">🕒 09:00 น. (ต่อเนื่อง)</span>
+          <span class="sync-name">ความครอบคลุมวัคซีนพื้นฐาน EPI 22 เข็ม</span>
+          <span class="sync-src">HDC รายงาน 1.1 + 2.1 + ซิงก์ VPD_VAC_REF</span>
+        </div>
+        <div class="sync-card" style="border-left-color:#ca8a04">
+          <span class="sync-time">🕒 10:00 น. (ทุกวัน)</span>
+          <span class="sync-name">วัคซีนไข้หวัดใหญ่ตามฤดูกาล 7 กลุ่มเสี่ยง</span>
+          <span class="sync-src">NHSO BI Cloud + อัปเดตสรุปพอร์ทัลกลาง</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/portal-summary.js?v=2.15.46"></script>
+  <script>
+    const APP_VERSION = 'v2.5.6';
+    (function(){
+      const SVG = {
+        calendar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+      };
+
+      function buildVacRingSvg(pct, color){
+        const r = 23, circ = 2 * Math.PI * r;
+        const clamped = pct !== null ? Math.max(0, Math.min(100, pct)) : 0;
+        const dash = (clamped / 100) * circ;
+        const trackCol = document.body.classList.contains("dark") ? "#263449" : "#e8edf4";
+        return `<svg viewBox="0 0 56 56" aria-hidden="true">` +
+          `<circle cx="28" cy="28" r="${r}" fill="none" stroke="${trackCol}" stroke-width="4.8"/>` +
+          (pct !== null ? `<circle cx="28" cy="28" r="${r}" fill="none" stroke="${color}" stroke-width="4.8" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"/>` : "") +
+        `</svg>`;
+      }
+
+      const DISEASE_EMOJIS = {
+        "ไข้หวัดใหญ่": "🤧", "ปอดอักเสบ": "🫁", "ปอดบวม": "🫁", "โควิด-19": "🦠", "COVID-19": "🦠", "ไวรัส RSV": "🍼", "RSV": "🍼", "ไข้ดำแดง": "🤒", "ลีเจียนแนร์": "🚿",
+        "อุจจาระร่วงเฉียบพลัน": "🚽", "อุจจาระร่วง": "🚽", "ตาแดง": "👁️", "ไข้ไม่ทราบสาเหตุ": "🌡️",
+        "อาหารเป็นพิษ": "🍱", "อหิวาตกโรค": "🚰", "บิดชิเกลลา": "🧻", "บิด": "🔬", "ไทฟอยด์": "🍲", "พาราไทฟอยด์": "🥣", "พยาธิใบไม้ตับ": "🐟", "เห็ด": "🍄", "ตับอักเสบเอ": "🅰️", "ตับอักเสบอี": "🧫",
+        "มือ เท้า ปาก": "🖐️", "HFMD": "🖐️", "เมลิออยโดสิส": "🌱", "ไข้ดิน": "🌱", "เอนเทอโรไวรัส": "🥵", "โรคเรื้อน": "🩹",
+        "ซิฟิลิส": "🎗️", "หนองในเทียม": "🧫", "หนองใน": "🔬", "หูดหงอนไก่": "🌸", "เริม": "🔥", "ตับอักเสบบี": "🅱️", "ตับอักเสบซี": "🧪", "ตับอักเสบดี": "💉",
+        "ไข้เด็งกี": "🦟", "ไข้เลือดออก": "🩸", "ชิคุนกุนยา": "🦴", "ซิกา": "🤰", "สครับไทฟัส": "🕷️", "มาลาเรีย": "🌿",
+        "สุกใส": "🫧", "อีสุกอีใส": "🫧", "คางทูม": "🥴", "หัดเยอรมัน": "🌺", "หัด": "🔴", "คอตีบ": "🧣", "ไอกรน": "😮‍💨", "บาดทะยัก": "🛡️",
+        "ฉี่หนู": "🐀", "Leptospirosis": "🐀", "ไข้หูดับ": "🐷", "พิษสุนัขบ้า": "🐕", "แอนแทรกซ์": "🐄",
+        "ไข้สมองอักเสบ": "🧠", "เยื่อหุ้มสมองอักเสบ": "🤕", "ไข้กาฬหลังแอ่น": "⚡"
+      };
+      function getEmoji(txt, fallback){
+        const s = String(txt || "");
+        for (const k of Object.keys(DISEASE_EMOJIS)) { if (s.includes(k)) return DISEASE_EMOJIS[k]; }
+        return fallback || "🦠";
+      }
+
+      const VAC_SYSTEMS = [
+        { id: "mmr2", vacKey: "mmr2", emoji: "🛡️", label: "วัคซีน MMR2",  tag: "เข็ม 2 · 1 ปี 6 ด.", color: "#2563eb", soft: "#dbeafe", href: "dashboard.html",    sub: "หัด-คางทูม-หัดเยอรมัน", kw: "mmr2 หัด คางทูม หัดเยอรมัน วัคซีน" },
+        { id: "pcv",  vacKey: "pcv",  emoji: "👶", label: "วัคซีน PCV",   tag: "2 & 4 เดือน",        color: "#059669", soft: "#dcfce7", href: "PCVdashboard.html", sub: "ป้องกันปอดอักเสบเด็กเล็ก", kw: "pcv ปอดอักเสบ นิวโมคอคคัส เด็กเล็ก" },
+        { id: "epi",  vacKey: "dtp4", emoji: "📋", label: "EPI 22 เข็ม",  tag: "R-Score จังหวัด",    color: "#d95d1e", soft: "#ffedd5", href: "EPIdashboard.html", sub: "วัคซีนพื้นฐาน 22 เข็ม", kw: "epi วัคซีนพื้นฐาน 22 เข็ม r-score bcg hbv dtp opv rota je" },
+        { id: "flu",  vacKey: "flu",  emoji: "💉", label: "ไข้หวัดใหญ่",  tag: "7 กลุ่มเสี่ยง",       color: "#ca8a04", soft: "#fef3c7", href: "Fludashboard.html", sub: "ตามฤดูกาล (สปสช.)", kw: "flu ไข้หวัดใหญ่ 7 กลุ่มเสี่ยง สปสช" }
+      ];
+
+      const SURV_GROUPS = [
+        { id: "resp",      order: 5, emoji: "😷", label: "โรคระบบทางเดินหายใจ",     color: "#2563eb", grad: "#60a5fa", soft: "#dbeafe", href: "Respdashboard.html",     kw: "respiratory ทางเดินหายใจ ไข้หวัดใหญ่ ปอดอักเสบ ปอดบวม โควิด covid-19 rsv ไข้ดำแดง ลีเจียนแนร์" },
+        { id: "syndromic", order: 9, emoji: "🌡️", label: "กลุ่มอาการและโรคอื่นๆ",   color: "#ca8a04", grad: "#facc15", soft: "#fef3c7", href: "Syndromicdashboard.html", kw: "syndromic กลุ่มอาการ อุจจาระร่วงเฉียบพลัน ตาแดงไวรัส ไข้ไม่ทราบสาเหตุ fuo" },
+        { id: "food",      order: 4, emoji: "💧", label: "โรคทางเดินอาหารและน้ำ",   color: "#0891b2", grad: "#22d3ee", soft: "#cffafe", href: "FoodWaterdashboard.html", kw: "food water อาหารและน้ำ อาหารเป็นพิษ อหิวาตกโรค บิด ไทฟอยด์ พยาธิใบไม้ตับ เห็ดพิษ ตับอักเสบเอ" },
+        { id: "contact",   order: 6, emoji: "🖐️", label: "โรคติดเชื้อจากการสัมผัส", color: "#b45309", grad: "#eab308", soft: "#fef3c7", href: "Contactdashboard.html",  kw: "contact สัมผัส มือเท้าปาก hfmd เมลิออยโดสิส ไข้ดิน เอนเทอโรไวรัส โรคเรื้อน" },
+        { id: "sti",       order: 7, emoji: "🎗️", label: "โรคติดต่อทางเพศสัมพันธ์", color: "#7c3aed", grad: "#a855f7", soft: "#f3e8ff", href: "STIdashboard.html",      kw: "sti เพศสัมพันธ์ ซิฟิลิส หนองใน หนองในเทียม แผลริมอ่อน ฝีมะม่วง เริม หูดหงอนไก่ ตับอักเสบบี ซี ดี" },
+        { id: "vector",    order: 2, emoji: "🦟", label: "โรคติดเชื้อนำโดยแมลง",    color: "#d95d1e", grad: "#f97316", soft: "#ffedd5", href: "Vectordashboard.html",   kw: "vector แมลง ไข้เลือดออก ไข้เด็งกี dhf dss df ชิคุนกุนยา ซิกา มาลาเรีย สครับไทฟัส เท้าช้าง ลิชมาเนีย" },
+        { id: "vpd",       order: 1, emoji: "🩺", label: "ป้องกันด้วยวัคซีน (VPD)", color: "#4f46e5", grad: "#818cf8", soft: "#e0e7ff", href: "VPDdashboard.html",      kw: "vpd วัคซีน หัด ไอกรน คอตีบ คางทูม หัดเยอรมัน บาดทะยัก โปลิโอ สุกใส อีสุกอีใส je" },
+        { id: "zoonosis",  order: 3, emoji: "🐾", label: "โรคติดต่อสัตว์สู่คน",     color: "#059669", grad: "#34d399", soft: "#dcfce7", href: "Zoonosisdashboard.html", kw: "zoonosis สัตว์สู่คน เลปโตสไปโรซิส ฉี่หนู ไข้หูดับ พิษสุนัขบ้า แอนแทรกซ์ บรูเซลโลสิส ทริคิโนสิส" },
+        { id: "cns",       order: 8, emoji: "🧠", label: "โรคระบบประสาทส่วนกลาง",   color: "#db2777", grad: "#f472b6", soft: "#fce7f3", href: "CNSdashboard.html",      kw: "cns ระบบประสาท ไข้กาฬหลังแอ่น ไข้สมองอักเสบ เยื่อหุ้มสมองอักเสบ" }
+      ];
+
+      const S = window.KALASIN_PORTAL_SUMMARY || {};
+      const YEARS = (Array.isArray(S.years) && S.years.length) ? S.years : ["2568", "2569", "2570"];
+      const LATEST_YEAR = S.latestYear || "2569";
+
+      let curYear = LATEST_YEAR;
+      let curTab = "home"; // Default: Vaccines (4) FIRST -> Surveillance (9) SECOND
+      let sortMode = "desc";
+      let searchQ = "";
+      let compactMode = false;
+
+      function yearHasData(y){
+        if (!S.surveillance) return y === "2568" || y === "2569";
+        return Object.values(S.surveillance).some(g => g.byYear && g.byYear[y]);
+      }
+
+      function getSurvSnap(id, yr){
+        const g = S.surveillance && S.surveillance[id];
+        if (!g) return { cases: 0, rate: 0, topDisease: "-", noData: true };
+        if (g.byYear && g.byYear[yr]) return Object.assign({}, g.byYear[yr], { noData: false });
+        if (g.byYear) return { cases: 0, rate: 0, topDisease: "-", noData: true };
+        return { cases: g.cases || 0, rate: g.rate || 0, topDisease: g.topDisease || "-", noData: false };
+      }
+
+      function getVacSnap(vacKey, yr){
+        const v = S.vaccine && S.vaccine[vacKey];
+        if (!v) return null;
+        if (v.byYear && v.byYear[yr]) return v.byYear[yr];
+        return v;
+      }
+
+      function renderYearBar(){
+        const box = document.getElementById("yearSelector");
+        let html = `<span class="year-label">${SVG.calendar}<span>เลือกปี พ.ศ. :</span></span>`;
+        YEARS.forEach(y => {
+          const has = yearHasData(y);
+          const isAct = String(y) === String(curYear);
+          if (!has) {
+            html += `<button type="button" class="year-btn locked${isAct ? " active" : ""}" data-yr="${y}">${SVG.lock}<span>พ.ศ. ${y}</span><span class="year-tag">ยังไม่มีข้อมูล</span></button>`;
+          } else {
+            html += `<button type="button" class="year-btn${isAct ? " active" : ""}" data-yr="${y}">${isAct ? SVG.check : ""}<span>พ.ศ. ${y}</span></button>`;
+          }
+        });
+        box.innerHTML = html;
+        box.querySelectorAll("[data-yr]").forEach(btn => {
+          btn.onclick = () => { curYear = btn.getAttribute("data-yr"); renderAll(); };
+        });
+
+        const updEl = document.getElementById("latestUpdateTxt");
+        const updPill = document.getElementById("latestUpdatePill");
+        if (updEl) updEl.textContent = `ข้อมูลอัปเดตล่าสุด: พ.ศ. ${LATEST_YEAR}`;
+        if (updPill && S.datecom) updPill.title = `อัปเดตข้อมูลเมื่อ ${S.datecom}`;
+        const pm = document.getElementById("popDateMeta");
+        if (pm && S.datecom) pm.textContent = `อัปเดตล่าสุด: ${S.datecom} · Portal ${APP_VERSION}`;
+      }
+
+      function renderBellPopover(items){
+        const pop = document.getElementById("bellPopover");
+        const top4 = [...items].filter(x => x.cases > 0).sort((a, b) => b.cases - a.cases).slice(0, 4);
+        pop.innerHTML =
+          `<div class="pop-title"><span>🔔 กลุ่มโรคพบสูงสุด (พ.ศ. ${curYear})</span></div>` +
+          (top4.length
+            ? top4.map(g => `<a class="pop-item" href="${g.href}"><span>${g.emoji} ${g.label}</span><b style="color:${g.color}">${g.cases.toLocaleString()} ราย</b></a>`).join("")
+            : `<div class="pop-meta">ยังไม่มีรายงานผู้ป่วยในปี พ.ศ. ${curYear}</div>`) +
+          `<div class="pop-meta">ข้อมูล DDC DVIS3 จ.กาฬสินธุ์ · ${S.datecom || ("พ.ศ. " + LATEST_YEAR)}</div>`;
+      }
+
+      function renderAll(){
+        renderYearBar();
+        const hasYr = yearHasData(curYear);
+        const nd = document.getElementById("noDataNote");
+        if (nd) {
+          nd.classList.toggle("show", !hasYr);
+          document.getElementById("noDataNoteTxt").textContent = `ยังไม่มีข้อมูลรายงานโรคติดต่อสำหรับปี พ.ศ. ${curYear} ในระบบ DDC DVIS3`;
+          document.getElementById("noDataBackBtn").textContent = `กลับไปดูข้อมูลปี พ.ศ. ${LATEST_YEAR}`;
+        }
+
+        const q = searchQ.trim().toLowerCase();
+        document.getElementById("clearSearch").style.display = q ? "block" : "none";
+
+        // 1. Vaccine cards (compact balanced SVG rings)
+        let vacList = VAC_SYSTEMS.slice();
+        if (q) vacList = vacList.filter(v => (v.label + " " + v.sub + " " + v.tag + " " + v.kw).toLowerCase().includes(q));
+        const vacGrid = document.getElementById("vacCardsGrid");
+        vacGrid.innerHTML = vacList.length ? vacList.map(v => {
+          const snap = getVacSnap(v.vacKey, curYear);
+          const pct = snap && typeof snap.provPct === "number" && snap.provPct > 0 ? snap.provPct : null;
+          const fyStr = snap && snap.fiscalYear ? `ปีงบฯ ${snap.fiscalYear}` : "";
+          const footTxt = snap && snap.qLabel ? `${fyStr ? fyStr + " · " : ""}${snap.qLabel}` : v.sub;
+          const statusCls = pct !== null && pct >= 95 ? "ok" : "warn";
+          const statusLbl = pct !== null && pct >= 95 ? "✓ ผ่าน 95%" : "เป้า 95%";
+          return `<a class="vac-card" href="${v.href}" style="--nc:${v.color};--ns:${v.soft}">` +
+            `<div class="vac-top">` +
+              `<div class="vac-ring">${buildVacRingSvg(pct, v.color)}<span class="vac-ring-emo">${v.emoji}</span></div>` +
+              `<div class="vac-main">` +
+                `<div class="vac-titlerow"><span class="vac-name">${v.label}</span><span class="vac-status ${statusCls}">${statusLbl}</span></div>` +
+                `<div class="vac-metrow"><span class="vac-pct">${pct !== null ? pct.toFixed(1) + '<small>%</small>' : 'เปิดดู'}</span><span class="vac-tag">${v.tag}</span></div>` +
+              `</div>` +
+            `</div>` +
+            `<div class="vac-foot"><span>${footTxt}</span><span class="vac-go">ดูข้อมูล →</span></div>` +
+          `</a>`;
+        }).join("") : `<div style="grid-column:1/-1;background:var(--surface);border:1px dashed var(--border);border-radius:14px;padding:20px;text-align:center;color:var(--text-muted);font-size:13.5px">ไม่พบระบบวัคซีนที่ตรงกับคำค้นหา</div>`;
+
+        // 2. Surveillance cards (3x3)
+        let survList = SURV_GROUPS.map(g => {
+          const snap = getSurvSnap(g.id, curYear);
+          return Object.assign({}, g, {
+            cases: Number(snap.cases || 0),
+            rate: Number(snap.rate || 0),
+            topDisease: snap.topDisease || "-",
+            noData: !!snap.noData
+          });
+        });
+
+        renderBellPopover(survList);
+
+        const totCases = survList.reduce((s, x) => s + x.cases, 0);
+        const rated = survList.filter(x => !x.noData);
+        const avgRate = rated.length ? (rated.reduce((s, x) => s + x.rate, 0) / rated.length) : 0;
+        document.getElementById("survSummaryPill").innerHTML =
+          `รวม <b>${totCases.toLocaleString()} ราย</b> • อัตราเฉลี่ย: <b>${avgRate.toFixed(1)} /แสน</b> • ข้อมูลปี พ.ศ. ${curYear}`;
+
+        if (q) survList = survList.filter(g => (g.label + " " + g.topDisease + " " + g.kw).toLowerCase().includes(q));
+
+        const maxCases = Math.max(1, ...survList.map(x => x.cases));
+        if (sortMode === "desc") survList.sort((a, b) => (b.cases - a.cases) || (a.order - b.order));
+        else if (sortMode === "asc") survList.sort((a, b) => (a.cases - b.cases) || (a.order - b.order));
+        else survList.sort((a, b) => a.order - b.order);
+
+        const survGrid = document.getElementById("survCardsGrid");
+        if (!survList.length) {
+          survGrid.innerHTML = `<div style="grid-column:1/-1;background:var(--surface);border:1px dashed var(--border);border-radius:16px;padding:28px;text-align:center;color:var(--text-muted);font-size:14px">ไม่พบกลุ่มโรคที่ตรงกับคำค้นหา "<b>${searchQ.replace(/</g,'&lt;')}</b>"</div>`;
+        } else {
+          const cardsHtml = survList.map((g, idx) => {
+            const barW = g.cases > 0 ? Math.max(4, Math.min(100, Math.round(Math.pow(g.cases / maxCases, 0.72) * 100))) : 0;
+            const fmtTop = String(g.topDisease || "-").replace(/\((\d[\d,]*)\)$/, "($1)");
+            const topEmo = getEmoji(g.topDisease, g.emoji);
+            const footHtml = g.noData
+              ? `<span>สถานะ:</span><span class="card-foot-val">ยังไม่มีข้อมูลปี ${curYear}</span>`
+              : (g.topDisease && g.topDisease !== "-"
+                ? `<span class="card-foot-emo">${topEmo}</span><span class="card-foot-val">${fmtTop}</span>`
+                : `<span>สถานะ:</span><span class="card-foot-val">ไม่พบรายงานผู้ป่วย</span>`);
+            return `<a class="dash-card" href="${g.href}" style="--nc:${g.color};--nc2:${g.grad};--ns:${g.soft}">` +
+              `<span class="card-corner-spark">✨</span>` +
+              `<div class="card-top-row">` +
+                `<div class="card-top-left">` +
+                  `<span class="card-ico">${g.emoji}</span>` +
+                  `<span class="card-title">${g.label}</span>` +
+                `</div>` +
+                `<span class="card-rank">#${idx + 1}</span>` +
+              `</div>` +
+              `<div class="card-metrics">` +
+                `<span class="card-cases">${g.cases.toLocaleString()}<small>ราย</small></span>` +
+                `<span class="card-rate">${g.rate.toFixed(1)} /แสน</span>` +
+              `</div>` +
+              `<div class="card-bar"><div class="card-fill" style="width:${barW}%"></div></div>` +
+              `<div class="card-foot">${footHtml}</div>` +
+            `</a>`;
+          }).join("");
+
+          // Balanced 10th Summary Tile completing the 5x2 grid (hidden during search)
+          let summaryTileHtml = "";
+          if (!q && survList.length === 9) {
+            const topSegs = [...survList].sort((a, b) => b.cases - a.cases).filter(x => x.cases > 0);
+            const segTotal = Math.max(1, totCases);
+            const stackHtml = topSegs.length
+              ? topSegs.map(x => `<div class="card-seg" style="width:${Math.max(2, x.cases / segTotal * 100).toFixed(1)}%;background:${x.color}"></div>`).join("")
+              : `<div class="card-seg" style="width:100%;background:#cbd5e1"></div>`;
+            summaryTileHtml =
+              `<div class="dash-card summary-tile">` +
+                `<div class="card-top-row">` +
+                  `<div class="card-top-left">` +
+                    `<span class="card-ico">📊</span>` +
+                    `<span class="card-title">รวมทั้ง 9 กลุ่มโรค</span>` +
+                  `</div>` +
+                  `<span class="card-rank">ปี ${curYear}</span>` +
+                `</div>` +
+                `<div class="card-metrics">` +
+                  `<span class="card-cases" style="color:var(--text-main)">${totCases.toLocaleString()}<small>ราย</small></span>` +
+                  `<span class="card-rate">เฉลี่ย ${avgRate.toFixed(1)} /แสน</span>` +
+                `</div>` +
+                `<div class="card-bar">${stackHtml}</div>` +
+                `<div class="card-foot"><span class="card-foot-val">พบรายงาน ${topSegs.length}/9 กลุ่มโรค</span></div>` +
+                `<img src="assets/mascot-nurse.png" alt="" class="summary-mascot-peek" onerror="this.style.display='none'" />` +
+              `</div>`;
+          }
+          survGrid.innerHTML = cardsHtml + summaryTileHtml;
+        }
+
+        // Section visibility
+        const showVac = curTab === "vac" || curTab === "all" || curTab === "home" || (!!q && vacList.length > 0);
+        const showSurv = curTab === "surv" || curTab === "all" || curTab === "home" || (!!q && survList.length > 0);
+        document.getElementById("secVaccine").style.display = showVac ? "" : "none";
+        document.getElementById("secSurveillance").style.display = showSurv ? "" : "none";
+
+        document.querySelectorAll("[data-tab]").forEach(t => t.classList.toggle("active", t.getAttribute("data-tab") === curTab));
+        document.getElementById("sortHotBtn").classList.toggle("active", sortMode !== "order");
+        document.getElementById("sortDirTxt").textContent = sortMode === "desc" ? "เรียงผู้ป่วยมาก → น้อย" : (sortMode === "asc" ? "เรียงผู้ป่วยน้อย → มาก" : "เรียงตามหมวด 1 → 9");
+        document.body.classList.toggle("compact-mode", compactMode);
+        document.getElementById("compactToggleBtn").classList.toggle("active", compactMode);
+        document.getElementById("compactToggleTxt").textContent = compactMode ? "แสดงผลแบบเต็ม" : "แสดงผลแบบย่อ";
+      }
+
+      document.querySelectorAll("[data-tab]").forEach(t => {
+        t.onclick = () => { curTab = t.getAttribute("data-tab"); renderAll(); };
+      });
+      document.getElementById("sortHotBtn").onclick = () => { sortMode = "desc"; renderAll(); };
+      document.getElementById("sortDirBtn").onclick = () => {
+        sortMode = sortMode === "desc" ? "asc" : (sortMode === "asc" ? "order" : "desc");
+        renderAll();
+      };
+      document.getElementById("compactToggleBtn").onclick = () => { compactMode = !compactMode; renderAll(); };
+      document.getElementById("noDataBackBtn").onclick = () => { curYear = LATEST_YEAR; renderAll(); };
+
+      const sIn = document.getElementById("portalSearch");
+      sIn.addEventListener("input", () => { searchQ = sIn.value || ""; renderAll(); });
+      document.getElementById("clearSearch").onclick = () => { searchQ = ""; sIn.value = ""; renderAll(); sIn.focus(); };
+
+      const bellPop = document.getElementById("bellPopover");
+      const gearPop = document.getElementById("gearPopover");
+      document.getElementById("bellBtn").onclick = e => { e.stopPropagation(); gearPop.classList.remove("open"); bellPop.classList.toggle("open"); };
+      document.getElementById("gearBtn").onclick = e => { e.stopPropagation(); bellPop.classList.remove("open"); gearPop.classList.toggle("open"); };
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".header-util")) { bellPop.classList.remove("open"); gearPop.classList.remove("open"); }
+      });
+
+      function applyDark(isDark){
+        document.body.classList.toggle("dark", isDark);
+        document.getElementById("darkStateTag").textContent = isDark ? "มืด" : "สว่าง";
+        localStorage.setItem("kls_portal_dark", isDark ? "1" : "0");
+      }
+      if (localStorage.getItem("kls_portal_dark") === "1") applyDark(true);
+      document.getElementById("toggleDarkBtn").onclick = () => { applyDark(!document.body.classList.contains("dark")); renderAll(); };
+
+      // ===== SEPARATE EXECUTIVE SUMMARY MODALS =====
+      function openVacExecModal(){
+        const rows = VAC_SYSTEMS.map(v => {
+          const snap = getVacSnap(v.vacKey, curYear) || {};
+          const pct = typeof snap.provPct === "number" ? snap.provPct : 0;
+          const gap = pct - 95;
+          return Object.assign({}, v, { pct, gap, fy: snap.fiscalYear || curYear, qLabel: snap.qLabel || "-", datecom: snap.datecom || "", passed: pct >= 95 });
+        });
+        const passedCnt = rows.filter(r => r.passed).length;
+        const needCnt = rows.length - passedCnt;
+        const avgPct = rows.length ? rows.reduce((s, r) => s + r.pct, 0) / rows.length : 0;
+        const topVac = [...rows].sort((a, b) => b.pct - a.pct)[0];
+        const lowVac = [...rows].sort((a, b) => a.pct - b.pct)[0];
+
+        document.getElementById("vacExecSub").textContent = `จังหวัดกาฬสินธุ์ · ปีอ้างอิง พ.ศ. ${curYear} · เป้าหมายมาตรฐาน ≥ 95%`;
+        document.getElementById("vacExecBody").innerHTML =
+          `<div class="exec-kpi-row">` +
+            `<div class="exec-kpi" style="--ek-tint:#eff6ff;--ek-bd:#bfdbfe;--ek-col:#1d4ed8"><span class="k">ระบบวัคซีนที่ติดตาม</span><span class="v">${rows.length} ระบบ</span><span class="s">HDC 3 + สปสช. 1</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#ecfdf5;--ek-bd:#a7f3d0;--ek-col:#059669"><span class="k">ผ่านเป้าหมาย ≥ 95%</span><span class="v">${passedCnt} / ${rows.length}</span><span class="s">${passedCnt ? topVac.label + " นำสูงสุด" : "รอเร่งรัด"}</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#fff7ed;--ek-bd:#fed7aa;--ek-col:#ea580c"><span class="k">ค่าเฉลี่ยความครอบคลุม</span><span class="v">${avgPct.toFixed(1)}%</span><span class="s">รวมทุกช่วงไตรมาสที่แสดง</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#fefce8;--ek-bd:#fde68a;--ek-col:#b45309"><span class="k">ต่ำกว่าเกณฑ์ / กำลังเก็บ</span><span class="v">${needCnt} ระบบ</span><span class="s">${lowVac ? lowVac.label + " " + lowVac.pct.toFixed(1) + "%" : "-"}</span></div>` +
+          `</div>` +
+          `<div class="exec-panel">` +
+            `<div class="exec-panel-title"><span>📊 กราฟเปรียบเทียบความครอบคลุมวัคซีนทั้ง 4 ระบบ</span><span style="font-size:11px;color:#e11d48;font-weight:700">┆ เส้นแดง = เป้าหมาย 95%</span></div>` +
+            `<div class="exec-bars">` +
+              rows.map(r => `<div class="exec-bar-item"><div class="exec-bar-top"><span class="exec-bar-lbl">${r.emoji} ${r.label} <span style="font-size:11px;color:var(--text-muted);font-weight:500">(${r.fy} · ${r.qLabel})</span></span><span class="exec-bar-val" style="color:${r.color}">${r.pct.toFixed(2)}% <span class="vac-status ${r.passed ? 'ok' : 'warn'}">${r.passed ? '✓ ผ่าน 95%' : 'เป้า 95%'}</span></span></div><div class="exec-bar-track"><div class="exec-bar-fill" style="width:${Math.min(100, Math.max(2, r.pct)).toFixed(1)}%;background:${r.color}"></div><div class="exec-target-line" title="เป้าหมาย 95%"></div></div></div>`).join("") +
+            `</div>` +
+          `</div>` +
+          `<div class="exec-panel">` +
+            `<div class="exec-panel-title"><span>📋 ตารางสรุปรายระบบวัคซีน</span></div>` +
+            `<div class="exec-tbl-wrap"><table class="exec-tbl"><thead><tr><th>ระบบวัคซีน</th><th>ปีงบฯ / ไตรมาส</th><th class="num">ความครอบคลุม</th><th class="num">เทียบเป้า 95%</th><th>สถานะ</th><th>เข้าดู</th></tr></thead><tbody>` +
+              rows.map(r => `<tr><td><b>${r.emoji} ${r.label}</b></td><td>ปีงบฯ ${r.fy} · ${r.qLabel}</td><td class="num" style="color:${r.color};font-weight:800">${r.pct.toFixed(2)}%</td><td class="num" style="color:${r.gap >= 0 ? '#059669' : '#d97706'};font-weight:700">${r.gap >= 0 ? '+' : ''}${r.gap.toFixed(2)}%</td><td><span class="vac-status ${r.passed ? 'ok' : 'warn'}">${r.passed ? '✓ ผ่านเกณฑ์' : 'ติดตามเพิ่ม'}</span></td><td><a href="${r.href}">เปิดดู ↗</a></td></tr>`).join("") +
+            `</tbody></table></div>` +
+          `</div>`;
+
+        document.getElementById("copyVacExecLine").onclick = function(){
+          const lines = [`📑 สรุปผู้บริหาร: ความครอบคลุมวัคซีน 4 ระบบ (จ.กาฬสินธุ์)`, `• ปีอ้างอิง: พ.ศ. ${curYear} | ผ่านเป้า ≥95%: ${passedCnt}/${rows.length} ระบบ | เฉลี่ย: ${avgPct.toFixed(1)}%`];
+          rows.forEach((r, i) => lines.push(`${i + 1}. ${r.label} (${r.fy} · ${r.qLabel}): ${r.pct.toFixed(2)}% ${r.passed ? "✅ ผ่าน 95%" : `🎯 ขาด ${(95 - r.pct).toFixed(2)}%`}`));
+          lines.push(`🔗 https://zole3501-kls.github.io/MMR2/index.html`);
+          navigator.clipboard?.writeText(lines.join("\n"));
+          this.textContent = "✅ คัดลอกแล้ว!";
+          setTimeout(() => { this.textContent = "📋 คัดลอกสรุปส่ง LINE"; }, 1600);
+        };
+        document.getElementById("vacExecModal").classList.add("open");
+      }
+
+      function openSurvExecModal(){
+        const prevYr = String(Number(curYear) - 1);
+        const rows = SURV_GROUPS.map(g => {
+          const snap = getSurvSnap(g.id, curYear);
+          const pSnap = getSurvSnap(g.id, prevYr);
+          const cases = Number(snap.cases || 0);
+          const pCases = pSnap.noData ? null : Number(pSnap.cases || 0);
+          const diffPct = (pCases !== null && pCases > 0) ? ((cases - pCases) / pCases * 100) : null;
+          return Object.assign({}, g, {
+            cases, deaths: Number(snap.deaths || 0), rate: Number(snap.rate || 0),
+            topDisease: String(snap.topDisease || "-").replace(/\((\d[\d,]*)\)$/, "($1 ราย)"),
+            noData: !!snap.noData, pCases, diffPct
+          });
+        }).sort((a, b) => b.cases - a.cases);
+
+        const totCases = rows.reduce((s, r) => s + r.cases, 0);
+        const totPrev = rows.every(r => r.pCases === null) ? null : rows.reduce((s, r) => s + Number(r.pCases || 0), 0);
+        const totDeaths = rows.reduce((s, r) => s + r.deaths, 0);
+        const cfr = totCases > 0 ? (totDeaths / totCases * 100) : 0;
+        const rated = rows.filter(r => !r.noData);
+        const avgRate = rated.length ? rated.reduce((s, r) => s + r.rate, 0) / rated.length : 0;
+        const activeCnt = rows.filter(r => r.cases > 0).length;
+        const totDiff = (totPrev !== null && totPrev > 0) ? ((totCases - totPrev) / totPrev * 100) : null;
+        const maxC = Math.max(1, ...rows.map(r => r.cases));
+        const rising = [...rows].filter(r => r.diffPct !== null && r.diffPct > 0).sort((a, b) => b.diffPct - a.diffPct)[0];
+        const deathGrps = rows.filter(r => r.deaths > 0);
+
+        document.getElementById("survExecSub").textContent = `จังหวัดกาฬสินธุ์ · ปี พ.ศ. ${curYear}${totPrev !== null ? ` (เทียบปี พ.ศ. ${prevYr})` : ""} · ${S.datecom || ""}`;
+        document.getElementById("survExecBody").innerHTML =
+          `<div class="exec-kpi-row">` +
+            `<div class="exec-kpi" style="--ek-tint:#eff6ff;--ek-bd:#bfdbfe;--ek-col:#1d4ed8"><span class="k">ผู้ป่วยสะสมรวม 9 กลุ่ม</span><span class="v">${totCases.toLocaleString()} ราย</span><span class="s">${totDiff !== null ? `${totDiff >= 0 ? '▲ +' : '▼ '}${totDiff.toFixed(1)}% เทียบปี ${prevYr}` : 'ข้อมูลปี ' + curYear}</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#fff1f2;--ek-bd:#fecdd3;--ek-col:#be123c"><span class="k">ผู้เสียชีวิตสะสม (CFR)</span><span class="v">${totDeaths.toLocaleString()} ราย</span><span class="s">อัตราป่วยตาย ${cfr.toFixed(3)}%</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#ecfdf5;--ek-bd:#a7f3d0;--ek-col:#059669"><span class="k">อัตราป่วยเฉลี่ย / กลุ่ม</span><span class="v">${avgRate.toFixed(1)}</span><span class="s">ต่อประชากรแสนคน</span></div>` +
+            `<div class="exec-kpi" style="--ek-tint:#fffbeb;--ek-bd:#fde68a;--ek-col:#b45309"><span class="k">กลุ่มโรคที่พบรายงาน</span><span class="v">${activeCnt} / 9</span><span class="s">มีผู้เสียชีวิต ${deathGrps.length} กลุ่ม</span></div>` +
+          `</div>` +
+          `<div class="exec-insight-grid">` +
+            `<div class="exec-insight-box"><b>🔥 3 กลุ่มโรคพบสูงสุด</b>${rows.slice(0, 3).map((r, i) => `${i + 1}. ${r.emoji} ${r.label} (${r.cases.toLocaleString()} ราย)`).join("<br>")}</div>` +
+            `<div class="exec-insight-box"><b>📈 แนวโน้มเพิ่มขึ้นสูงสุด (YoY)</b>${rising ? `${rising.emoji} ${rising.label}<br><span style="color:#be123c;font-weight:700">▲ +${rising.diffPct.toFixed(1)}%</span> (${Number(rising.pCases).toLocaleString()} → ${rising.cases.toLocaleString()} ราย)` : "ทุกกลุ่มลดลงหรือไม่มีข้อมูลปีก่อน"}</div>` +
+            `<div class="exec-insight-box"><b>🕊️ กลุ่มที่พบผู้เสียชีวิต</b>${deathGrps.length ? deathGrps.map(r => `${r.emoji} ${r.label}: <b style="display:inline;color:#be123c">${r.deaths} ราย</b>`).join("<br>") : "✅ ไม่พบรายงานผู้เสียชีวิต (0 ราย)"}</div>` +
+          `</div>` +
+          `<div class="exec-panel">` +
+            `<div class="exec-panel-title"><span>📊 จัดอันดับผู้ป่วยครบทั้ง 9 กลุ่มโรค (ปี พ.ศ. ${curYear})</span><span style="font-size:11px;color:var(--text-muted)">เรียงจากมากไปน้อย · เทียบปี ${prevYr}</span></div>` +
+            `<div class="exec-bars">` +
+              rows.map((r, idx) => {
+                const w = r.cases > 0 ? Math.max(3, Math.round(r.cases / maxC * 100)) : 0;
+                const sh = totCases > 0 ? (r.cases / totCases * 100).toFixed(1) : "0.0";
+                const yoyHtml = r.diffPct !== null ? `<span class="exec-yoy ${r.diffPct > 0 ? 'up' : (r.diffPct < 0 ? 'down' : 'flat')}">${r.diffPct > 0 ? '▲+' : (r.diffPct < 0 ? '▼' : '')}${r.diffPct.toFixed(0)}%</span>` : "";
+                return `<div class="exec-bar-item"><div class="exec-bar-top"><span class="exec-bar-lbl"><span style="color:var(--text-muted);width:18px">#${idx + 1}</span>${r.emoji} <a href="${r.href}" style="color:inherit;text-decoration:none">${r.label}</a> <span style="font-size:11px;color:var(--text-muted);font-weight:500">· ${r.topDisease}</span></span><span class="exec-bar-val" style="color:${r.color}">${r.cases.toLocaleString()} ราย (${sh}%) ${yoyHtml}</span></div><div class="exec-bar-track"><div class="exec-bar-fill" style="width:${w}%;background:linear-gradient(90deg,${r.grad},${r.color})"></div></div></div>`;
+              }).join("") +
+            `</div>` +
+          `</div>`;
+
+        document.getElementById("copySurvExecLine").onclick = function(){
+          const lines = [`📑 สรุปผู้บริหาร: เฝ้าระวังโรคติดต่อ 9 กลุ่มโรค (จ.กาฬสินธุ์)`, `• ปี พ.ศ. ${curYear} | รวม ${totCases.toLocaleString()} ราย${totDiff !== null ? ` (${totDiff >= 0 ? '▲+' : '▼'}${totDiff.toFixed(1)}% เทียบปี ${prevYr})` : ""} | เสียชีวิต ${totDeaths} ราย (CFR ${cfr.toFixed(3)}%)`];
+          rows.slice(0, 5).forEach((r, i) => lines.push(`${i + 1}. ${r.label}: ${r.cases.toLocaleString()} ราย (${r.rate.toFixed(1)}/แสน)${r.deaths > 0 ? ` · ตาย ${r.deaths}` : ""}`));
+          if (deathGrps.length) lines.push(`🕊️ พบผู้เสียชีวิตใน: ${deathGrps.map(r => `${r.label} (${r.deaths})`).join(", ")}`);
+          lines.push(`🔗 https://zole3501-kls.github.io/MMR2/index.html`);
+          navigator.clipboard?.writeText(lines.join("\n"));
+          this.textContent = "✅ คัดลอกแล้ว!";
+          setTimeout(() => { this.textContent = "📋 คัดลอกสรุปส่ง LINE"; }, 1600);
+        };
+        document.getElementById("survExecModal").classList.add("open");
+      }
+
+      document.getElementById("openVacExecBtn").onclick = openVacExecModal;
+      document.getElementById("openSurvExecBtn").onclick = openSurvExecModal;
+      document.querySelectorAll("[data-close-exec]").forEach(b => {
+        b.onclick = () => document.getElementById(b.getAttribute("data-close-exec")).classList.remove("open");
+      });
+      document.querySelectorAll(".exec-modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+      document.querySelectorAll("[data-print-exec]").forEach(b => {
+        b.onclick = () => {
+          document.body.classList.add("printing-portal-exec");
+          const cl = () => { document.body.classList.remove("printing-portal-exec"); window.removeEventListener("afterprint", cl); };
+          window.addEventListener("afterprint", cl);
+          setTimeout(() => { window.print(); setTimeout(cl, 1200); }, 100);
+        };
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") document.querySelectorAll(".exec-modal-backdrop.open").forEach(bd => bd.classList.remove("open"));
+      });
+
+      const syncModal = document.getElementById("syncModal");
+      document.getElementById("openSyncBtn").onclick = () => { gearPop.classList.remove("open"); syncModal.classList.add("open"); };
+      document.getElementById("closeSyncModal").onclick = () => syncModal.classList.remove("open");
+      syncModal.addEventListener("click", e => { if (e.target === syncModal) syncModal.classList.remove("open"); });
+
+      function ensureHtml2Canvas(cb){
+        if (typeof window.html2canvas === "function") return cb(window.html2canvas);
+        const ex = document.getElementById("klsH2cScript");
+        if (ex) { ex.addEventListener("load", () => cb(window.html2canvas)); return; }
+        const sc = document.createElement("script");
+        sc.id = "klsH2cScript";
+        sc.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+        sc.onload = () => cb(window.html2canvas);
+        sc.onerror = () => cb(null);
+        document.head.appendChild(sc);
+      }
+
+      document.querySelectorAll("[data-copy-img]").forEach(btn => {
+        btn.onclick = ev => {
+          ev.stopPropagation();
+          const modalWrap = document.getElementById(btn.getAttribute("data-copy-img"));
+          const targetBox = modalWrap && (modalWrap.querySelector(".exec-modal-box, .modal-box") || modalWrap);
+          if (!targetBox) return;
+          const prev = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "⏳ กำลังสร้างรูป...";
+          ensureHtml2Canvas(async h2c => {
+            if (!h2c) {
+              btn.textContent = "❌ โหลดไม่ได้";
+              setTimeout(() => { btn.textContent = prev; btn.disabled = false; }, 1600);
+              return;
+            }
+            const scrollEls = Array.from(targetBox.querySelectorAll(".exec-modal-body")).concat([targetBox]);
+            const saved = scrollEls.map(el => ({ el, maxH: el.style.maxHeight, ov: el.style.overflow, ovY: el.style.overflowY }));
+            scrollEls.forEach(el => { el.style.maxHeight = "none"; el.style.overflow = "visible"; el.style.overflowY = "visible"; });
+            try {
+              const bg = document.body.classList.contains("dark") ? "#0f172a" : "#ffffff";
+              const canvas = await h2c(targetBox, { backgroundColor: bg, scale: 2, useCORS: true, logging: false });
+              canvas.toBlob(async blob => {
+                saved.forEach(s => { s.el.style.maxHeight = s.maxH; s.el.style.overflow = s.ov; s.el.style.overflowY = s.ovY; });
+                if (!blob) {
+                  btn.textContent = "❌ ผิดพลาด";
+                  setTimeout(() => { btn.textContent = prev; btn.disabled = false; }, 1600);
+                  return;
+                }
+                try {
+                  if (navigator.clipboard && window.ClipboardItem) {
+                    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+                    btn.textContent = "✅ คัดลอกรูปแล้ว!";
+                  } else {
+                    throw new Error("no-clipboard");
+                  }
+                } catch (_) {
+                  const u = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = u;
+                  a.download = `portal-summary-${Date.now()}.png`;
+                  a.click();
+                  URL.revokeObjectURL(u);
+                  btn.textContent = "💾 ดาวน์โหลด PNG แล้ว";
+                }
+                setTimeout(() => { btn.textContent = prev; btn.disabled = false; }, 1800);
+              }, "image/png");
+            } catch (_) {
+              saved.forEach(s => { s.el.style.maxHeight = s.maxH; s.el.style.overflow = s.ov; s.el.style.overflowY = s.ovY; });
+              btn.textContent = "❌ ผิดพลาด";
+              setTimeout(() => { btn.textContent = prev; btn.disabled = false; }, 1600);
+            }
+          });
+        };
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

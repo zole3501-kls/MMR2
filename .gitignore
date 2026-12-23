@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# vpn_connect.py temporary config
+vpn_config.ovpn
+*.ovpn
+
+# OS / editor / Google Drive metadata
+**/Thumbs.db
+**/Desktop.ini
+**/desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Logs, backups, and temporary previews
+*.log
+*.tmp
+*-preview.html
+.phase1_backups/
+.phase2_backups/
+*_backups/
+*.bak
+patch_*.py.py
+
+# Workbuddy workspace metadata
+.workbuddy-ai/

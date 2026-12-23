@@ -1,0 +1,33 @@
+name: 1. Sync Kalasin 9-Group Disease Surveillance (08:45 TH)
+
+on:
+  schedule:
+    - cron: '45 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: kalasin-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-surveillance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Init Git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: Sync all 9 disease surveillance dashboards from DDC Tableau DVIS3
+        env:
+          TZ: Asia/Bangkok
+        run: uv run sync_vpd_ddc.py --sync-all-groups

@@ -1,0 +1,45 @@
+name: Manual - Sync PCV Only
+
+on:
+  workflow_dispatch: 
+
+concurrency:
+  group: kalasin-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Init Git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: Install OpenVPN
+        run: sudo apt-get update && sudo apt-get install -y openvpn
+
+      - name: Connect VPN
+        id: vpn
+        run: uv run vpn_connect.py
+
+      - name: Sync HDC PCV
+        if: (success() || failure()) && steps.vpn.outcome == 'success'
+        env:
+          TZ: Asia/Bangkok
+        run: uv run sync_hdc_pcv.py
+
+      - name: Sync VPD Ref
+        if: (success() || failure()) && steps.vpn.outcome == 'success'
+        env:
+          TZ: Asia/Bangkok
+        run: uv run sync_vpd_ddc.py --vac-ref-only
