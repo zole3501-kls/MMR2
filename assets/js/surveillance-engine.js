@@ -1038,7 +1038,7 @@ window.copyLineSummary = async function() {
         `• ผู้เสียชีวิต: ${deathsCount.toLocaleString()} ราย`,
         alertTxt && !alertTxt.includes('ไม่มีค่ามัธยฐาน') ? `• แนวโน้ม: ${alertTxt}` : '',
         topLines,
-        `🔗 ดูแดชบอร์ด & Spot Map: https://zole3501-kls.github.io/MMR2/VPDdashboard.html`
+        `🔗 ดูแดชบอร์ด & Spot Map: =dino1`
     ].filter(Boolean).join('\n');
 
     try {

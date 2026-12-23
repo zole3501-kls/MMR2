@@ -4257,7 +4257,7 @@ function copyFollowupLine() {
     const distTag = isProv ? ` [อ.${d.district}]` : '';
     lines.push(`${idx + 1}. ${d.name}${distTag} — ${d.pct.toFixed(1)}% (ขาด 95%: ${d.gap95.toLocaleString()} คน)`);
   });
-  lines.push(`🔗 https://zole3501-kls.github.io/MMR2/Fludashboard.html`);
+  lines.push(`🔗 =dino1`);
   navigator.clipboard.writeText(lines.join('\n'))
     .then(() => showToast(`คัดลอกรายชื่อหน่วย <95% (${list.length} แห่ง) พร้อมส่ง LINE แล้ว`))
     .catch(() => showToast('ไม่สามารถคัดลอกลงคลิปบอร์ดได้'));
