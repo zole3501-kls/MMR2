@@ -2263,6 +2263,12 @@ def render_group_dashboard_html(template_html, grp, years_out, datecom, vac_ref,
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">',
             1
         )
+    if 'property="og:image"' not in txt:
+        txt = txt.replace(
+            '<link rel="icon" type="image/png" href="icon-192.png">',
+            '<link rel="apple-touch-icon" href="icon-192.png?v=dino1">\n    <link rel="icon" type="image/png" href="icon-192.png?v=dino1">\n    <meta property="og:image" content="https://zole3501-kls.github.io/MMR2/icon-512.png?v=dino1">\n    <meta property="og:image:width" content="512">\n    <meta property="og:image:height" content="512">',
+            1
+        )
     tc = build_group_theme_css(grp)
     if tc and '</head>' in txt: txt = txt.replace('</head>', tc + '</head>', 1)
     if grp["id"] != "vpd":
